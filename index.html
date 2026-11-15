@@ -1119,6 +1119,157 @@
   .parceiros { background: var(--ink); }
 
   /* =====================================================
+   TRUST BAR (rodapé) — selos de segurança, avaliações,
+   pagamentos e parceiros
+===================================================== */
+.trust-bar {
+  max-width: 1300px;
+  margin: 2.5rem auto 0;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+.trust-bar__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  flex-wrap: wrap;
+}
+.trust-bar__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+}
+.trust-bar__label {
+  font-size: .6rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  opacity: .8;
+}
+.trust-bar__items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem;
+}
+
+/* Badge base da trust bar */
+.tb-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  height: 30px;
+  padding: 0 .6rem;
+  background: rgba(240, 236, 224, .03);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s, background .2s, transform .2s;
+}
+.tb-badge:hover {
+  color: var(--cream);
+  border-color: rgba(212, 160, 83, .35);
+  background: rgba(212, 160, 83, .06);
+  transform: translateY(-1px);
+}
+.tb-badge svg { flex-shrink: 0; }
+.tb-badge__text { line-height: 1; }
+
+/* Pagamento — fundo claro para legibilidade das bandeiras */
+.tb-badge--pay {
+  height: 32px;
+  padding: 0 .55rem;
+  min-width: 46px;
+  background: #f5f1e8;
+  border-color: transparent;
+}
+.tb-badge--pay:hover {
+  background: #ffffff;
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+.tb-pay-visa {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: .85rem;
+  letter-spacing: -.02em;
+  color: #1a1f71;
+}
+.tb-pay-amex {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-size: .66rem;
+  letter-spacing: -.01em;
+  color: #006fcf;
+}
+.tb-pay-elo {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-size: .85rem;
+  letter-spacing: -.03em;
+  color: #000;
+  text-transform: lowercase;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .trust-bar { padding: 1.75rem 0; }
+  .trust-bar__inner { gap: 1.75rem; }
+}
+@media (max-width: 640px) {
+  .trust-bar__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .trust-bar__group {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+    align-items: flex-start;
+  }
+  .trust-bar__group:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+  .trust-bar__group:last-child { padding-bottom: 0; }
+  .trust-bar__items { justify-content: flex-start; }
+}
+  /* Badge que contém logo */
+.tb-badge--logo {
+  height: 34px;
+  padding: 0 .75rem;
+  min-width: 70px;
+}
+
+.tb-badge--logo img {
+  height: 18px;
+  width: auto;
+  max-width: 100px;
+  object-fit: contain;
+  /* Deixa o logo uniforme no tema escuro */
+  filter: grayscale(1) brightness(1.6) contrast(.9);
+  opacity: .65;
+  transition: filter .3s, opacity .3s;
+}
+
+/* Ao passar o mouse: revela a cor original */
+.tb-badge--logo:hover img {
+  filter: grayscale(0) brightness(1) contrast(1);
+  opacity: 1;
+  }
+  /* =====================================================
      BLOG CTA
   ===================================================== */
   .blog-cta {
@@ -1178,7 +1329,116 @@
     font-weight: 300;
     font-style: italic;
   }
+/* Botão que parece badge */
+.tb-badge--btn {
+  cursor: pointer;
+  font: inherit;
+}
 
+/* Modal do certificado */
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+.cert-modal[hidden] { display: none; }
+
+.cert-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 6, 14, .85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.cert-modal__panel {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: certIn .35s cubic-bezier(.22, .61, .36, 1);
+}
+@keyframes certIn {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+.cert-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.cert-modal__kicker {
+  font-size: .6rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .35rem;
+  font-weight: 600;
+}
+.cert-modal__title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+.cert-modal__close {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.cert-modal__close:hover {
+  color: var(--cream);
+  border-color: var(--gold);
+  background: rgba(212, 160, 83, .08);
+}
+.cert-modal__body {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+.cert-modal__body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.cert-modal__foot {
+  padding: 1rem 1.5rem 1.5rem;
+  text-align: center;
+  font-size: .78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.cert-modal__foot a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.cert-modal__foot a:hover { border-bottom-color: var(--gold); }
+
+body.cert-open { overflow: hidden; }
   /* =====================================================
      FOOTER
   ===================================================== */
@@ -1562,7 +1822,7 @@
 -->
   <!-- ============================================
        VIVÊNCIAS
-  ============================================ -->
+  ============================================ 
   <section class="section vivencias" id="vivencias">
     <div class="section__inner section__inner--wide">
       <div class="reveal">
@@ -1701,7 +1961,7 @@
             </a>
           </div>
         </article>
-
+-->
       </div>
     </div>
   </section>
@@ -2128,6 +2388,142 @@
     </div>
 
   </div>
+  <!-- ============================================
+     TRUST BAR — segurança, avaliações, pagamento, parceiros
+============================================ -->
+<section class="trust-bar" aria-label="Selos de segurança, avaliações, formas de pagamento e parceiros">
+  <div class="trust-bar__inner">
+
+    <!-- SEGURANÇA -->
+    <div class="trust-bar__group">
+      <span class="trust-bar__label">Segurança</span>
+      <div class="trust-bar__items">
+
+        <span class="tb-badge" title="Conexão segura com criptografia SSL">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <span class="tb-badge__text">SSL</span>
+        </span>
+        <button
+  type="button"
+  class="tb-badge tb-badge--btn"
+  title="Ver certificado Cadastur"
+  data-cert-open="certCadastur"
+>
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="8" r="6"/>
+    <path d="M9 14l-1 8 4-2 4 2-1-8"/>
+  </svg>
+  <span class="tb-badge__text">Cadastur</span>
+</button>
+
+        <span class="tb-badge" title="Site protegido por Cloudflare">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 10a5 5 0 00-9-3 5 5 0 00-5 5 4 4 0 004 4h10a4 4 0 004-4 4 4 0 00-4-4z"/>
+          </svg>
+          <span class="tb-badge__text">Cloudflare</span>
+        </span>
+
+      </div>
+    </div>
+
+    <!-- AVALIAÇÕES -->
+    <div class="trust-bar__group">
+      <span class="trust-bar__label">Avaliações</span>
+      <div class="trust-bar__items">
+
+        <span class="tb-badge" title="Avaliação 4.9 no Google">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l3 6.5 7 .5-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/>
+          </svg>
+          <span class="tb-badge__text">4.9 · Google</span>
+        </span>
+
+        <span class="tb-badge" title="Tripadvisor — Certificado de Excelência">
+          <svg width="14" height="11" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="7" cy="10" r="4"/>
+            <circle cx="17" cy="10" r="4"/>
+            <circle cx="7" cy="10" r="1.2" fill="currentColor"/>
+            <circle cx="17" cy="10" r="1.2" fill="currentColor"/>
+          </svg>
+          <span class="tb-badge__text">Tripadvisor</span>
+        </span>
+
+      </div>
+    </div>
+
+    <!-- PAGAMENTO -->
+    <div class="trust-bar__group">
+      <span class="trust-bar__label">Pagamento</span>
+      <div class="trust-bar__items">
+
+        <span class="tb-badge tb-badge--pay" title="Visa">
+          <span class="tb-pay-visa">VISA</span>
+        </span>
+
+        <span class="tb-badge tb-badge--pay" title="Mastercard">
+          <svg width="26" height="16" viewBox="0 0 32 20" aria-hidden="true">
+            <circle cx="12" cy="10" r="7" fill="#eb001b"/>
+            <circle cx="20" cy="10" r="7" fill="#f79e1b"/>
+            <path d="M16 4.2a7 7 0 010 11.6 7 7 0 000-11.6z" fill="#ff5f00"/>
+          </svg>
+        </span>
+
+        <span class="tb-badge tb-badge--pay" title="American Express">
+          <span class="tb-pay-amex">AMEX</span>
+        </span>
+
+        <span class="tb-badge tb-badge--pay" title="Elo">
+          <span class="tb-pay-elo">elo</span>
+        </span>
+
+        <span class="tb-badge tb-badge--pay" title="Pix">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5L16.5 7 12 11.5 7.5 7z" fill="#4bb8a9"/>
+            <path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17z" fill="#4bb8a9"/>
+            <path d="M2.5 12L7 7.5l4.5 4.5L7 16.5z" fill="#4bb8a9"/>
+            <path d="M12.5 12L17 7.5l4.5 4.5L17 16.5z" fill="#4bb8a9"/>
+          </svg>
+        </span>
+
+        <span class="tb-badge tb-badge--pay" title="Boleto bancário">
+          <svg width="18" height="12" viewBox="0 0 24 16" aria-hidden="true">
+            <rect x="1" y="1" width="2" height="14" fill="#1a1f71"/>
+            <rect x="5" y="1" width="1" height="14" fill="#1a1f71"/>
+            <rect x="8" y="1" width="3" height="14" fill="#1a1f71"/>
+            <rect x="13" y="1" width="1" height="14" fill="#1a1f71"/>
+            <rect x="16" y="1" width="2" height="14" fill="#1a1f71"/>
+            <rect x="20" y="1" width="1" height="14" fill="#1a1f71"/>
+          </svg>
+        </span>
+
+      </div>
+    </div>
+
+<!-- PARCEIROS -->
+<div class="trust-bar__group">
+  <span class="trust-bar__label">Parceiros</span>
+  <div class="trust-bar__items">
+
+    <span class="tb-badge tb-badge--logo" title="Scuna Pirata">
+      <img src="assets/img/logo-scuna-centro.webp" alt="Scuna Sul Centro" loading="lazy">
+    </span>
+
+    <span class="tb-badge tb-badge--logo" title="Scuna Pirata Canasvieiras">
+      <img src="assets/img/logo-scuna-canas.png" alt="Scuna Pirata Canasvieiras" loading="lazy">
+    </span>
+
+    <span class="tb-badge tb-badge--logo" title="RCA Turismo">
+      <img src="assets/img/logo-rca.png" alt="logo RCA Turismo" loading="lazy">
+    </span>
+
+  </div>
+</div>
+
+  </div>
+</section>
   <div class="footer__bottom">
     © 2026 Sustaina Trip Turismo — Feito na Ilha de Santa Catarina, com quem vive nela.
   </div>
@@ -2363,8 +2759,64 @@
       }
     });
   });
+/* ---------- Modal do certificado (delegação — ordem não importa) ---------- */
+document.addEventListener('click', (e) => {
+  // Abrir
+  const opener = e.target.closest('[data-cert-open]');
+  if (opener) {
+    const modal = document.getElementById(opener.dataset.certOpen);
+    if (modal) {
+      modal.hidden = false;
+      document.body.classList.add('cert-open');
+      const closeBtn = modal.querySelector('.cert-modal__close');
+      if (closeBtn) closeBtn.focus();
+    }
+    return;
+  }
+
+  // Fechar (X button, overlay e qualquer [data-cert-close])
+  const closer = e.target.closest('[data-cert-close]');
+  if (closer) {
+    const modal = closer.closest('.cert-modal');
+    if (modal) {
+      modal.hidden = true;
+      document.body.classList.remove('cert-open');
+    }
+  }
+});
+
+// Fechar com Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.cert-modal:not([hidden])').forEach((m) => {
+    m.hidden = true;
+  });
+  document.body.classList.remove('cert-open');
+});
 })();
 </script>
+  <div class="cert-modal" id="certCadastur" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+  <div class="cert-modal__overlay" data-cert-close></div>
+  <div class="cert-modal__panel">
+    <div class="cert-modal__head">
+      <div>
+        <p class="cert-modal__kicker">Documento oficial</p>
+        <h3 class="cert-modal__title" id="certTitle">Certificado Cadastur</h3>
+      </div>
+      
+      <button type="button" class="cert-modal__close" data-cert-close aria-label="Fechar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cert-modal__body">
+      <img src="assets/img/certificado-cadastur.jpg" alt="Certificado Cadastur da Sustaina Trip Turismo" loading="lazy">
+    </div>
+    <p class="cert-modal__foot">
+      Verifique a autenticidade em
+      <a href="https://cadastur.turismo.gov.br/" target="_blank" rel="noopener noreferrer">cadastur.turismo.gov.br</a>
+    </p>
+  </div>
+  </div>
 
 </body>
 </html>
