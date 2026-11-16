@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Escunas Pirata · Canasvieiras — Sustaina Trip</title>
+  <meta name="description" content="Três experiências pelas praias do norte da Ilha: Pocket (2h), Full (4h) e Full + Anhatomirim. Pet friendly, classificação livre. Reserve com a Sustaina." />
+  <meta property="og:title" content="Escunas Pirata · Canasvieiras — Sustaina Trip" />
+  <meta property="og:description" content="Escolha sua experiência: 2h, 4h ou o roteiro completo com Anhatomirim. Reserve com a Sustaina." />
+  <meta property="og:image" content="assets/img/Img2.webp" />
+  <meta property="og:type" content="product" />
+  <meta name="theme-color" content="#03060e" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.ico/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.ico/apple-icon-180x180.png" />
+  <link rel="manifest" href="assets/favicon.ico/manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..700;1,9..144,200..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+<style>
+  /* =====================================================
+     BASE
+  ===================================================== */
+  :root {
+    --ink: #03060e;
+    --ink-2: #0a0f0c;
+    --forest: #0f1813;
+    --surface: #141c17;
+    --surface-2: #1a2420;
+    --line: rgba(240, 236, 224, .08);
+    --line-2: rgba(240, 236, 224, .14);
+    --cream: #f0ece0;
+    --muted: #7a7d78;
+    --sage: #7a9d5f;
+    --gold: #d4a053;
+    --gold-soft: #e8c896;
+    --terra: #c06050;
+    --wa: #25D366;
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: var(--ink); }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 300; letter-spacing: -.02em; line-height: 1.08; }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  section[id] { scroll-margin-top: 5rem; }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* =====================================================
+     PROGRESSO
+  ===================================================== */
+  .progress {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 2px; z-index: 200;
+    background: rgba(255, 255, 255, .04);
+  }
+  .progress__bar {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--sage), var(--gold));
+    transition: width .1s linear;
+  }
+
+  /* =====================================================
+     NAV
+  ===================================================== */
+  .nav {
+    position: fixed; top: 2px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.15rem clamp(1.25rem, 4vw, 2.75rem);
+    z-index: 100;
+    transition: background .35s, backdrop-filter .35s, border-color .35s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.is-scrolled {
+    background: rgba(3, 6, 14, .85);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom-color: var(--line);
+  }
+  .nav__brand {
+    display: flex; align-items: center; gap: .6rem;
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+  }
+  .nav__brand img {
+    width: 32px; height: 32px;
+    filter: drop-shadow(0 2px 6px rgba(212, 160, 83, .25));
+  }
+  .nav__links {
+    display: flex; align-items: center; gap: 1.85rem;
+    font-size: .82rem;
+    font-weight: 500;
+  }
+  .nav__links a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: color .2s;
+    position: relative;
+  }
+  .nav__links a:not(.nav__cta):hover { color: var(--cream); }
+  .nav__links a:not(.nav__cta)::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -5px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--ease);
+  }
+  .nav__links a:not(.nav__cta):hover::after { transform: scaleX(1); }
+
+  .nav__cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .6rem 1.1rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: .78rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .nav__cta:hover { background: var(--gold-soft); transform: translateY(-1px); }
+
+  .nav__toggle {
+    display: none;
+    background: none; border: none; color: var(--cream);
+    font-size: 1.35rem; cursor: pointer;
+    padding: .5rem;
+  }
+
+  /* =====================================================
+     BOTÕES
+  ===================================================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    padding: .95rem 1.65rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: .88rem;
+    text-decoration: none;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: background .25s, transform .25s var(--ease), box-shadow .25s;
+    width: fit-content;
+  }
+  .btn:hover {
+    background: var(--gold-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -10px rgba(212, 160, 83, .55);
+  }
+  .btn--wa { background: var(--wa); color: #fff; }
+  .btn--wa:hover {
+    background: #1ebe5b;
+    color: #fff;
+    box-shadow: 0 14px 34px -10px rgba(37, 211, 102, .5);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--line-2);
+  }
+  .btn--ghost:hover {
+    background: rgba(240, 236, 224, .06);
+    border-color: var(--cream);
+    box-shadow: none;
+  }
+  .btn--large { padding: 1.15rem 2.15rem; font-size: .98rem; }
+  .btn--full { width: 100%; }
+
+  /* =====================================================
+     HERO
+  ===================================================== */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 8rem clamp(1.5rem, 6vw, 4rem) clamp(3rem, 8vh, 5rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__bg {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    transform: scale(1.08);
+    animation: heroPull 2.4s cubic-bezier(.19, 1, .22, 1) .2s forwards;
+    filter: brightness(.55) saturate(1.1);
+  }
+  @keyframes heroPull { to { transform: scale(1); } }
+  .hero__bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, var(--ink) 0%, rgba(3, 6, 14, .55) 35%, rgba(3, 6, 14, .15) 100%),
+      linear-gradient(to right, rgba(3, 6, 14, .55) 0%, transparent 55%);
+  }
+  .hero__inner {
+    max-width: 1400px; margin: 0 auto; width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__kicker {
+    display: inline-flex; align-items: center; gap: .75rem;
+    font-size: .68rem;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1.2s var(--ease) .5s forwards;
+  }
+  .hero__kicker::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: lineGrow 1.6s var(--ease) .7s forwards;
+  }
+  @keyframes lineGrow { to { transform: scaleX(1); } }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 7.5vw, 5.5rem);
+    font-weight: 200;
+    max-width: 14ch;
+    letter-spacing: -.04em;
+    line-height: .96;
+    opacity: 0;
+    animation: fadeUp 1.4s var(--ease) .8s forwards;
+  }
+  .hero__title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .hero__sub {
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    color: rgba(240, 236, 224, .78);
+    margin-top: 1.75rem;
+    max-width: 44ch;
+    font-weight: 300;
+    line-height: 1.55;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 1.4s var(--ease) 1.05s forwards;
+  }
+
+  .hero__tags {
+    display: flex;
+    gap: .5rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1.4s var(--ease) 1.2s forwards;
+  }
+  .hero__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .45rem .9rem;
+    background: rgba(3, 6, 14, .55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 160, 83, .3);
+    border-radius: 100px;
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: .02em;
+  }
+  .hero__tag i {
+    color: var(--gold);
+    font-size: .72rem;
+  }
+
+  .hero__card {
+    background: rgba(20, 28, 23, .92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line-2);
+    border-radius: 20px;
+    padding: 1.75rem;
+    min-width: 290px;
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .6);
+    opacity: 0;
+    animation: fadeUp 1.4s var(--ease) 1.3s forwards;
+  }
+  .hero__card-label {
+    font-size: .62rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .35rem;
+  }
+  .hero__card-price {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: .35rem;
+    letter-spacing: -.03em;
+  }
+  .hero__card-price small {
+    font-size: 1rem;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-left: .25rem;
+  }
+  .hero__card-note {
+    font-size: .75rem;
+    color: var(--muted);
+    margin-bottom: 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+  }
+  .hero__card-note i { color: var(--sage); }
+  .hero__card .btn {
+    width: 100%;
+    margin-bottom: .75rem;
+  }
+  .hero__card .btn--ghost {
+    font-size: .82rem;
+    padding: .8rem 1.25rem;
+  }
+  .hero__card-agent {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding-top: 1rem;
+    margin-top: .5rem;
+    border-top: 1px solid var(--line);
+    font-size: .72rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .hero__card-agent i { color: var(--gold); font-size: .85rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* =====================================================
+     QUICK INFO
+  ===================================================== */
+  .quick-info {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 1.75rem clamp(1.5rem, 6vw, 4rem);
+  }
+  .quick-info__inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .qi {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .qi__icon {
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    background: rgba(212, 160, 83, .1);
+    color: var(--gold);
+    border-radius: 12px;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .qi__info { display: flex; flex-direction: column; gap: .25rem; }
+  .qi__label {
+    font-size: .62rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .qi__value {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--cream);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  /* =====================================================
+     SECTIONS BASE
+  ===================================================== */
+  .section {
+    padding: clamp(4.5rem, 10vh, 7rem) clamp(1.5rem, 6vw, 4rem);
+    position: relative;
+  }
+  .section__inner { max-width: 900px; margin: 0 auto; }
+  .section__inner--wide { max-width: 1300px; }
+  .section--forest { background: var(--forest); }
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: .75rem;
+    font-size: .68rem;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .kicker::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: currentColor;
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+    max-width: 22ch;
+    letter-spacing: -.025em;
+    line-height: 1.1;
+  }
+  .title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .desc {
+    font-size: clamp(.98rem, 1.25vw, 1.08rem);
+    color: var(--muted);
+    max-width: 60ch;
+    line-height: 1.75;
+  }
+
+  /* =====================================================
+     SELECTOR (3 cards)
+  ===================================================== */
+  .selector {
+    background: var(--forest);
+    padding: clamp(4.5rem, 10vh, 7rem) clamp(1.5rem, 6vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+  .selector__inner { max-width: 1300px; margin: 0 auto; }
+  .selector__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .product-card {
+    position: relative;
+    padding: 2.25rem 1.85rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition: transform .4s var(--ease), border-color .3s, box-shadow .4s;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 160, 83, .35);
+    box-shadow: 0 24px 50px -24px rgba(212, 160, 83, .3);
+  }
+  .product-card--highlight {
+    border-color: rgba(212, 160, 83, .4);
+    background: linear-gradient(180deg, rgba(212, 160, 83, .06), var(--surface) 50%);
+  }
+  .product-card--highlight::before {
+    content: 'Mais procurado';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--ink);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: .35rem .85rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .product-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .8rem;
+    background: rgba(212, 160, 83, .12);
+    color: var(--gold);
+    border: 1px solid rgba(212, 160, 83, .25);
+    border-radius: 100px;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 1.5rem;
+  }
+  .product-card__duration {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 200;
+    letter-spacing: -.04em;
+    color: var(--cream);
+    line-height: .9;
+    margin-bottom: .5rem;
+  }
+  .product-card__duration small {
+    font-family: var(--sans);
+    font-size: .9rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-left: .35rem;
+  }
+  .product-card__name {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+  .product-card__desc {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+  .product-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: .35rem;
+    margin-bottom: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    color: var(--cream);
+    letter-spacing: -.02em;
+  }
+  .product-card__price small {
+    font-family: var(--sans);
+    font-size: .7rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .product-card__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .9rem 1.25rem;
+    background: rgba(212, 160, 83, .1);
+    color: var(--gold);
+    border: 1px solid rgba(212, 160, 83, .3);
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: .82rem;
+    font-weight: 600;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .product-card__cta:hover {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .product-card--highlight .product-card__cta {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .product-card--highlight .product-card__cta:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold-soft);
+  }
+
+  /* =====================================================
+     PRODUCT DETAIL
+  ===================================================== */
+  .product {
+    padding: clamp(4.5rem, 10vh, 7rem) clamp(1.5rem, 6vw, 4rem);
+    position: relative;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 5rem;
+  }
+  .product--alt { background: var(--forest); }
+  .product__inner { max-width: 900px; margin: 0 auto; }
+  .product__header {
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 6vh, 4rem);
+  }
+  .product__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem 1rem;
+    background: rgba(212, 160, 83, .12);
+    color: var(--gold);
+    border: 1px solid rgba(212, 160, 83, .3);
+    border-radius: 100px;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .product__title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 200;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    margin-bottom: 1.25rem;
+    max-width: 20ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .product__title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .product__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+    font-family: var(--serif);
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  .product__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .product__meta i { color: var(--gold); font-size: .9em; }
+  .product__sub {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    color: rgba(240, 236, 224, .78);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.65;
+    max-width: 48ch;
+    margin: 0 auto;
+  }
+
+  .product__body p {
+    color: rgba(240, 236, 224, .8);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .product__body p:last-child { margin-bottom: 0; }
+  .product__body strong { color: var(--cream); font-weight: 600; }
+
+  .product__cta-wrap {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .product__cta-wrap .btn {
+    margin: 0 auto;
+  }
+  .product__cta-note {
+    margin-top: 1rem;
+    font-size: .78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .product__cta-note i {
+    color: var(--sage);
+    margin-right: .35rem;
+  }
+
+  /* =====================================================
+     TIMELINE
+  ===================================================== */
+  .timeline {
+    position: relative;
+    margin-top: 2.5rem;
+    padding-left: 2.25rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: .55rem;
+    top: .5rem;
+    bottom: .5rem;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(212, 160, 83, .1));
+  }
+  .timeline__item {
+    position: relative;
+    padding-bottom: 1.75rem;
+  }
+  .timeline__item:last-child { padding-bottom: 0; }
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    left: -2.25rem;
+    top: .35rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(212, 160, 83, .1);
+  }
+  .product--alt .timeline__item::before { background: var(--forest); }
+  .timeline__time {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: .72rem;
+    letter-spacing: .2em;
+    color: var(--gold);
+    margin-bottom: .4rem;
+    font-weight: 500;
+  }
+  .timeline__title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: .35rem;
+    font-weight: 400;
+  }
+  .timeline__desc {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+  .timeline__desc strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* =====================================================
+     INCLUDES
+  ===================================================== */
+  .includes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .include-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.75rem;
+  }
+  .product--alt .include-card {
+    background: var(--ink);
+  }
+  .include-card__head {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .include-card__icon {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    font-size: .95rem;
+  }
+  .include-card--yes .include-card__icon {
+    background: rgba(122, 157, 95, .15);
+    color: #a8c98c;
+  }
+  .include-card--no .include-card__icon {
+    background: rgba(192, 96, 80, .15);
+    color: #e8a090;
+  }
+  .include-card__title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+  }
+  .include-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .include-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  .include-list li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: .5rem;
+  }
+  .include-card--yes .include-list li::before { background: #a8c98c; }
+  .include-card--no .include-list li::before { background: #e8a090; }
+
+  /* =====================================================
+     NOTES
+  ===================================================== */
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .note {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(212, 160, 83, .06);
+    border: 1px solid rgba(212, 160, 83, .2);
+    border-radius: 14px;
+  }
+  .note__icon {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    display: grid; place-items: center;
+    background: rgba(212, 160, 83, .15);
+    color: var(--gold);
+    border-radius: 8px;
+    font-size: .8rem;
+  }
+  .note__text {
+    color: rgba(240, 236, 224, .85);
+    font-size: .92rem;
+    line-height: 1.6;
+  }
+
+  /* =====================================================
+     WHY SUSTAINA
+  ===================================================== */
+  .why {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+    margin-top: 3rem;
+  }
+  .why__card {
+    padding: 2rem 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s var(--ease), border-color .3s;
+  }
+  .why__card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 160, 83, .3);
+  }
+  .why__card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: .4;
+  }
+  .why__num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 200;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212, 160, 83, .55);
+    line-height: 1;
+    letter-spacing: -.04em;
+    margin-bottom: 1.25rem;
+  }
+  .why__title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--cream);
+    line-height: 1.25;
+    margin-bottom: .65rem;
+    font-weight: 400;
+  }
+  .why__desc {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+
+  /* =====================================================
+     GALLERY
+  ===================================================== */
+  .gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 1rem;
+    margin-top: 3rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gallery__item {
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface);
+    position: relative;
+  }
+  .gallery__item:first-child {
+    grid-row: span 2;
+  }
+  .gallery__item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .8s var(--ease);
+  }
+  .gallery__item:hover img { transform: scale(1.05); }
+  .gallery__item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(3, 6, 14, .3), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* =====================================================
+     CTA FINAL
+  ===================================================== */
+  .cta-block {
+    padding: clamp(5rem, 12vh, 9rem) clamp(1.5rem, 6vw, 4rem);
+    background: var(--ink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    bottom: -40%; left: 50%;
+    transform: translateX(-50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(212, 160, 83, .13), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-block__inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+  .cta-block h2 {
+    font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+    font-weight: 200;
+    letter-spacing: -.04em;
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+  .cta-block h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
+  .cta-block p {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--muted);
+    max-width: 44ch;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .cta-block__actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* =====================================================
+     WHO (Sustaina)
+  ===================================================== */
+  .who {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    margin-top: 3rem;
+  }
+  .who__card {
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .who__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .who__avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage), var(--gold));
+    display: grid; place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid rgba(212, 160, 83, .35);
+  }
+  .who__avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .who__name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--cream);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .who__role {
+    font-size: .72rem;
+    color: var(--gold);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: .2rem;
+  }
+  .who__body p {
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.7;
+    margin-bottom: .85rem;
+  }
+  .who__body p:last-child { margin-bottom: 0; }
+  .who__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: 1.5rem;
+  }
+  .who__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .7rem;
+    background: rgba(122, 157, 95, .1);
+    border: 1px solid rgba(122, 157, 95, .25);
+    border-radius: 100px;
+    color: #a8c98c;
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+  .who__badge i { font-size: .7rem; }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .contact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .contact-item i {
+    color: var(--gold);
+    font-size: .9rem;
+    margin-top: .3rem;
+    width: 18px;
+    flex-shrink: 0;
+  }
+  .contact-item__label {
+    font-size: .62rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: .2rem;
+  }
+  .contact-item__value {
+    color: var(--cream);
+    font-size: .92rem;
+    line-height: 1.5;
+  }
+  .contact-item__value a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .contact-item__value a:hover { color: var(--gold); }
+
+  .transparency {
+    max-width: 720px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.35rem;
+    background: rgba(240, 236, 224, .03);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: center;
+    font-size: .78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .transparency i {
+    color: var(--sage);
+    margin-right: .35rem;
+  }
+
+  /* =====================================================
+     STICKY BOOKING (mobile)
+  ===================================================== */
+  .sticky-booking {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(10, 15, 12, .95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line-2);
+    padding: .85rem 1.25rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    z-index: 95;
+    transform: translateY(100%);
+    transition: transform .4s var(--ease);
+  }
+  .sticky-booking.is-visible { transform: translateY(0); }
+  .sticky-booking__price {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .sticky-booking__price small {
+    display: block;
+    font-family: var(--sans);
+    font-size: .65rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: .2rem;
+  }
+  .sticky-booking .btn {
+    padding: .75rem 1.25rem;
+    font-size: .82rem;
+  }
+
+  @media (max-width: 768px) {
+    .sticky-booking { display: flex; }
+  }
+
+  /* =====================================================
+     FOOTER
+  ===================================================== */
+  .footer {
+    background: var(--forest);
+    padding: 3.5rem clamp(1.5rem, 6vw, 4rem) 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    gap: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    text-decoration: none;
+    color: var(--cream);
+    width: fit-content;
+  }
+  .footer__brand img { width: 36px; height: 36px; }
+  .footer__tagline {
+    color: var(--muted);
+    font-size: .88rem;
+    max-width: 30ch;
+    line-height: 1.6;
+  }
+  .footer__title {
+    font-size: .68rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.15rem;
+    font-weight: 600;
+  }
+  .footer ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+  }
+  .footer ul a {
+    color: var(--muted);
+    font-size: .85rem;
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer ul a:hover { color: var(--cream); }
+
+  .footer__contact p {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-bottom: .45rem;
+  }
+  .footer__contact a { color: var(--cream); text-decoration: none; }
+  .footer__contact a:hover { color: var(--gold); }
+  .footer__social {
+    display: flex;
+    gap: .65rem;
+    margin-top: 1.15rem;
+  }
+  .footer__social a {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--cream);
+    text-decoration: none;
+    transition: background .25s, color .25s;
+  }
+  .footer__social a:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .footer__bottom {
+    max-width: 1200px;
+    margin: 1.5rem auto 0;
+    text-align: center;
+    font-size: .74rem;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+
+  /* =====================================================
+     WA FLOAT
+  ===================================================== */
+  .wa-float {
+    position: fixed;
+    bottom: 1.35rem; right: 1.35rem;
+    width: 54px; height: 54px;
+    display: grid; place-items: center;
+    background: var(--wa);
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.4rem;
+    box-shadow: 0 10px 30px -5px rgba(37, 211, 102, .5);
+    z-index: 90;
+    transform: translateY(120px);
+    opacity: 0;
+    transition: transform .5s var(--ease), opacity .5s;
+  }
+  .wa-float.is-visible { transform: translateY(0); opacity: 1; }
+  .wa-float:hover { transform: translateY(-3px) scale(1.05); }
+  @media (max-width: 768px) {
+    .wa-float { bottom: 5.5rem; }
+  }
+
+  /* =====================================================
+     REVEAL
+  ===================================================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .95s var(--ease), transform .95s var(--ease);
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* =====================================================
+     RESPONSIVO
+  ===================================================== */
+  @media (max-width: 1000px) {
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__card { min-width: unset; }
+    .quick-info__inner { grid-template-columns: repeat(2, 1fr); }
+    .selector__grid { grid-template-columns: 1fr; }
+    .why { grid-template-columns: 1fr 1fr; }
+    .gallery {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto;
+    }
+    .gallery__item:first-child {
+      grid-row: span 1;
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+    }
+    .gallery__item { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 768px) {
+    .nav__links { display: none; }
+    .nav__toggle { display: block; }
+    .hero {
+      padding: 6rem 1.25rem 3rem;
+      min-height: 88vh;
+    }
+    .hero__title { font-size: clamp(1.85rem, 8.5vw, 2.75rem); }
+    .hero__card { padding: 1.5rem; }
+    .hero__card-price { font-size: 2.15rem; }
+    .includes { grid-template-columns: 1fr; }
+    .why { grid-template-columns: 1fr; }
+    .who { grid-template-columns: 1fr; }
+    .footer__inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer { padding-bottom: 6rem; }
+    .quick-info__inner {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .cta-block__actions { flex-direction: column; }
+    .cta-block__actions .btn { width: 100%; }
+    .selector__grid { gap: 1.25rem; margin-top: 2.5rem; }
+    .product-card { padding: 1.85rem 1.5rem; }
+    .product-card__duration { font-size: 2.75rem; }
+  }
+  @media (max-width: 480px) {
+    .gallery { grid-template-columns: 1fr; }
+    .gallery__item:first-child { grid-column: span 1; }
+    .product__meta {
+      flex-direction: column;
+      gap: .65rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+    .hero__bg { animation: none; transform: scale(1); }
+    .hero__kicker, .hero__title, .hero__sub, .hero__tags, .hero__card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+<!-- =========================================================
+     NAV
+========================================================= -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="./index.html">
+    <img src="assets/img/logo_bg.png" alt="Sustaina Trip" />
+    <span>Sustaina Trip</span>
+  </a>
+
+  <nav class="nav__links">
+    <a href="./index.html">Início</a>
+    <a href="./index.html#vivencias">Vivências</a>
+    <a href="./index.html#roteiros">Passeios</a>
+    <a href="./index.html#transfer">Transfer</a>
+    <a href="./sobre.html">Sobre</a>
+    <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20conhecer%20as%20Escunas%20Pirata%20em%20Canasvieiras."
+       target="_blank" rel="noopener" class="nav__cta">
+      <i class="fab fa-whatsapp"></i>
+      Reservar
+    </a>
+  </nav>
+
+  <button class="nav__toggle" id="navToggle" aria-label="Abrir menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+</header>
+
+<main>
+
+  <!-- =========================================================
+       HERO
+  ========================================================= -->
+  <section class="hero">
+    <div class="hero__bg" style="background-image: url('assets/img/Img2.webp');"></div>
+    <div class="hero__inner">
+
+      <div>
+        <p class="hero__kicker">Escunas Pirata · Canasvieiras</p>
+        <h1 class="hero__title">
+          Três jeitos<br>
+          de navegar<br>
+          <em>o norte da Ilha.</em>
+        </h1>
+        <p class="hero__sub">
+          Do passeio curto de duas horas à experiência completa com a
+          Fortaleza de Anhatomirim. Escolha o seu ritmo — a gente cuida
+          do resto.
+        </p>
+        <div class="hero__tags">
+          <span class="hero__tag"><i class="fa-solid fa-paw"></i> Pet friendly</span>
+          <span class="hero__tag"><i class="fa-solid fa-child"></i> Classificação livre</span>
+          <span class="hero__tag"><i class="fa-solid fa-shield-halved"></i> Habilitada pela Marinha</span>
+        </div>
+      </div>
+
+      <aside class="hero__card">
+        <p class="hero__card-label">A partir de</p>
+        <!-- ⚠️ PREÇO MÍNIMO — atualizar -->
+        <p class="hero__card-price">R$ 100<small>/pessoa</small></p>
+        <p class="hero__card-note">
+          <i class="fa-solid fa-layer-group"></i>
+          3 experiências disponíveis
+        </p>
+        <a href="#experiencias" class="btn">
+          <i class="fa-solid fa-arrow-down" style="font-size:.85em;"></i>
+          Escolher experiência
+        </a>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20ajuda%20para%20escolher%20entre%20Pocket%2C%20Full%20e%20Full%20%2B%20Anhatomirim."
+           target="_blank" rel="noopener" class="btn btn--ghost">
+          <i class="fab fa-whatsapp"></i>
+          Falar com a Sustaina
+        </a>
+        <p class="hero__card-agent">
+          <i class="fa-solid fa-shield-halved"></i>
+          Atendimento direto pela equipe Sustaina Trip.
+        </p>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       QUICK INFO
+  ========================================================= -->
+  <section class="quick-info">
+    <div class="quick-info__inner">
+      <div class="qi">
+        <div class="qi__icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="qi__info">
+          <span class="qi__label">Embarque</span>
+          <span class="qi__value">Trapiche de Canasvieiras</span>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi__icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="qi__info">
+          <span class="qi__label">Duração</span>
+          <span class="qi__value">2h · 4h · 5h</span>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi__icon"><i class="fa-solid fa-sun"></i></div>
+        <div class="qi__info">
+          <span class="qi__label">Saídas</span>
+          <span class="qi__value">Diárias · consulte</span>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi__icon"><i class="fa-solid fa-headset"></i></div>
+        <div class="qi__info">
+          <span class="qi__label">Atendimento</span>
+          <span class="qi__value">Sustaina Trip · direto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SELECTOR — 3 EXPERIÊNCIAS
+  ========================================================= -->
+  <section class="selector" id="experiencias">
+    <div class="selector__inner">
+      <div class="reveal">
+        <p class="kicker">Escolha sua experiência</p>
+        <h2 class="title">Três passeios, <em>uma mesma Ilha.</em></h2>
+        <p class="desc">
+          Todos saem do trapiche de Canasvieiras, com a mesma
+          tripulação, os mesmos barcos temáticos e a mesma animação
+          a bordo. A diferença está no tempo e no alcance do roteiro.
+        </p>
+      </div>
+
+      <div class="selector__grid">
+
+        <!-- CARD POCKET -->
+        <div class="product-card reveal">
+          <span class="product-card__badge">
+            <i class="fa-solid fa-compass"></i> Pocket
+          </span>
+          <div class="product-card__duration">2h<small>de passeio</small></div>
+          <h3 class="product-card__name">Pirata Pocket</h3>
+          <p class="product-card__desc">
+            O gostinho do mar sem comprometer o dia. Praias do norte
+            e banho de mar na Ilha do Francês.
+          </p>
+          <div class="product-card__price">
+            R$ 100 <small>/pessoa</small>
+          </div>
+          <a href="#pocket" class="product-card__cta">
+            Ver detalhes
+            <i class="fa-solid fa-arrow-down" style="font-size:.75em;"></i>
+          </a>
+        </div>
+
+        <!-- CARD FULL (destaque) -->
+        <div class="product-card product-card--highlight reveal" style="transition-delay:.1s;">
+          <span class="product-card__badge">
+            <i class="fa-solid fa-ship"></i> Full
+          </span>
+          <div class="product-card__duration">4h<small>de passeio</small></div>
+          <h3 class="product-card__name">Pirata Full</h3>
+          <p class="product-card__desc">
+            O clássico da casa. Navegação completa pelas praias do
+            norte e vista da Baía dos Golfinhos.
+          </p>
+          <div class="product-card__price">
+            R$ 180 <small>/pessoa</small>
+          </div>
+          <a href="#full" class="product-card__cta">
+            Ver detalhes
+            <i class="fa-solid fa-arrow-down" style="font-size:.75em;"></i>
+          </a>
+        </div>
+
+        <!-- CARD FULL + ANHATOMIRIM -->
+        <div class="product-card reveal" style="transition-delay:.2s;">
+          <span class="product-card__badge">
+            <i class="fa-solid fa-fort-awesome"></i> Full +
+          </span>
+          <div class="product-card__duration">5h<small>de passeio</small></div>
+          <h3 class="product-card__name">Full + Anhatomirim</h3>
+          <p class="product-card__desc">
+            Tudo do Full, mais a Fortaleza de Santa Cruz de
+            Anhatomirim. Para quem quer a experiência inteira.
+          </p>
+          <div class="product-card__price">
+            R$ 250 <small>/pessoa</small>
+          </div>
+          <a href="#full-anhatomirim" class="product-card__cta">
+            Ver detalhes
+            <i class="fa-solid fa-arrow-down" style="font-size:.75em;"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PRODUTO 1 — POCKET (2h)
+  ========================================================= -->
+  <section class="product" id="pocket">
+    <div class="product__inner">
+      <div class="product__header reveal">
+        <span class="product__badge">
+          <i class="fa-solid fa-compass"></i> Pocket · 2h
+        </span>
+        <h2 class="product__title">
+          O gostinho do <em>mar pirata</em>.
+        </h2>
+        <div class="product__meta">
+          <span><i class="fa-solid fa-clock"></i> 2 horas</span>
+          <span><i class="fa-solid fa-location-dot"></i> Canasvieiras</span>
+          <span><i class="fa-solid fa-child"></i> Classificação livre</span>
+        </div>
+        <p class="product__sub">
+          Para quem tem pouco tempo, viaja com criança pequena ou
+          quer apenas sentir a brisa antes de voltar pra praia.
+        </p>
+      </div>
+
+      <div class="product__body reveal">
+        <p>
+          A escuna pirata parte do <strong>Trapiche de Canasvieiras</strong>
+          e navega pelas praias do norte da Ilha com paradas cênicas
+          e a animação temática que consagrou as Escunas Pirata. No
+          caminho, você avista a <strong>Cachoeira do Bom Jesus</strong>
+          e a <strong>Ponta das Canas</strong> — duas das praias mais
+          bonitas do norte.
+        </p>
+        <p>
+          A parada principal é para <strong>banho de mar na Ilha do
+          Francês</strong>, com água calma e transparente. Leve roupa
+          de banho e protetor solar.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <p class="kicker" style="margin-top:2.5rem;">Roteiro</p>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <span class="timeline__time">Embarque</span>
+            <h3 class="timeline__title">Trapiche de Canasvieiras</h3>
+            <p class="timeline__desc">
+              Chegue com 15 minutos de antecedência. Briefing de
+              segurança a bordo.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Navegação</span>
+            <h3 class="timeline__title">Praias do norte da Ilha</h3>
+            <p class="timeline__desc">
+              Vista panorâmica da <strong>Cachoeira do Bom Jesus</strong>
+              e da <strong>Ponta das Canas</strong>.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Parada</span>
+            <h3 class="timeline__title">Banho na Ilha do Francês</h3>
+            <p class="timeline__desc">
+              Águas calmas e transparentes — ideal para relaxar.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Retorno</span>
+            <h3 class="timeline__title">Volta ao trapiche</h3>
+            <p class="timeline__desc">
+              Retorno ao ponto de embarque em Canasvieiras.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="reveal">
+        <p class="kicker" style="margin-top:2.5rem;">O que está incluso</p>
+        <div class="includes">
+          <div class="include-card include-card--yes">
+            <div class="include-card__head">
+              <div class="include-card__icon"><i class="fa-solid fa-check"></i></div>
+              <h3 class="include-card__title">Está incluso</h3>
+            </div>
+            <ul class="include-list">
+              <li>Passeio de escuna de ~2 horas</li>
+              <li>Navegação pelas praias do norte</li>
+              <li>Vistas da Cachoeira do Bom Jesus e Ponta das Canas</li>
+              <li>Parada para banho na Ilha do Francês</li>
+              <li>Animação e narração a bordo</li>
+              <li>Curadoria, reserva e atendimento Sustaina</li>
+            </ul>
+          </div>
+          <div class="include-card include-card--no">
+            <div class="include-card__head">
+              <div class="include-card__icon"><i class="fa-solid fa-xmark"></i></div>
+              <h3 class="include-card__title">Não está incluso</h3>
+            </div>
+            <ul class="include-list">
+              <li>Bebidas (vendidas a bordo)</li>
+              <li>Alimentação</li>
+              <li>Transporte até o trapiche</li>
+              <li>Despesas pessoais</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="product__cta-wrap reveal">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20reservar%20o%20Pirata%20Pocket%20(2h)%20com%20a%20Sustaina."
+           target="_blank" rel="noopener" class="btn btn--wa btn--large">
+          <i class="fab fa-whatsapp"></i>
+          Reservar o Pocket · R$ 100
+        </a>
+        <p class="product__cta-note">
+          <i class="fa-solid fa-circle-check"></i>
+          Confirmação direta com a equipe Sustaina
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PRODUTO 2 — FULL (4h)
+  ========================================================= -->
+  <section class="product product--alt" id="full">
+    <div class="product__inner">
+      <div class="product__header reveal">
+        <span class="product__badge">
+          <i class="fa-solid fa-ship"></i> Full · 4h
+        </span>
+        <h2 class="product__title">
+          O clássico <em>da casa</em>.
+        </h2>
+        <div class="product__meta">
+          <span><i class="fa-solid fa-clock"></i> 4 horas</span>
+          <span><i class="fa-solid fa-location-dot"></i> Canasvieiras</span>
+          <span><i class="fa-solid fa-fish"></i> Baía dos Golfinhos</span>
+        </div>
+        <p class="product__sub">
+          O passeio mais procurado. Tempo suficiente para navegar,
+          parar, nadar, almoçar e voltar sem pressa.
+        </p>
+      </div>
+
+      <div class="product__body reveal">
+        <p>
+          O <strong>Pirata Full</strong> é a experiência completa de
+          meio período. A escuna navega pelas praias do norte da Ilha,
+          contorna pontos mais distantes e chega à
+          <strong>Baía dos Golfinhos</strong> — onde o avistamento
+          depende do dia, mas a paisagem é sempre recompensadora.
+        </p>
+        <p>
+          Há parada para banho em águas calmas e tempo hábil para
+          um almoço tranquilo na volta. Ideal para famílias e grupos
+          de amigos que querem o equilíbrio entre aventura e descanso.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <p class="kicker" style="margin-top:2.5rem;">Roteiro</p>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <span class="timeline__time">Embarque</span>
+            <h3 class="timeline__title">Trapiche de Canasvieiras</h3>
+            <p class="timeline__desc">
+              Chegue com 15 minutos de antecedência.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Navegação</span>
+            <h3 class="timeline__title">Praias do norte e além</h3>
+            <p class="timeline__desc">
+              <strong>Cachoeira do Bom Jesus</strong>,
+              <strong>Ponta das Canas</strong> e outros pontos
+              do litoral norte.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Parada</span>
+            <h3 class="timeline__title">Banho de mar</h3>
+            <p class="timeline__desc">
+              Parada em águas calmas para nadar com segurança.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Navegação</span>
+            <h3 class="timeline__title">Baía dos Golfinhos</h3>
+            <p class="timeline__desc">
+              Vista panorâmica — avistamento depende do dia, mas a
+              paisagem é sempre bonita.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Retorno</span>
+            <h3 class="timeline__title">Volta ao trapiche</h3>
+            <p class="timeline__desc">
+              Retorno com tempo hábil para almoçar na região.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="reveal">
+        <p class="kicker" style="margin-top:2.5rem;">O que está incluso</p>
+        <div class="includes">
+          <div class="include-card include-card--yes">
+            <div class="include-card__head">
+              <div class="include-card__icon"><i class="fa-solid fa-check"></i></div>
+              <h3 class="include-card__title">Está incluso</h3>
+            </div>
+            <ul class="include-list">
+              <li>Passeio de escuna de ~4 horas</li>
+              <li>Roteiro completo pelas praias do norte</li>
+              <li>Vista da Baía dos Golfinhos</li>
+              <li>Parada para banho de mar</li>
+              <li>Animação e narração a bordo</li>
+              <li>Curadoria, reserva e atendimento Sustaina</li>
+            </ul>
+          </div>
+          <div class="include-card include-card--no">
+            <div class="include-card__head">
+              <div class="include-card__icon"><i class="fa-solid fa-xmark"></i></div>
+              <h3 class="include-card__title">Não está incluso</h3>
+            </div>
+            <ul class="include-list">
+              <li>Bebidas (vendidas a bordo)</li>
+              <li>Alimentação</li>
+              <li>Transporte até o trapiche</li>
+              <li>Despesas pessoais</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="product__cta-wrap reveal">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20reservar%20o%20Pirata%20Full%20(4h)%20com%20a%20Sustaina."
+           target="_blank" rel="noopener" class="btn btn--wa btn--large">
+          <i class="fab fa-whatsapp"></i>
+          Reservar o Full · R$ 180
+        </a>
+        <p class="product__cta-note">
+          <i class="fa-solid fa-circle-check"></i>
+          Confirmação direta com a equipe Sustaina
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PRODUTO 3 — FULL + ANHATOMIRIM
+  ========================================================= -->
+  <section class="product" id="full-anhatomirim">
+    <div class="product__inner">
+      <div class="product__header reveal">
+        <span class="product__badge">
+          <i class="fa-solid fa-fort-awesome"></i> Full + Anhatomirim
+        </span>
+        <h2 class="product__title">
+          A experiência <em>inteira</em>.
+        </h2>
+        <div class="product__meta">
+          <span><i class="fa-solid fa-clock"></i> ~5 horas</span>
+          <span><i class="fa-solid fa-fort-awesome"></i> Fortaleza histórica</span>
+          <span><i class="fa-solid fa-fish"></i> Baía dos Golfinhos</span>
+        </div>
+        <p class="product__sub">
+          Tudo do Full, mais a parada na Fortaleza de Santa Cruz de
+          Anhatomirim. Para quem quer história, mar e paisagem no
+          mesmo dia.
+        </p>
+      </div>
+
+      <div class="product__body reveal">
+        <p>
+          O <strong>Full + Anhatomirim</strong> é a versão mais
+          completa do passeio pirata. Além de todo o roteiro do Full,
+          você desembarca na <strong>Ilha de Anhatomirim</strong> para
+          visitar a <strong>Fortaleza de Santa Cruz</strong> — uma das
+          construções militares mais importantes do Brasil colonial,
+          com vista aberta para a baía e para o continente.
+        </p>
+        <p>
+          É o passeio certo para quem quer <strong>história e mar no
+          mesmo dia</strong>, tem o dia inteiro disponível e não se
+          importa em caminhar um pouco na fortaleza.
+        </p>
+        <p>
+          <em>Nota:</em> a visita interna à fortaleza depende do
+          calendário de funcionamento do IPHAN. Confirmamos a
+          disponibilidade no momento da reserva.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <p class="kicker" style="margin-top:2.5rem;">Roteiro</p>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <span class="timeline__time">Embarque</span>
+            <h3 class="timeline__title">Trapiche de Canasvieiras</h3>
+            <p class="timeline__desc">
+              Chegue com 15 minutos de antecedência.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Navegação</span>
+            <h3 class="timeline__title">Praias do norte e Baía dos Golfinhos</h3>
+            <p class="timeline__desc">
+              Roteiro completo do Full, com vista da Baía dos
+              Golfinhos.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Desembarque</span>
+            <h3 class="timeline__title">Fortaleza de Santa Cruz de Anhatomirim</h3>
+            <p class="timeline__desc">
+              Visita à fortaleza histórica (sujeita ao calendário
+              de funcionamento do IPHAN).
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Parada</span>
+            <h3 class="timeline__title">Banho de mar</h3>
+            <p class="timeline__desc">
+              Tempo para nadar em águas calmas antes do retorno.
+            </p>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">Retorno</span>
+            <h3 class="timeline__title">Volta ao trapiche</h3>
+            <p class="timeline__desc">
+              Retorno no fim do dia, com a Ilha por outro ângulo.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="reveal">
+        <p class="kicker" style="margin-top:2.5rem;">O que está incluso</p>
+        <div class="includes">
+          <div class="include-card include-card--yes">
+            <div class="include-card__head">
+              <div class="include-card__icon"><i class="fa-solid fa-check"></i></div>
+              <h3 class="include-card__title">Está incluso</h3>
+            </div>
+            <ul class="include-list">
+              <li>Passeio de escuna de ~5 horas</li>
+              <li>Roteiro completo pelas praias do norte</li>
+              <li>Vista da Baía dos Golfinhos</li>
+              <li>Desembarque em Anhatomirim</li>
+              <li>Visita à Fortaleza de Santa Cruz*</li>
+              <li>Parada para banho de mar</li>
+              <li>Animação e narração a bordo</li>
+              <li>Curadoria, reserva e atendimento Sustaina</li>
+            </ul>
+          </div>
+          <div class="include-card include-card--no">
+            <div class="include-card__head">
+              <div class="include-card__icon"><i class="fa-solid fa-xmark"></i></div>
+              <h3 class="include-card__title">Não está incluso</h3>
+            </div>
+            <ul class="include-list">
+              <li>Ingresso da Fortaleza de Anhatomirim (quando cobrado)</li>
+              <li>Bebidas (vendidas a bordo)</li>
+              <li>Alimentação</li>
+              <li>Transporte até o trapiche</li>
+              <li>Despesas pessoais</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="product__cta-wrap reveal">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20reservar%20o%20Pirata%20Full%20%2B%20Anhatomirim%20com%20a%20Sustaina."
+           target="_blank" rel="noopener" class="btn btn--wa btn--large">
+          <i class="fab fa-whatsapp"></i>
+          Reservar Full + Anhatomirim · R$ 250
+        </a>
+        <p class="product__cta-note">
+          <i class="fa-solid fa-circle-check"></i>
+          Confirmação direta com a equipe Sustaina
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHY SUSTAINA
+  ========================================================= -->
+  <section class="section section--forest">
+    <div class="section__inner section__inner--wide">
+      <div class="reveal">
+        <p class="kicker">Por que reservar com a gente</p>
+        <h2 class="title">Você compra com a <em>Sustaina</em>. A gente cuida do resto.</h2>
+        <p class="desc">
+          Curadoria, reserva, embarque e suporte durante o passeio.
+          Você não precisa falar com ninguém além da nossa equipe.
+        </p>
+      </div>
+
+      <div class="why">
+
+        <div class="why__card reveal">
+          <div class="why__num">01</div>
+          <h3 class="why__title">Curadoria de verdade.</h3>
+          <p class="why__desc">
+            Testamos os três roteiros antes de oferecer. Conhecemos
+            a tripulação, o barco e o ritmo de cada experiência.
+            Recomendamos o que a gente recomenda pra nossa família.
+          </p>
+        </div>
+
+        <div class="why__card reveal">
+          <div class="why__num">02</div>
+          <h3 class="why__title">Reserva direta com a gente.</h3>
+          <p class="why__desc">
+            Você fala com uma pessoa real da nossa equipe no WhatsApp.
+            Não com robô, não com call center, não com a operadora.
+            A Sustaina é seu único canal do início ao fim.
+          </p>
+        </div>
+
+        <div class="why__card reveal">
+          <div class="why__num">03</div>
+          <h3 class="why__title">Suporte no dia.</h3>
+          <p class="why__desc">
+            Dúvida no embarque? Atraso? Chuva? Qualquer imprevisto,
+            você tem nosso WhatsApp à mão. A gente resolve junto
+            com você e com o parceiro.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       OBSERVAÇÕES
+  ========================================================= -->
+  <section class="section">
+    <div class="section__inner">
+      <div class="reveal">
+        <p class="kicker">Antes de reservar</p>
+        <h2 class="title">Informações <em>importantes</em>.</h2>
+      </div>
+
+      <div class="notes">
+
+        <div class="note reveal">
+          <div class="note__icon"><i class="fa-solid fa-paw"></i></div>
+          <p class="note__text">
+            <strong>Pet friendly em todos os passeios.</strong> Animais
+            de estimação são bem-vindos a bordo. Para garantir uma
+            experiência segura e agradável, consulte o regulamento
+            pelo WhatsApp antes de reservar.
+          </p>
+        </div>
+
+        <div class="note reveal">
+          <div class="note__icon"><i class="fa-solid fa-circle-info"></i></div>
+          <p class="note__text">
+            <strong>Confirmação de saída:</strong> caso o número
+            mínimo de passageiros não seja atingido, o valor pago
+            será <strong>integralmente reembolsado pela Sustaina</strong>.
+            Você não corre risco.
+          </p>
+        </div>
+
+        <div class="note reveal">
+          <div class="note__icon"><i class="fa-solid fa-fort-awesome"></i></div>
+          <p class="note__text">
+            <strong>Full + Anhatomirim:</strong> a visita à fortaleza
+            depende do calendário de funcionamento do IPHAN. Confirmamos
+            a disponibilidade no momento da reserva — e, se estiver
+            fechada, você pode optar pelo Full tradicional ou remarcar.
+          </p>
+        </div>
+
+        <div class="note reveal">
+          <div class="note__icon"><i class="fa-solid fa-wine-bottle"></i></div>
+          <p class="note__text">
+            <strong>Garrafas e copos de vidro</strong> não são
+            permitidos a bordo, por questões de segurança. Leve sua
+            bebida em recipientes plásticos ou de alumínio.
+          </p>
+        </div>
+
+        <div class="note reveal">
+          <div class="note__icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <p class="note__text">
+            <strong>Atenção aos seus pertences.</strong> Não nos
+            responsabilizamos por objetos pessoais perdidos durante
+            o passeio — com atenção especial a óculos e celulares
+            no embarque e desembarque.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GALERIA
+  ========================================================= -->
+  <section class="section section--forest">
+    <div class="section__inner section__inner--wide">
+      <div class="reveal" style="text-align: center;">
+        <p class="kicker" style="justify-content: center;">Um pouco do que te espera</p>
+        <h2 class="title" style="margin-left: auto; margin-right: auto;">
+          O norte da Ilha, por <em>outro ângulo</em>.
+        </h2>
+      </div>
+
+      <div class="gallery reveal">
+        <div class="gallery__item">
+          <img src="assets/img/Img2.webp" alt="Escuna pirata em Canasvieiras" loading="lazy" onerror="this.style.opacity='.4'">
+        </div>
+        <div class="gallery__item">
+          <img src="assets/img/Img2.webp" alt="Ponta das Canas" loading="lazy" onerror="this.style.opacity='.4'">
+        </div>
+        <div class="gallery__item">
+          <img src="assets/img/Img2.webp" alt="Ilha do Francês" loading="lazy" onerror="this.style.opacity='.4'">
+        </div>
+        <div class="gallery__item">
+          <img src="assets/img/Img2.webp" alt="Fortaleza de Anhatomirim" loading="lazy" onerror="this.style.opacity='.4'">
+        </div>
+        <div class="gallery__item">
+          <img src="assets/img/Img2.webp" alt="Baía dos Golfinhos" loading="lazy" onerror="this.style.opacity='.4'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CTA FINAL
+  ========================================================= -->
+  <section class="cta-block" id="reservar">
+    <div class="cta-block__inner reveal">
+      <h2>Qual vai ser<br><em>a sua?</em></h2>
+      <p>
+        Não consegue decidir? Manda uma mensagem — a gente te ajuda
+        a escolher pelo tempo, perfil e orçamento.
+      </p>
+      <div class="cta-block__actions">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20ajuda%20para%20escolher%20entre%20Pocket%2C%20Full%20e%20Full%20%2B%20Anhatomirim."
+           target="_blank" rel="noopener" class="btn btn--wa btn--large">
+          <i class="fab fa-whatsapp"></i>
+          Falar com a Sustaina
+        </a>
+        <a href="tel:+5548988742011" class="btn btn--ghost btn--large">
+          <i class="fa-solid fa-phone" style="font-size:.9em;"></i>
+          (48) 98874-2011
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       QUEM CUIDA DE VOCÊ
+  ========================================================= -->
+  <section class="section">
+    <div class="section__inner">
+      <div class="reveal" style="text-align: center;">
+        <p class="kicker" style="justify-content: center;">Quem cuida de você</p>
+        <h2 class="title" style="margin-left: auto; margin-right: auto;">
+          Por trás da reserva, <em>gente de verdade</em>.
+        </h2>
+      </div>
+
+      <div class="who">
+
+        <div class="who__card reveal">
+          <div class="who__head">
+            <div class="who__avatar">
+              <img src="assets/img/logo_bg.png" alt="Sustaina Trip" onerror="this.style.display='none'">
+            </div>
+            <div>
+              <div class="who__name">Sustaina Trip</div>
+              <div class="who__role">Curadoria & organização</div>
+            </div>
+          </div>
+          <div class="who__body">
+            <p>
+              Somos uma agência de turismo de Florianópolis. Testamos,
+              selecionamos e organizamos cada passeio do catálogo. As
+              Escunas Pirata são parceiras de confiança há tempos —
+              conhecemos os barcos, a tripulação e os três roteiros
+              de cor.
+            </p>
+            <p>
+              Você compra com a gente. A gente confirma a reserva com
+              o parceiro local, te envia todas as instruções e fica à
+              disposição no dia do passeio.
+            </p>
+          </div>
+          <div class="who__badges">
+            <span class="who__badge"><i class="fa-solid fa-certificate"></i> Cadastur</span>
+            <span class="who__badge"><i class="fa-solid fa-shield-halved"></i> Site Seguro</span>
+            <span class="who__badge"><i class="fa-solid fa-headset"></i> Atendimento humano</span>
+          </div>
+        </div>
+
+        <div class="who__card reveal">
+          <h3 class="kicker" style="margin-bottom: 1.25rem;">Canais de atendimento</h3>
+          <div class="contact-list">
+
+            <div class="contact-item">
+              <i class="fab fa-whatsapp"></i>
+              <div>
+                <div class="contact-item__label">WhatsApp</div>
+                <div class="contact-item__value">
+                  <a href="https://wa.me/5548988742011" target="_blank" rel="noopener">
+                    (48) 98874-2011
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <div class="contact-item__label">Telefone</div>
+                <div class="contact-item__value">
+                  <a href="tel:+5548988742011">(48) 98874-2011</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <div class="contact-item__label">E-mail</div>
+                <div class="contact-item__value">
+                  <a href="mailto:contato@sustainatrip.com.br">contato@sustainatrip.com.br</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <i class="fab fa-instagram"></i>
+              <div>
+                <div class="contact-item__label">Instagram</div>
+                <div class="contact-item__value">
+                  <a href="https://www.instagram.com/sustainatrip.tur" target="_blank" rel="noopener">
+                    @sustainatrip.tur
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <p class="transparency reveal">
+        <i class="fa-solid fa-circle-info"></i>
+        A Sustaina Trip atua como agência de viagens e curadoria. A
+        operação náutica é realizada por parceiro local credenciado
+        (Cadastur). Você compra com a gente, a gente cuida de tudo —
+        do primeiro contato ao retorno do passeio.
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="footer">
+  <div class="footer__inner">
+
+    <div>
+      <a class="footer__brand" href="./index.html">
+        <img src="assets/img/logo_bg.png" alt="Sustaina Trip" />
+        <span>Sustaina Trip</span>
+      </a>
+      <p class="footer__tagline">
+        Tem viagens que a gente faz. E tem viagens que fazem a gente.
+        A gente organiza as segundas.
+      </p>
+    </div>
+
+    <div>
+      <h4 class="footer__title">Navegue</h4>
+      <ul>
+        <li><a href="./index.html">Início</a></li>
+        <li><a href="./index.html#vivencias">Vivências</a></li>
+        <li><a href="./index.html#roteiros">Passeios</a></li>
+        <li><a href="./index.html#transfer">Transfer</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer__title">Institucional</h4>
+      <ul>
+        <li><a href="./sobre.html">Sobre nós</a></li>
+        <li><a href="./termos.html">Termos & Políticas</a></li>
+        <li><a href="https://blog.sustainatrip.com.br/" target="_blank" rel="noopener">Blog</a></li>
+        <li><a href="./index.html#cta">Contato</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__contact">
+      <h4 class="footer__title">Contato</h4>
+      <p><a href="mailto:contato@sustainatrip.com.br">contato@sustainatrip.com.br</a></p>
+      <p><a href="https://wa.me/5548988742011" target="_blank" rel="noopener">(48) 98874-2011</a></p>
+      <div class="footer__social">
+        <a href="https://www.instagram.com/sustainatrip.tur" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/5548988742011" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+  <p class="footer__bottom">
+    © 2026 Sustaina Trip Turismo — Feito na Ilha de Santa Catarina, com quem vive nela.
+  </p>
+</footer>
+
+<!-- Sticky booking (mobile) -->
+<div class="sticky-booking" id="stickyBooking">
+  <div class="sticky-booking__price">
+    A partir de R$ 100
+    <small>3 experiências</small>
+  </div>
+  <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20ajuda%20para%20escolher%20entre%20Pocket%2C%20Full%20e%20Full%20%2B%20Anhatomirim."
+     target="_blank" rel="noopener" class="btn btn--wa">
+    <i class="fab fa-whatsapp"></i>
+    Escolher
+  </a>
+</div>
+
+<a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Vim%20pelo%20site."
+   class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  const progressBar   = document.getElementById('progressBar');
+  const nav           = document.getElementById('nav');
+  const navToggle     = document.getElementById('navToggle');
+  const waFloat       = document.getElementById('waFloat');
+  const stickyBooking = document.getElementById('stickyBooking');
+
+  let ticking = false;
+
+  function update() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+
+    progressBar.style.width = ((max > 0 ? y / max : 0) * 100) + '%';
+    nav.classList.toggle('is-scrolled', y > 40);
+    waFloat.classList.toggle('is-visible', y > window.innerHeight * 0.9);
+
+    if (stickyBooking) {
+      const showSticky = y > window.innerHeight * 0.7 && y < max - 200;
+      stickyBooking.classList.toggle('is-visible', showSticky);
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+
+  window.addEventListener('resize', update);
+  update();
+
+  /* Reveal */
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* Menu mobile */
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      const links = document.querySelector('.nav__links');
+      if (!links) return;
+      const isOpen = links.style.display === 'flex';
+      if (isOpen) {
+        links.style.cssText = '';
+      } else {
+        links.style.cssText = 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(3,6,14,.98);padding:1.5rem 2rem;border-bottom:1px solid rgba(240,236,224,.08);gap:1.25rem;';
+      }
+    });
+  }
+
+  document.querySelectorAll('.nav__links a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        const links = document.querySelector('.nav__links');
+        if (links) links.style.cssText = '';
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
