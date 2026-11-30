@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Sustaina Trip — A Ilha tá esperando</title>
-  <meta name="description" content="Chegou. A Ilha faz o resto. Vivências autênticas em Florianópolis, com quem vive aqui." />
-  <meta property="og:title" content="Sustaina Trip — A Ilha tá esperando" />
-  <meta property="og:description" content="Tem viagens que a gente faz. E tem viagens que fazem a gente." />
+  <title>Sustaina Trip — Florianópolis com quem vive aqui</title>
+  <meta name="description" content="Passeios, transfer e experiências em Florianópolis — organizados por quem vive aqui. Sem pacotes, sem intermediários." />
+  <meta property="og:title" content="Sustaina Trip — Florianópolis com quem vive aqui" />
+  <meta property="og:description" content="Passeios, transfer e experiências em Florianópolis. Do primeiro contato ao último pôr do sol." />
   <meta property="og:image" content="assets/img/20251227_174637-EFFECTS.webp" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#03060e" />
@@ -170,6 +170,18 @@
     padding: .5rem;
   }
 
+  /* Menu mobile aberto */
+  .nav__links.is-open {
+    display: flex;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: rgba(3, 6, 14, .98);
+    padding: 2rem;
+    border-bottom: 1px solid var(--line);
+    gap: 1.25rem;
+  }
+
   /* =====================================================
      BOTÕES
   ===================================================== */
@@ -213,11 +225,9 @@
     box-shadow: 0 14px 34px -10px rgba(37, 211, 102, .5);
   }
   .btn--large { padding: 1.15rem 2.25rem; font-size: .98rem; }
-  .btn--small { padding: .7rem 1.2rem; font-size: .78rem; }
-  .btn--full { width: 100%; }
 
   /* =====================================================
-     HERO CINEMATOGRÁFICO
+     HERO
   ===================================================== */
   .hero {
     position: relative;
@@ -289,7 +299,7 @@
     font-size: clamp(1.15rem, 1.8vw, 1.4rem);
     color: rgba(240, 236, 224, .72);
     margin-top: 2rem;
-    max-width: 30ch;
+    max-width: 32ch;
     font-weight: 300;
     line-height: 1.5;
     opacity: 0;
@@ -301,411 +311,9 @@
     opacity: 0;
     animation: fadeUp 1.4s var(--ease) 1.35s forwards;
   }
-  .hero__scroll {
-    position: absolute;
-    bottom: 2rem; right: clamp(1.5rem, 6vw, 4rem);
-    display: flex; align-items: center; gap: .85rem;
-    font-size: .65rem;
-    letter-spacing: .35em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    z-index: 2;
-    opacity: 0;
-    animation: fadeUp 1.4s var(--ease) 1.7s forwards;
-  }
-  .hero__scroll svg { animation: bob 2.2s ease-in-out infinite; }
-  @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(7px); }
-  }
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(28px); }
     to   { opacity: 1; transform: none; }
-  }
-
-  /* =====================================================
-     ABERTURA POÉTICA (entre hero e história)
-  ===================================================== */
-  .opening {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 6rem clamp(1.5rem, 6vw, 4rem);
-    background: var(--ink);
-    position: relative;
-    overflow: hidden;
-  }
-  .opening::before {
-    content: '';
-    position: absolute;
-    top: 20%; left: 50%;
-    transform: translateX(-50%);
-    width: 800px; height: 800px;
-    background: radial-gradient(circle, rgba(212, 160, 83, .08), transparent 60%);
-    pointer-events: none;
-  }
-  .opening__inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-  .opening__label {
-    font-size: .68rem;
-    letter-spacing: .4em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 3rem;
-  }
-  .opening__text {
-    font-family: var(--serif);
-    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
-    font-weight: 300;
-    line-height: 1.28;
-    letter-spacing: -.02em;
-    color: var(--cream);
-  }
-  .opening__text em {
-    font-style: italic;
-    color: var(--gold);
-    font-weight: 300;
-  }
-  .opening__text .line {
-    display: block;
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
-  }
-  .opening__text.is-visible .line { opacity: 1; transform: none; }
-  .opening__text.is-visible .line:nth-child(2) { transition-delay: .35s; }
-  .opening__text.is-visible .line:nth-child(3) { transition-delay: .7s; }
-
-  /* =====================================================
-     A HISTÓRIA (5 ATOS · STICKY)
-  ===================================================== */
-  .story {
-    position: relative;
-    height: 720vh; /* 5 atos × ~140vh */
-    background: var(--ink);
-  }
-
-  .story__stage {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  /* Céu que interpola */
-  .story__sky {
-    position: absolute; inset: 0;
-    background: linear-gradient(
-      to bottom,
-      var(--sky-top, #03060e) 0%,
-      var(--sky-mid, #0a1220) 55%,
-      var(--sky-bot, #0f1830) 100%
-    );
-    z-index: 0;
-    transition: background .12s linear;
-  }
-
-  /* Estrelas */
-  .story__stars {
-    position: absolute; inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    transition: opacity .3s linear;
-  }
-  .star {
-    position: absolute;
-    width: 1.5px; height: 1.5px;
-    background: #fff;
-    border-radius: 50%;
-    animation: twinkle 3s ease-in-out infinite;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: .15; }
-    50%      { opacity: 1; }
-  }
-
-  /* Brilho do horizonte */
-  .story__glow {
-    position: absolute; inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    transition: background .25s linear;
-  }
-
-  /* Sol/lua */
-  .story__lum {
-    position: absolute;
-    width: clamp(70px, 9vmin, 110px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    transition: background .2s, box-shadow .2s;
-    will-change: left, top;
-  }
-
-  /* Vignette */
-  .story__vignette {
-    position: absolute; inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(3, 6, 14, .5) 100%);
-  }
-
-  /* Montanhas em camadas (parallax) */
-  .story__layer {
-    position: absolute;
-    bottom: 0; left: -10%;
-    width: 120%;
-    z-index: 4;
-    will-change: transform;
-  }
-  .story__layer--far  { height: 42vh; z-index: 4; }
-  .story__layer--mid  { height: 32vh; z-index: 5; }
-  .story__layer--near { height: 22vh; z-index: 6; }
-
-  /* Conteúdo textual dos atos */
-  .story__content {
-    position: absolute;
-    inset: 0;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
-    text-align: center;
-    padding: 0 1.5rem 12vh;
-    z-index: 8;
-    pointer-events: none;
-    color: var(--cream);
-  }
-
-  .act {
-    position: absolute;
-    inset: 0;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
-    text-align: center;
-    padding: 0 clamp(1.5rem, 6vw, 4rem) 15vh;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .8s var(--ease);
-    text-shadow: 0 2px 40px rgba(0, 0, 0, .5);
-  }
-  .act.is-active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .act__num {
-    font-family: var(--sans);
-    font-size: .65rem;
-    letter-spacing: .5em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 2.5rem;
-    padding: .35rem 1rem;
-    border: 1px solid rgba(212, 160, 83, .4);
-    border-radius: 100px;
-    background: rgba(3, 6, 14, .35);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-
-  .act__title {
-    font-family: var(--serif);
-    font-size: clamp(1.9rem, 6vw, 4.5rem);
-    font-weight: 200;
-    line-height: 1.08;
-    letter-spacing: -.035em;
-    max-width: 14ch;
-    margin-bottom: 1.75rem;
-    color: var(--cream);
-  }
-  .act__title em {
-    font-style: italic;
-    color: var(--gold);
-    font-weight: 300;
-  }
-
-  .act__body {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
-    line-height: 1.55;
-    color: rgba(240, 236, 224, .82);
-    max-width: 34ch;
-    font-weight: 300;
-  }
-
-  /* Indicador de capítulo (canto inferior) */
-  .story__indicator {
-    position: absolute;
-    bottom: 2rem; left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    display: flex; align-items: center; gap: .65rem;
-    font-family: var(--sans);
-    font-size: .6rem;
-    letter-spacing: .35em;
-    text-transform: uppercase;
-    color: rgba(240, 236, 224, .55);
-  }
-  .story__dot {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: rgba(240, 236, 224, .25);
-    transition: background .35s, transform .35s;
-  }
-  .story__dot.is-active {
-    background: var(--gold);
-    transform: scale(1.4);
-  }
-
-  /* =====================================================
-     MANIFESTO (missão + visão como poesia)
-  ===================================================== */
-  .manifesto {
-    padding: clamp(7rem, 15vh, 12rem) clamp(1.5rem, 6vw, 4rem);
-    background: var(--ink-2);
-    position: relative;
-    overflow: hidden;
-  }
-  .manifesto::before {
-    content: '';
-    position: absolute;
-    top: -20%; right: -10%;
-    width: 700px; height: 700px;
-    background: radial-gradient(circle, rgba(122, 157, 95, .07), transparent 70%);
-    pointer-events: none;
-  }
-  .manifesto__inner {
-    max-width: 900px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-  .manifesto__label {
-    font-size: .68rem;
-    letter-spacing: .4em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 3rem;
-    display: flex; align-items: center; gap: .85rem;
-  }
-  .manifesto__label::before {
-    content: '';
-    width: 28px; height: 1px;
-    background: var(--gold);
-  }
-  .manifesto__text {
-    font-family: var(--serif);
-    font-size: clamp(1.35rem, 3vw, 2.35rem);
-    font-weight: 300;
-    line-height: 1.4;
-    letter-spacing: -.015em;
-    color: var(--cream);
-  }
-  .manifesto__text p { margin-bottom: 1.5em; }
-  .manifesto__text p:last-child { margin-bottom: 0; }
-  .manifesto__text em {
-    font-style: italic;
-    color: var(--gold);
-    font-weight: 300;
-  }
-  .manifesto__signature {
-    margin-top: 4rem;
-    font-size: .65rem;
-    letter-spacing: .35em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex; align-items: center; gap: .85rem;
-  }
-  .manifesto__signature::before {
-    content: '';
-    width: 24px; height: 1px;
-    background: var(--sage);
-  }
-
-  /* =====================================================
-     DEPOIMENTOS (confiança emocional)
-  ===================================================== */
-  .testimonial {
-    padding: clamp(6rem, 12vh, 10rem) clamp(1.5rem, 6vw, 4rem);
-    background: var(--forest);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .testimonial__grid {
-    max-width: 1200px;
-    margin: 4rem auto 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-  }
-  .quote {
-    padding: 2.25rem 2rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    transition: transform .4s var(--ease), border-color .3s;
-  }
-  .quote:hover {
-    transform: translateY(-4px);
-    border-color: rgba(212, 160, 83, .25);
-  }
-  .quote::before {
-    content: '"';
-    position: absolute;
-    top: .75rem; left: 1.5rem;
-    font-family: var(--serif);
-    font-size: 5rem;
-    line-height: 1;
-    color: rgba(212, 160, 83, .12);
-  }
-  .quote__text {
-    font-family: var(--serif);
-    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-    font-weight: 300;
-    line-height: 1.45;
-    color: var(--cream);
-    margin-bottom: 1.75rem;
-    flex: 1;
-    position: relative;
-    z-index: 1;
-    font-style: italic;
-  }
-  .quote__author {
-    display: flex; align-items: center; gap: .85rem;
-    font-family: var(--sans);
-  }
-  .quote__avatar {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--sage), var(--gold));
-    display: grid; place-items: center;
-    font-family: var(--serif);
-    font-size: .9rem;
-    font-weight: 500;
-    color: var(--ink);
-    flex-shrink: 0;
-  }
-  .quote__info { display: flex; flex-direction: column; }
-  .quote__name {
-    font-size: .82rem;
-    font-weight: 600;
-    color: var(--cream);
-  }
-  .quote__meta {
-    font-size: .7rem;
-    color: var(--muted);
-    letter-spacing: .02em;
   }
 
   /* =====================================================
@@ -754,119 +362,7 @@
   }
 
   /* =====================================================
-     VIVÊNCIAS
-  ===================================================== */
-  .vivencias { background: var(--ink); }
-  .vivencias__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 1.75rem;
-    margin-top: 4rem;
-  }
-  .viv-card {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform .45s var(--ease), border-color .3s;
-  }
-  .viv-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(212, 160, 83, .3);
-  }
-  .viv-card__img {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: linear-gradient(135deg, var(--surface), var(--forest));
-  }
-  .viv-card__img img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform .9s var(--ease);
-  }
-  .viv-card:hover .viv-card__img img { transform: scale(1.07); }
-  .viv-card__img::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(3, 6, 14, .7) 0%, transparent 55%);
-    pointer-events: none;
-  }
-  .viv-card__num {
-    position: absolute;
-    top: 1.15rem; left: 1.35rem;
-    z-index: 2;
-    font-family: var(--serif);
-    font-size: 2.2rem;
-    font-weight: 200;
-    color: rgba(240, 236, 224, .9);
-    line-height: 1;
-    letter-spacing: -.03em;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, .5);
-  }
-  .viv-card__icon {
-    position: absolute;
-    top: 1.35rem; right: 1.35rem;
-    z-index: 2;
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    background: rgba(3, 6, 14, .7);
-    backdrop-filter: blur(8px);
-    border-radius: 50%;
-    color: var(--gold);
-    font-size: 1.05rem;
-    border: 1px solid rgba(212, 160, 83, .3);
-  }
-  .viv-card__body {
-    padding: 1.65rem 1.65rem 1.9rem;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .viv-card__tag {
-    font-size: .62rem;
-    letter-spacing: .32em;
-    text-transform: uppercase;
-    color: var(--sage);
-    margin-bottom: .7rem;
-    font-weight: 500;
-  }
-  .viv-card__title {
-    font-size: 1.5rem;
-    margin-bottom: .65rem;
-    line-height: 1.15;
-    font-weight: 400;
-  }
-  .viv-card__desc {
-    color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.65;
-    margin-bottom: 1.5rem;
-    flex: 1;
-  }
-  .viv-card__cta {
-    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-    width: 100%;
-    padding: .85rem 1.2rem;
-    background: rgba(37, 211, 102, .1);
-    color: #4ade80;
-    border: 1px solid rgba(37, 211, 102, .22);
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: .82rem;
-    font-weight: 600;
-    transition: background .25s, border-color .25s, color .25s;
-  }
-  .viv-card__cta:hover {
-    background: #25D366;
-    color: #fff;
-    border-color: #25D366;
-  }
-
-  /* =====================================================
-     COMO É VIAJAR (diferenciais reframed)
+     COMO É VIAJAR
   ===================================================== */
   .how {
     background: var(--forest);
@@ -914,7 +410,7 @@
   }
 
   /* =====================================================
-     ROTEIROS / CARDS
+     CARDS (ROTEIROS / PARCEIROS)
   ===================================================== */
   .cards {
     display: grid;
@@ -1119,175 +615,130 @@
   .parceiros { background: var(--ink); }
 
   /* =====================================================
-   TRUST BAR (rodapé) — selos de segurança, avaliações,
-   pagamentos e parceiros
-===================================================== */
-.trust-bar {
-  max-width: 1300px;
-  margin: 2.5rem auto 0;
-  padding: 2rem 0;
-  border-top: 1px solid var(--line);
-}
-.trust-bar__inner {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  flex-wrap: wrap;
-}
-.trust-bar__group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .85rem;
-  min-width: 0;
-}
-.trust-bar__label {
-  font-size: .6rem;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-  opacity: .8;
-}
-.trust-bar__items {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .4rem;
-}
-
-/* Badge base da trust bar */
-.tb-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .35rem;
-  height: 30px;
-  padding: 0 .6rem;
-  background: rgba(240, 236, 224, .03);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: .68rem;
-  font-weight: 500;
-  letter-spacing: .01em;
-  white-space: nowrap;
-  transition: color .2s, border-color .2s, background .2s, transform .2s;
-}
-.tb-badge:hover {
-  color: var(--cream);
-  border-color: rgba(212, 160, 83, .35);
-  background: rgba(212, 160, 83, .06);
-  transform: translateY(-1px);
-}
-.tb-badge svg { flex-shrink: 0; }
-.tb-badge__text { line-height: 1; }
-
-/* Pagamento — fundo claro para legibilidade das bandeiras */
-.tb-badge--pay {
-  height: 32px;
-  padding: 0 .55rem;
-  min-width: 46px;
-  background: #f5f1e8;
-  border-color: transparent;
-}
-.tb-badge--pay:hover {
-  background: #ffffff;
-  border-color: var(--gold);
-  transform: translateY(-1px);
-}
-.tb-pay-visa {
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  font-weight: 800;
-  font-style: italic;
-  font-size: .85rem;
-  letter-spacing: -.02em;
-  color: #1a1f71;
-}
-.tb-pay-amex {
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  font-weight: 800;
-  font-size: .66rem;
-  letter-spacing: -.01em;
-  color: #006fcf;
-}
-.tb-pay-elo {
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  font-weight: 800;
-  font-size: .85rem;
-  letter-spacing: -.03em;
-  color: #000;
-  text-transform: lowercase;
-}
-
-/* Responsivo */
-@media (max-width: 900px) {
-  .trust-bar { padding: 1.75rem 0; }
-  .trust-bar__inner { gap: 1.75rem; }
-}
-@media (max-width: 640px) {
+     TRUST BAR (rodapé)
+  ===================================================== */
+  .trust-bar {
+    max-width: 1300px;
+    margin: 2.5rem auto 0;
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+  }
   .trust-bar__inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    flex-wrap: wrap;
   }
   .trust-bar__group {
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--line);
-    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .85rem;
+    min-width: 0;
   }
-  .trust-bar__group:first-child {
-    padding-top: 0;
-    border-top: none;
+  .trust-bar__label {
+    font-size: .6rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    opacity: .8;
   }
-  .trust-bar__group:last-child { padding-bottom: 0; }
-  .trust-bar__items { justify-content: flex-start; }
-}
-  /* Badge que contém logo */
-.tb-badge--logo {
-  height: 34px;
-  padding: 0 .75rem;
-  min-width: 70px;
-}
+  .trust-bar__items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4rem;
+  }
 
-.tb-badge--logo img {
-  height: 18px;
-  width: auto;
-  max-width: 100px;
-  object-fit: contain;
-  /* Deixa o logo uniforme no tema escuro */
-  filter: grayscale(1) brightness(1.6) contrast(.9);
-  opacity: .65;
-  transition: filter .3s, opacity .3s;
-}
+  .tb-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    height: 30px;
+    padding: 0 .6rem;
+    background: rgba(240, 236, 224, .03);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s, background .2s, transform .2s;
+  }
+  .tb-badge:hover {
+    color: var(--cream);
+    border-color: rgba(212, 160, 83, .35);
+    background: rgba(212, 160, 83, .06);
+    transform: translateY(-1px);
+  }
+  .tb-badge svg { flex-shrink: 0; }
+  .tb-badge__text { line-height: 1; }
 
-/* Ao passar o mouse: revela a cor original */
-.tb-badge--logo:hover img {
-  filter: grayscale(0) brightness(1) contrast(1);
-  opacity: 1;
+  .tb-badge--pay {
+    height: 32px;
+    padding: 0 .55rem;
+    min-width: 46px;
+    background: #f5f1e8;
+    border-color: transparent;
   }
-  /* =====================================================
-     BLOG CTA
-  ===================================================== */
-  .blog-cta {
-    background: linear-gradient(135deg, #1a2c22 0%, #0f1813 100%);
-    position: relative;
-    overflow: hidden;
-    padding: clamp(5rem, 10vh, 8rem) clamp(1.5rem, 6vw, 4rem);
-    text-align: center;
+  .tb-badge--pay:hover {
+    background: #ffffff;
+    border-color: var(--gold);
+    transform: translateY(-1px);
   }
-  .blog-cta::before {
-    content: '';
-    position: absolute;
-    top: -50%; right: -10%;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(212, 160, 83, .12), transparent 70%);
-    pointer-events: none;
+  .tb-pay-visa {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: .85rem;
+    letter-spacing: -.02em;
+    color: #1a1f71;
   }
-  .blog-cta__inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .tb-pay-amex {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    font-size: .66rem;
+    letter-spacing: -.01em;
+    color: #006fcf;
+  }
+  .tb-pay-elo {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    font-size: .85rem;
+    letter-spacing: -.03em;
+    color: #000;
+    text-transform: lowercase;
+  }
+
+  .tb-badge--logo {
+    height: 34px;
+    padding: 0 .75rem;
+    min-width: 70px;
+  }
+  .tb-badge--logo img {
+    height: 18px;
+    width: auto;
+    max-width: 100px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.6) contrast(.9);
+    opacity: .65;
+    transition: filter .3s, opacity .3s;
+  }
+  .tb-badge--logo:hover img {
+    filter: grayscale(0) brightness(1) contrast(1);
+    opacity: 1;
+  }
+
+  .tb-badge--btn {
+    cursor: pointer;
+    font: inherit;
+  }
 
   /* =====================================================
      CTA FINAL
@@ -1329,116 +780,113 @@
     font-weight: 300;
     font-style: italic;
   }
-/* Botão que parece badge */
-.tb-badge--btn {
-  cursor: pointer;
-  font: inherit;
-}
 
-/* Modal do certificado */
-.cert-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-}
-.cert-modal[hidden] { display: none; }
+  /* =====================================================
+     MODAL CADASTUR
+  ===================================================== */
+  .cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+  }
+  .cert-modal[hidden] { display: none; }
+  .cert-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 6, 14, .85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .cert-modal__panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: certIn .35s cubic-bezier(.22, .61, .36, 1);
+  }
+  @keyframes certIn {
+    from { opacity: 0; transform: translateY(16px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+  }
+  .cert-modal__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .cert-modal__kicker {
+    font-size: .6rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .35rem;
+    font-weight: 600;
+  }
+  .cert-modal__title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+  .cert-modal__close {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .cert-modal__close:hover {
+    color: var(--cream);
+    border-color: var(--gold);
+    background: rgba(212, 160, 83, .08);
+  }
+  .cert-modal__body {
+    padding: 1.25rem 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+  }
+  .cert-modal__body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .cert-modal__foot {
+    padding: 1rem 1.5rem 1.5rem;
+    text-align: center;
+    font-size: .78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  .cert-modal__foot a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .cert-modal__foot a:hover { border-bottom-color: var(--gold); }
 
-.cert-modal__overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(3, 6, 14, .85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.cert-modal__panel {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  max-width: 720px;
-  width: 100%;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: certIn .35s cubic-bezier(.22, .61, .36, 1);
-}
-@keyframes certIn {
-  from { opacity: 0; transform: translateY(16px) scale(.98); }
-  to   { opacity: 1; transform: none; }
-}
-.cert-modal__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 1.5rem 1rem;
-  border-bottom: 1px solid var(--line);
-}
-.cert-modal__kicker {
-  font-size: .6rem;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: .35rem;
-  font-weight: 600;
-}
-.cert-modal__title {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 400;
-  color: var(--cream);
-  letter-spacing: -.01em;
-  line-height: 1.2;
-}
-.cert-modal__close {
-  width: 36px; height: 36px;
-  display: grid; place-items: center;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--muted);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: color .2s, border-color .2s, background .2s;
-}
-.cert-modal__close:hover {
-  color: var(--cream);
-  border-color: var(--gold);
-  background: rgba(212, 160, 83, .08);
-}
-.cert-modal__body {
-  padding: 1.25rem 1.5rem;
-  overflow-y: auto;
-  display: flex;
-  justify-content: center;
-}
-.cert-modal__body img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #fff;
-}
-.cert-modal__foot {
-  padding: 1rem 1.5rem 1.5rem;
-  text-align: center;
-  font-size: .78rem;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-}
-.cert-modal__foot a {
-  color: var(--gold);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color .2s;
-}
-.cert-modal__foot a:hover { border-bottom-color: var(--gold); }
+  body.cert-open { overflow: hidden; }
 
-body.cert-open { overflow: hidden; }
   /* =====================================================
      FOOTER
   ===================================================== */
@@ -1538,7 +986,7 @@ body.cert-open { overflow: hidden; }
   .wa-float:hover { transform: translateY(-3px) scale(1.05); }
 
   /* =====================================================
-     REVEAL GENÉRICO
+     REVEAL
   ===================================================== */
   .reveal {
     opacity: 0;
@@ -1557,17 +1005,32 @@ body.cert-open { overflow: hidden; }
   @media (max-width: 900px) {
     .footer__grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
     .footer__brand-col { grid-column: 1 / -1; }
+    .trust-bar { padding: 1.75rem 0; }
+    .trust-bar__inner { gap: 1.75rem; }
   }
   @media (max-width: 768px) {
     .nav__links { display: none; }
     .nav__toggle { display: block; }
     .footer__grid { grid-template-columns: 1fr; }
-    .story { height: 600vh; }
     .hero { padding: 6rem 1.5rem 3rem; min-height: 90vh; }
-    .hero__scroll { display: none; }
-    .act__title { font-size: clamp(1.6rem, 8vw, 2.5rem); }
-    .viv-card__num { font-size: 1.9rem; }
-    .story__indicator { bottom: 1.25rem; }
+  }
+  @media (max-width: 640px) {
+    .trust-bar__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .trust-bar__group {
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+      align-items: flex-start;
+    }
+    .trust-bar__group:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .trust-bar__group:last-child { padding-bottom: 0; }
+    .trust-bar__items { justify-content: flex-start; }
   }
 
   /* =====================================================
@@ -1582,9 +1045,7 @@ body.cert-open { overflow: hidden; }
     }
     .reveal { opacity: 1; transform: none; }
     .hero__bg { animation: none; transform: scale(1); }
-    .hero__kicker, .hero__title, .hero__sub, .hero__actions, .hero__scroll,
-    .opening__text .line { opacity: 1 !important; transform: none !important; }
-    .act { transition: opacity .2s; }
+    .hero__kicker, .hero__title, .hero__sub, .hero__actions { opacity: 1 !important; transform: none !important; }
   }
 </style>
 </head>
@@ -1600,8 +1061,7 @@ body.cert-open { overflow: hidden; }
     <span>Sustaina Trip</span>
   </a>
 
-  <nav class="nav__links">
-   <!-- <a href="#vivencias">Vivências</a> -->
+  <nav class="nav__links" id="navLinks">
     <a href="#roteiros">Passeios</a>
     <a href="#transfer">Transfer</a>
     <a href="#parceiros">Destinos</a>
@@ -1628,340 +1088,20 @@ body.cert-open { overflow: hidden; }
     <div class="hero__inner">
       <p class="hero__kicker">Florianópolis · Ilha de Santa Catarina</p>
       <h1 class="hero__title">
-        Chegou.<br>
-        A Ilha faz<br>
-        <em>o resto.</em>
+        A Ilha,<br>
+        com quem<br>
+        <em>vive nela.</em>
       </h1>
-      <p class="hero__sub">Tem viagens que a gente faz. E tem viagens que fazem a gente.</p>
+      <p class="hero__sub">Passeios, transfer e experiências em Florianópolis — sem pacotes, sem intermediários.</p>
       <div class="hero__actions">
-        <a href="#jornada" class="btn">
-          Viver a Ilha
+        <a href="#roteiros" class="btn">
+          Ver passeios
           <i class="fa-solid fa-arrow-down" style="font-size: .85em;"></i>
         </a>
-        <a href="#roteiros" class="btn btn--ghost">
-          Ver experiências
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Ilha%20com%20a%20Sustaina."
+           target="_blank" rel="noopener" class="btn btn--ghost">
+          Falar no WhatsApp
         </a>
-      </div>
-    </div>
-    <a href="#abertura" class="hero__scroll" aria-label="Rolar">
-      <span>Role a história</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
-  </section>
-
-  <!-- ============================================
-       ABERTURA POÉTICA
-  ============================================ -->
-  <section class="opening" id="abertura">
-    <div class="opening__inner">
-      <p class="opening__label reveal">Antes de qualquer coisa</p>
-      <p class="opening__text" id="openingText">
-        <span class="line">Existe uma diferença entre <em>visitar</em>.</span>
-        <span class="line">E <em>chegar</em>.</span>
-        <span class="line">A gente trabalha com a segunda.</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- ============================================
-       A HISTÓRIA — 5 ATOS STICKY
-  ============================================ -->
-  <section class="story" id="jornada" aria-label="A história da chegada à Ilha">
-    <div class="story__stage">
-
-      <!-- Céu / fundo -->
-      <div class="story__sky" id="storySky"></div>
-      <div class="story__glow" id="storyGlow"></div>
-      <div class="story__stars" id="storyStars"></div>
-      <div class="story__lum" id="storyLum"></div>
-      <div class="story__vignette"></div>
-
-      <!-- Parallax montanhas -->
-      <svg class="story__layer story__layer--far" id="layerFar" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,400 L0,240 L160,180 L320,220 L480,140 L640,200 L820,120 L980,180 L1160,140 L1320,190 L1440,150 L1440,400 Z" fill="#1a2a3a"/>
-      </svg>
-      <svg class="story__layer story__layer--mid" id="layerMid" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,400 L0,300 L200,240 L340,290 L520,220 L700,280 L880,220 L1060,270 L1240,230 L1440,280 L1440,400 Z" fill="#0f1a24"/>
-      </svg>
-      <svg class="story__layer story__layer--near" id="layerNear" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,400 L0,340 L180,300 L360,350 L540,290 L720,340 L900,300 L1080,350 L1260,310 L1440,340 L1440,400 Z" fill="#060d12"/>
-      </svg>
-
-      <!-- ATOS -->
-      <div class="story__content">
-
-        <!-- ATO I -->
-        <article class="act is-active" data-act="0">
-          <span class="act__num">I · O silêncio</span>
-          <h2 class="act__title">Todo mundo<br>chega <em>cansado.</em></h2>
-          <p class="act__body">O primeiro presente da Ilha não é a praia. É o silêncio. Antes de qualquer foto, antes de qualquer passeio.</p>
-        </article>
-
-        <!-- ATO II -->
-        <article class="act" data-act="1">
-          <span class="act__num">II · A luz</span>
-          <h2 class="act__title">A Ilha acorda<br><em>antes de você.</em></h2>
-          <p class="act__body">E quando você percebe, já está dentro do ritmo. Não tem pressa. Nunca teve.</p>
-        </article>
-
-        <!-- ATO III -->
-        <article class="act" data-act="2">
-          <span class="act__num">III · As pessoas</span>
-          <h2 class="act__title">A Ilha não é feita<br>de <em>praias.</em></h2>
-          <p class="act__body">É feita de mãos que cozinham, que tecem, que pescam. De gente que conta histórias como se fossem suas.</p>
-        </article>
-
-        <!-- ATO IV -->
-        <article class="act" data-act="3">
-          <span class="act__num">IV · O encontro</span>
-          <h2 class="act__title">Você veio pra <em>ver.</em></h2>
-          <p class="act__body">Vai voltar pra sentir. É sempre assim com quem se permite.</p>
-        </article>
-
-        <!-- ATO V -->
-        <article class="act" data-act="4">
-          <span class="act__num">V · O retorno</span>
-          <h2 class="act__title">Você leva a Ilha.<br>A Ilha leva <em>você.</em></h2>
-          <p class="act__body">É assim que funciona. Sempre foi.</p>
-        </article>
-
-      </div>
-
-      <!-- Indicador de capítulo -->
-      <div class="story__indicator" aria-hidden="true">
-        <span class="story__dot is-active" data-dot="0"></span>
-        <span class="story__dot" data-dot="1"></span>
-        <span class="story__dot" data-dot="2"></span>
-        <span class="story__dot" data-dot="3"></span>
-        <span class="story__dot" data-dot="4"></span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================
-       MANIFESTO (missão + visão como poesia)
-  ============================================ -->
-  <section class="manifesto">
-    <div class="manifesto__inner reveal">
-      <p class="manifesto__label">O que a gente acredita</p>
-      <div class="manifesto__text">
-        <p>
-          A gente não acredita em pacotes.<br>
-          Acredita em <em>encontros</em>.
-        </p>
-        <p>
-          A Ilha de Santa Catarina tem um jeito próprio de ensinar isso.
-          Não pela propaganda, mas pela <em>experiência</em>.
-          A gente não inventou esse jeito. A gente só aprendeu a organizar.
-        </p>
-        <p>
-          Cada vivência que sai daqui nasce de uma mesa. De uma conversa.
-          De um café que virou amizade.
-          O que a gente vende, no fim, não é viagem. É <em>presença</em>.
-        </p>
-      </div>
-      <p class="manifesto__signature">Sustaina Trip · desde 2023</p>
-    </div>
-  </section>
-
-  <!-- ============================================
-       DEPOIMENTOS
-  ============================================ 
-  <section class="testimonial">
-    <div class="section__inner section__inner--wide">
-      <div class="reveal" style="text-align: center;">
-        <p class="kicker" style="justify-content: center;">Quem já veio</p>
-        <h2 class="title" style="margin-left: auto; margin-right: auto;">O que fica <em>depois.</em></h2>
-      </div>
-
-      <div class="testimonial__grid">
-
-        <article class="quote reveal" data-delay="1">
-          <p class="quote__text">
-            Achei que tinha contratado um passeio. Ganhei uma família na Ilha.
-          </p>
-          <div class="quote__author">
-            <span class="quote__avatar">M</span>
-            <div class="quote__info">
-              <span class="quote__name">Marina S.</span>
-              <span class="quote__meta">São Paulo · Vivência Sabores da Ilha</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="quote reveal" data-delay="2">
-          <p class="quote__text">
-            Pela primeira vez em anos, eu não quis olhar o celular.
-          </p>
-          <div class="quote__author">
-            <span class="quote__avatar">R</span>
-            <div class="quote__info">
-              <span class="quote__name">Rafael T.</span>
-              <span class="quote__meta">Belo Horizonte · Scuna Pirata</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="quote reveal" data-delay="3">
-          <p class="quote__text">
-            Voltei diferente. Não sei explicar. Só sei que voltei.
-          </p>
-          <div class="quote__author">
-            <span class="quote__avatar">C</span>
-            <div class="quote__info">
-              <span class="quote__name">Carolina M.</span>
-              <span class="quote__meta">Curitiba · Vivência Vida no Mar</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
--->
-  <!-- ============================================
-       VIVÊNCIAS
-  ============================================ 
-  <section class="section vivencias" id="vivencias">
-    <div class="section__inner section__inner--wide">
-      <div class="reveal">
-        <p class="kicker">Vivências da Ilha</p>
-        <h2 class="title">Seis jeitos de <em>entrar</em> na Ilha.</h2>
-        <p class="desc">
-          Não é turismo. É convivência. Cada vivência foi desenhada junto com
-          quem vive aqui. Você não visita. Você participa.
-        </p>
-      </div>
-
-      <div class="vivencias__grid">
-
-        <article class="viv-card reveal" data-delay="1">
-          <div class="viv-card__img">
-            <img src="assets/img/file_001.png" alt="Sabores da Ilha" loading="lazy"
-                 onerror="this.style.opacity='0'">
-            <span class="viv-card__num">01</span>
-            <span class="viv-card__icon"><i class="fa-solid fa-utensils"></i></span>
-          </div>
-          <div class="viv-card__body">
-            <span class="viv-card__tag">Cozinha · Família local</span>
-            <h3 class="viv-card__title">Sabores da Ilha</h3>
-            <p class="viv-card__desc">
-              Cozinhe ao lado de uma família local, descubra receitas açorianas
-              e compartilhe uma refeição cheia de histórias.
-            </p>
-            <a href="https://wa.me/5548988447566?text=Ol%C3%A1!%20Tenho%20interesse%20na%20viv%C3%AAncia%20Sabores%20da%20Ilha."
-               target="_blank" rel="noopener" class="viv-card__cta">
-              <i class="fab fa-whatsapp"></i> Quero viver
-            </a>
-          </div>
-        </article>
-
-        <article class="viv-card reveal" data-delay="2">
-          <div class="viv-card__img">
-            <img src="assets/img/file_002.png" alt="Mãos que Tecem" loading="lazy"
-                 onerror="this.style.opacity='0'">
-            <span class="viv-card__num">02</span>
-            <span class="viv-card__icon"><i class="fa-solid fa-scissors"></i></span>
-          </div>
-          <div class="viv-card__body">
-            <span class="viv-card__tag">Artesania · Renda de bilro</span>
-            <h3 class="viv-card__title">Mãos que Tecem</h3>
-            <p class="viv-card__desc">
-              Aprenda os primeiros movimentos da renda de bilro com rendeiras
-              que preservam esse patrimônio há gerações.
-            </p>
-            <a href="https://wa.me/5548988447566?text=Ol%C3%A1!%20Tenho%20interesse%20na%20viv%C3%AAncia%20M%C3%A3os%20que%20Tecem."
-               target="_blank" rel="noopener" class="viv-card__cta">
-              <i class="fab fa-whatsapp"></i> Quero aprender
-            </a>
-          </div>
-        </article>
-
-        <article class="viv-card reveal" data-delay="3">
-          <div class="viv-card__img">
-            <img src="assets/img/file_003.png" alt="Vida no Mar" loading="lazy"
-                 onerror="this.style.opacity='0'">
-            <span class="viv-card__num">03</span>
-            <span class="viv-card__icon"><i class="fa-solid fa-fish"></i></span>
-          </div>
-          <div class="viv-card__body">
-            <span class="viv-card__tag">Mar · Pesca artesanal</span>
-            <h3 class="viv-card__title">Vida no Mar</h3>
-            <p class="viv-card__desc">
-              Uma manhã ao lado de um pescador. Os saberes, as técnicas e o
-              cotidiano de quem vive do mar há gerações.
-            </p>
-            <a href="https://wa.me/5548988447566?text=Ol%C3%A1!%20Tenho%20interesse%20na%20viv%C3%AAncia%20Vida%20no%20Mar."
-               target="_blank" rel="noopener" class="viv-card__cta">
-              <i class="fab fa-whatsapp"></i> Quero conhecer
-            </a>
-          </div>
-        </article>
-
-        <article class="viv-card reveal" data-delay="1">
-          <div class="viv-card__img">
-            <img src="assets/img/file_004.png" alt="Segredos da Mata Atlântica" loading="lazy"
-                 onerror="this.style.opacity='0'">
-            <span class="viv-card__num">04</span>
-            <span class="viv-card__icon"><i class="fa-solid fa-tree"></i></span>
-          </div>
-          <div class="viv-card__body">
-            <span class="viv-card__tag">Floresta · Trilha</span>
-            <h3 class="viv-card__title">Segredos da Mata Atlântica</h3>
-            <p class="viv-card__desc">
-              Trilhas guiadas por quem entende de fauna, flora e conservação.
-              A floresta deixa de ser cenário e vira personagem.
-            </p>
-            <a href="https://wa.me/5548988447566?text=Ol%C3%A1!%20Tenho%20interesse%20na%20viv%C3%AAncia%20Mata%20Atl%C3%A2ntica."
-               target="_blank" rel="noopener" class="viv-card__cta">
-              <i class="fab fa-whatsapp"></i> Explorar
-            </a>
-          </div>
-        </article>
-
-        <article class="viv-card reveal" data-delay="2">
-          <div class="viv-card__img">
-            <img src="assets/img/file_005.png" alt="Da Baía à Mesa" loading="lazy"
-                 onerror="this.style.opacity='0'">
-            <span class="viv-card__num">05</span>
-            <span class="viv-card__icon"><i class="fa-solid fa-water"></i></span>
-          </div>
-          <div class="viv-card__body">
-            <span class="viv-card__tag">Ostras · Cultivo marinho</span>
-            <h3 class="viv-card__title">Da Baía à Mesa</h3>
-            <p class="viv-card__desc">
-              Visite um produtor de ostras, conheça o cultivo e participe de
-              uma degustação à beira da baía. Frescor com história.
-            </p>
-            <a href="https://wa.me/5548988447566?text=Ol%C3%A1!%20Tenho%20interesse%20na%20viv%C3%AAncia%20Da%20Ba%C3%ADa%20%C3%A0%20Mesa."
-               target="_blank" rel="noopener" class="viv-card__cta">
-              <i class="fab fa-whatsapp"></i> Degustar
-            </a>
-          </div>
-        </article>
-
-        <article class="viv-card reveal" data-delay="3">
-          <div class="viv-card__img">
-            <img src="assets/img/file_006.png" alt="Tradições Açorianas" loading="lazy"
-                 onerror="this.style.opacity='0'">
-            <span class="viv-card__num">06</span>
-            <span class="viv-card__icon"><i class="fa-solid fa-landmark"></i></span>
-          </div>
-          <div class="viv-card__body">
-            <span class="viv-card__tag">Cultura · Patrimônio</span>
-            <h3 class="viv-card__title">Histórias & Tradições Açorianas</h3>
-            <p class="viv-card__desc">
-              Lendas, músicas, arquitetura e costumes que moldaram a identidade
-              da Ilha. Um passeio por dentro do tempo.
-            </p>
-            <a href="https://wa.me/5548988447566?text=Ol%C3%A1!%20Tenho%20interesse%20na%20viv%C3%AAncia%20Tradi%C3%A7%C3%B5es%20A%C3%A7orianas."
-               target="_blank" rel="noopener" class="viv-card__cta">
-              <i class="fab fa-whatsapp"></i> Descobrir
-            </a>
-          </div>
-        </article>
--->
       </div>
     </div>
   </section>
@@ -1995,7 +1135,7 @@ body.cert-open { overflow: hidden; }
           <div class="how__num">02</div>
           <h3 class="how__title">Testamos antes de indicar.</h3>
           <p class="how__desc">
-            Toda vivência foi vivida por nós primeiro. Se não passou pelo
+            Toda experiência foi vivida por nós primeiro. Se não passou pelo
             nosso crivo, não entra no seu roteiro.
           </p>
         </div>
@@ -2014,7 +1154,7 @@ body.cert-open { overflow: hidden; }
   </section>
 
   <!-- ============================================
-       ROTEIROS
+       ROTEIROS / PASSEIOS
   ============================================ -->
   <section class="section" id="roteiros">
     <div class="section__inner section__inner--wide">
@@ -2194,7 +1334,7 @@ body.cert-open { overflow: hidden; }
   </section>
 
   <!-- ============================================
-       PARCEIROS
+       PARCEIROS / DESTINOS
   ============================================ -->
   <section class="section parceiros" id="parceiros">
     <div class="section__inner section__inner--wide">
@@ -2292,26 +1432,6 @@ body.cert-open { overflow: hidden; }
   </section>
 
   <!-- ============================================
-       BLOG CTA
-  ============================================ -->
-  <section class="blog-cta">
-    <div class="blog-cta__inner reveal">
-      <p class="kicker" style="justify-content: center;">Blog</p>
-      <h2 class="title" style="margin-left: auto; margin-right: auto; max-width: 20ch;">
-        Para quem viaja <em>além do mapa.</em>
-      </h2>
-      <p class="desc" style="margin: 0 auto 2rem;">
-        Histórias da Ilha, bastidores das vivências e conversas sobre o que
-        significa voltar diferente.
-      </p>
-      <a href="https://blog.sustainatrip.com.br/" target="_blank" rel="noopener noreferrer" class="btn">
-        Ler o blog
-        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: .8em;"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============================================
        CTA FINAL
   ============================================ -->
   <section class="final-cta" id="cta">
@@ -2346,8 +1466,8 @@ body.cert-open { overflow: hidden; }
         <span>Sustaina Trip</span>
       </div>
       <p class="footer__tagline">
-        Tem viagens que a gente faz. E tem viagens que fazem a gente.
-        A gente organiza as segundas.
+        Passeios, transfer e experiências em Florianópolis.
+        Do primeiro contato ao último pôr do sol.
       </p>
     </div>
 
@@ -2355,7 +1475,6 @@ body.cert-open { overflow: hidden; }
       <h4 class="footer__title">Navegue</h4>
       <ul>
         <li><a href="#inicio">Início</a></li>
-        <li><a href="#vivencias">Vivências</a></li>
         <li><a href="#roteiros">Passeios</a></li>
         <li><a href="#transfer">Transfer</a></li>
         <li><a href="#parceiros">Destinos</a></li>
@@ -2369,7 +1488,7 @@ body.cert-open { overflow: hidden; }
         <li><a href="https://blog.sustainatrip.com.br/" target="_blank" rel="noopener">Blog</a></li>
         <li><a href="#cta">Contato</a></li>
         <li><a href="#confianca">Segurança</a></li>
-        <li><a href="termos.html">Politicas</a></li>
+        <li><a href="termos.html">Políticas</a></li>
       </ul>
     </div>
 
@@ -2388,142 +1507,138 @@ body.cert-open { overflow: hidden; }
     </div>
 
   </div>
-  <!-- ============================================
-     TRUST BAR — segurança, avaliações, pagamento, parceiros
-============================================ -->
-<section class="trust-bar" aria-label="Selos de segurança, avaliações, formas de pagamento e parceiros">
-  <div class="trust-bar__inner">
 
-    <!-- SEGURANÇA -->
-    <div class="trust-bar__group">
-      <span class="trust-bar__label">Segurança</span>
-      <div class="trust-bar__items">
+  <!-- TRUST BAR -->
+  <section class="trust-bar" aria-label="Selos de segurança, avaliações, formas de pagamento e parceiros">
+    <div class="trust-bar__inner">
 
-        <span class="tb-badge" title="Conexão segura com criptografia SSL">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0110 0v4"/>
-          </svg>
-          <span class="tb-badge__text">SSL</span>
-        </span>
-        <button
-  type="button"
-  class="tb-badge tb-badge--btn"
-  title="Ver certificado Cadastur"
-  data-cert-open="certCadastur"
->
-  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="8" r="6"/>
-    <path d="M9 14l-1 8 4-2 4 2-1-8"/>
-  </svg>
-  <span class="tb-badge__text">Cadastur</span>
-</button>
+      <!-- SEGURANÇA -->
+      <div class="trust-bar__group">
+        <span class="trust-bar__label">Segurança</span>
+        <div class="trust-bar__items">
 
-        <span class="tb-badge" title="Site protegido por Cloudflare">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 10a5 5 0 00-9-3 5 5 0 00-5 5 4 4 0 004 4h10a4 4 0 004-4 4 4 0 00-4-4z"/>
-          </svg>
-          <span class="tb-badge__text">Cloudflare</span>
-        </span>
+          <span class="tb-badge" title="Conexão segura com criptografia SSL">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            <span class="tb-badge__text">SSL</span>
+          </span>
 
+          <button type="button" class="tb-badge tb-badge--btn" title="Ver certificado Cadastur" data-cert-open="certCadastur">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M9 14l-1 8 4-2 4 2-1-8"/>
+            </svg>
+            <span class="tb-badge__text">Cadastur</span>
+          </button>
+
+          <span class="tb-badge" title="Site protegido por Cloudflare">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 10a5 5 0 00-9-3 5 5 0 00-5 5 4 4 0 004 4h10a4 4 0 004-4 4 4 0 00-4-4z"/>
+            </svg>
+            <span class="tb-badge__text">Cloudflare</span>
+          </span>
+
+        </div>
       </div>
-    </div>
 
-    <!-- AVALIAÇÕES -->
-    <div class="trust-bar__group">
-      <span class="trust-bar__label">Avaliações</span>
-      <div class="trust-bar__items">
+      <!-- AVALIAÇÕES -->
+      <div class="trust-bar__group">
+        <span class="trust-bar__label">Avaliações</span>
+        <div class="trust-bar__items">
 
-        <span class="tb-badge" title="Avaliação 4.9 no Google">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2l3 6.5 7 .5-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/>
-          </svg>
-          <span class="tb-badge__text">4.9 · Google</span>
-        </span>
+          <span class="tb-badge" title="Avaliação 4.9 no Google">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l3 6.5 7 .5-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/>
+            </svg>
+            <span class="tb-badge__text">4.9 · Google</span>
+          </span>
 
-        <span class="tb-badge" title="Tripadvisor — Certificado de Excelência">
-          <svg width="14" height="11" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="7" cy="10" r="4"/>
-            <circle cx="17" cy="10" r="4"/>
-            <circle cx="7" cy="10" r="1.2" fill="currentColor"/>
-            <circle cx="17" cy="10" r="1.2" fill="currentColor"/>
-          </svg>
-          <span class="tb-badge__text">Tripadvisor</span>
-        </span>
+          <span class="tb-badge" title="Tripadvisor — Certificado de Excelência">
+            <svg width="14" height="11" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="7" cy="10" r="4"/>
+              <circle cx="17" cy="10" r="4"/>
+              <circle cx="7" cy="10" r="1.2" fill="currentColor"/>
+              <circle cx="17" cy="10" r="1.2" fill="currentColor"/>
+            </svg>
+            <span class="tb-badge__text">Tripadvisor</span>
+          </span>
 
+        </div>
       </div>
-    </div>
 
-    <!-- PAGAMENTO -->
-    <div class="trust-bar__group">
-      <span class="trust-bar__label">Pagamento</span>
-      <div class="trust-bar__items">
+      <!-- PAGAMENTO -->
+      <div class="trust-bar__group">
+        <span class="trust-bar__label">Pagamento</span>
+        <div class="trust-bar__items">
 
-        <span class="tb-badge tb-badge--pay" title="Visa">
-          <span class="tb-pay-visa">VISA</span>
-        </span>
+          <span class="tb-badge tb-badge--pay" title="Visa">
+            <span class="tb-pay-visa">VISA</span>
+          </span>
 
-        <span class="tb-badge tb-badge--pay" title="Mastercard">
-          <svg width="26" height="16" viewBox="0 0 32 20" aria-hidden="true">
-            <circle cx="12" cy="10" r="7" fill="#eb001b"/>
-            <circle cx="20" cy="10" r="7" fill="#f79e1b"/>
-            <path d="M16 4.2a7 7 0 010 11.6 7 7 0 000-11.6z" fill="#ff5f00"/>
-          </svg>
-        </span>
+          <span class="tb-badge tb-badge--pay" title="Mastercard">
+            <svg width="26" height="16" viewBox="0 0 32 20" aria-hidden="true">
+              <circle cx="12" cy="10" r="7" fill="#eb001b"/>
+              <circle cx="20" cy="10" r="7" fill="#f79e1b"/>
+              <path d="M16 4.2a7 7 0 010 11.6 7 7 0 000-11.6z" fill="#ff5f00"/>
+            </svg>
+          </span>
 
-        <span class="tb-badge tb-badge--pay" title="American Express">
-          <span class="tb-pay-amex">AMEX</span>
-        </span>
+          <span class="tb-badge tb-badge--pay" title="American Express">
+            <span class="tb-pay-amex">AMEX</span>
+          </span>
 
-        <span class="tb-badge tb-badge--pay" title="Elo">
-          <span class="tb-pay-elo">elo</span>
-        </span>
+          <span class="tb-badge tb-badge--pay" title="Elo">
+            <span class="tb-pay-elo">elo</span>
+          </span>
 
-        <span class="tb-badge tb-badge--pay" title="Pix">
-          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.5L16.5 7 12 11.5 7.5 7z" fill="#4bb8a9"/>
-            <path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17z" fill="#4bb8a9"/>
-            <path d="M2.5 12L7 7.5l4.5 4.5L7 16.5z" fill="#4bb8a9"/>
-            <path d="M12.5 12L17 7.5l4.5 4.5L17 16.5z" fill="#4bb8a9"/>
-          </svg>
-        </span>
+          <span class="tb-badge tb-badge--pay" title="Pix">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.5L16.5 7 12 11.5 7.5 7z" fill="#4bb8a9"/>
+              <path d="M12 12.5l4.5 4.5-4.5 4.5L7.5 17z" fill="#4bb8a9"/>
+              <path d="M2.5 12L7 7.5l4.5 4.5L7 16.5z" fill="#4bb8a9"/>
+              <path d="M12.5 12L17 7.5l4.5 4.5L17 16.5z" fill="#4bb8a9"/>
+            </svg>
+          </span>
 
-        <span class="tb-badge tb-badge--pay" title="Boleto bancário">
-          <svg width="18" height="12" viewBox="0 0 24 16" aria-hidden="true">
-            <rect x="1" y="1" width="2" height="14" fill="#1a1f71"/>
-            <rect x="5" y="1" width="1" height="14" fill="#1a1f71"/>
-            <rect x="8" y="1" width="3" height="14" fill="#1a1f71"/>
-            <rect x="13" y="1" width="1" height="14" fill="#1a1f71"/>
-            <rect x="16" y="1" width="2" height="14" fill="#1a1f71"/>
-            <rect x="20" y="1" width="1" height="14" fill="#1a1f71"/>
-          </svg>
-        </span>
+          <span class="tb-badge tb-badge--pay" title="Boleto bancário">
+            <svg width="18" height="12" viewBox="0 0 24 16" aria-hidden="true">
+              <rect x="1" y="1" width="2" height="14" fill="#1a1f71"/>
+              <rect x="5" y="1" width="1" height="14" fill="#1a1f71"/>
+              <rect x="8" y="1" width="3" height="14" fill="#1a1f71"/>
+              <rect x="13" y="1" width="1" height="14" fill="#1a1f71"/>
+              <rect x="16" y="1" width="2" height="14" fill="#1a1f71"/>
+              <rect x="20" y="1" width="1" height="14" fill="#1a1f71"/>
+            </svg>
+          </span>
 
+        </div>
       </div>
+
+      <!-- PARCEIROS -->
+      <div class="trust-bar__group">
+        <span class="trust-bar__label">Parceiros</span>
+        <div class="trust-bar__items">
+
+          <span class="tb-badge tb-badge--logo" title="Scuna Pirata">
+            <img src="assets/img/logo-scuna-centro.webp" alt="Scuna Sul Centro" loading="lazy">
+          </span>
+
+          <span class="tb-badge tb-badge--logo" title="Scuna Pirata Canasvieiras">
+            <img src="assets/img/logo-scuna-canas.png" alt="Scuna Pirata Canasvieiras" loading="lazy">
+          </span>
+
+          <span class="tb-badge tb-badge--logo" title="RCA Turismo">
+            <img src="assets/img/logo-rca.png" alt="logo RCA Turismo" loading="lazy">
+          </span>
+
+        </div>
+      </div>
+
     </div>
+  </section>
 
-<!-- PARCEIROS -->
-<div class="trust-bar__group">
-  <span class="trust-bar__label">Parceiros</span>
-  <div class="trust-bar__items">
-
-    <span class="tb-badge tb-badge--logo" title="Scuna Pirata">
-      <img src="assets/img/logo-scuna-centro.webp" alt="Scuna Sul Centro" loading="lazy">
-    </span>
-
-    <span class="tb-badge tb-badge--logo" title="Scuna Pirata Canasvieiras">
-      <img src="assets/img/logo-scuna-canas.png" alt="Scuna Pirata Canasvieiras" loading="lazy">
-    </span>
-
-    <span class="tb-badge tb-badge--logo" title="RCA Turismo">
-      <img src="assets/img/logo-rca.png" alt="logo RCA Turismo" loading="lazy">
-    </span>
-
-  </div>
-</div>
-
-  </div>
-</section>
   <div class="footer__bottom">
     © 2026 Sustaina Trip Turismo — Feito na Ilha de Santa Catarina, com quem vive nela.
   </div>
@@ -2534,268 +1649,8 @@ body.cert-open { overflow: hidden; }
   <i class="fab fa-whatsapp"></i>
 </a>
 
-<script>
-(function () {
-  'use strict';
-
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp  = (a, b, t) => a + (b - a) * t;
-
-  function hexToRgb(hex) {
-    const h = hex.replace('#', '');
-    return { r: parseInt(h.slice(0,2),16), g: parseInt(h.slice(2,4),16), b: parseInt(h.slice(4,6),16) };
-  }
-  function lerpColor(a, b, t) {
-    const ca = hexToRgb(a), cb = hexToRgb(b);
-    return { r: Math.round(lerp(ca.r,cb.r,t)), g: Math.round(lerp(ca.g,cb.g,t)), b: Math.round(lerp(ca.b,cb.b,t)) };
-  }
-  const rgb  = c => `rgb(${c.r},${c.g},${c.b})`;
-  const rgba = (c, a) => `rgba(${c.r},${c.g},${c.b},${a})`;
-
-  /* ---------- Referências ---------- */
-  const progressBar = document.getElementById('progressBar');
-  const nav         = document.getElementById('nav');
-  const navToggle   = document.getElementById('navToggle');
-  const waFloat     = document.getElementById('waFloat');
-
-  const story       = document.getElementById('jornada');
-  const sky         = document.getElementById('storySky');
-  const glow        = document.getElementById('storyGlow');
-  const starsEl     = document.getElementById('storyStars');
-  const lum         = document.getElementById('storyLum');
-  const layerFar    = document.getElementById('layerFar');
-  const layerMid    = document.getElementById('layerMid');
-  const layerNear   = document.getElementById('layerNear');
-
-  const acts        = Array.from(document.querySelectorAll('.act'));
-  const dots        = Array.from(document.querySelectorAll('.story__dot'));
-
-  /* ---------- Estrelas ---------- */
-  if (!reduceMotion && starsEl) {
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 180; i++) {
-      const s = document.createElement('div');
-      s.className = 'star';
-      s.style.left = Math.random() * 100 + '%';
-      s.style.top  = Math.random() * 68 + '%';
-      s.style.animationDelay = (Math.random() * 4) + 's';
-      s.style.animationDuration = (2 + Math.random() * 4) + 's';
-      s.style.opacity = 0.3 + Math.random() * 0.7;
-      frag.appendChild(s);
-    }
-    starsEl.appendChild(frag);
-  }
-
-  /* ---------- FASES (cores do céu) ----------
-     Cada fase é um "estado" do céu entre atos.
-     Como há 5 atos, uso 6 fases: início do ato 0, transição
-     entre 0 e 1, etc., e o retorno ao escuro no fim.
-  -------------------------------------------- */
-  const phases = [
-    // 0 → início ATO I (silêncio, noite profunda)
-    { at: 0.00, skyTop: '#02040a', skyMid: '#050c18', skyBot: '#0a1028', lum: '#e8dcc0', lumGlow: .12, stars: 1.0, glowCol: '#7a9d5f', glowOp: 0.0 },
-    // 1 → ATO II (amanhecer, luz entrando)
-    { at: 0.20, skyTop: '#0a0c1e', skyMid: '#2e1e3e', skyBot: '#8a4030', lum: '#ffb070', lumGlow: .55, stars: .45, glowCol: '#c06050', glowOp: .30 },
-    // 2 → ATO III (manhã, cores frias + verdes)
-    { at: 0.42, skyTop: '#2a4668', skyMid: '#5a7a90', skyBot: '#9ab0a0', lum: '#fff4d8', lumGlow: .35, stars: 0.0, glowCol: '#7a9d5f', glowOp: .15 },
-    // 3 → ATO IV (golden hour)
-    { at: 0.65, skyTop: '#2e1420', skyMid: '#9a3e30', skyBot: '#e8a050', lum: '#ff8a48', lumGlow: .80, stars: 0.0, glowCol: '#c06050', glowOp: .55 },
-    // 4 → ATO V (dusk, estrelas voltam)
-    { at: 0.88, skyTop: '#0a0612', skyMid: '#1a1020', skyBot: '#301838', lum: '#c8b8d0', lumGlow: .25, stars: .75, glowCol: '#7a9d5f', glowOp: .12 },
-    // 5 → final (volta ao início, fechando ciclo)
-    { at: 1.00, skyTop: '#02040a', skyMid: '#050c18', skyBot: '#0a1028', lum: '#e8dcc0', lumGlow: .12, stars: 1.0, glowCol: '#7a9d5f', glowOp: 0.0 },
-  ];
-
-  /* ---------- Marca os atos ativos ---------- */
-  const actRanges = [
-    [0.00, 0.20],
-    [0.20, 0.42],
-    [0.42, 0.65],
-    [0.65, 0.88],
-    [0.88, 1.00],
-  ];
-
-  let ticking = false;
-  let lastActiveAct = -1;
-
-  /* ---------- Atualização geral de scroll ---------- */
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      updateProgress();
-      updateStory();
-      ticking = false;
-    });
-  }
-
-  function updateProgress() {
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = ((max > 0 ? y / max : 0) * 100) + '%';
-
-    nav.classList.toggle('is-scrolled', y > 40);
-    waFloat.classList.toggle('is-visible', y > window.innerHeight * 0.9);
-  }
-
-  function updateStory() {
-    if (!story) return;
-    const rect  = story.getBoundingClientRect();
-    const total = story.offsetHeight - window.innerHeight;
-    if (total <= 0) return;
-
-    const p = clamp(-rect.top / total, 0, 1);
-
-    /* --- Interpola cores --- */
-    let i = 0;
-    while (i < phases.length - 1 && p > phases[i + 1].at) i++;
-    const a = phases[i];
-    const b = phases[i + 1] || a;
-    const range = (b.at - a.at) || 1;
-    const localP = clamp((p - a.at) / range, 0, 1);
-
-    const top = lerpColor(a.skyTop, b.skyTop, localP);
-    const mid = lerpColor(a.skyMid, b.skyMid, localP);
-    const bot = lerpColor(a.skyBot, b.skyBot, localP);
-    sky.style.setProperty('--sky-top', rgb(top));
-    sky.style.setProperty('--sky-mid', rgb(mid));
-    sky.style.setProperty('--sky-bot', rgb(bot));
-
-    /* --- Sol/lua em arco --- */
-    const lumColor = lerpColor(a.lum, b.lum, localP);
-    const lumGlow  = lerp(a.lumGlow, b.lumGlow, localP);
-    const lumX = 18 + p * 64;
-    const lumY = 60 - Math.sin(p * Math.PI) * 42;
-    lum.style.left = lumX + '%';
-    lum.style.top  = lumY + '%';
-    lum.style.background = rgb(lumColor);
-    lum.style.boxShadow = `0 0 100px 24px ${rgba(lumColor, lumGlow)}`;
-
-    /* --- Estrelas --- */
-    starsEl.style.opacity = lerp(a.stars, b.stars, localP);
-
-    /* --- Brilho horizonte --- */
-    const glowCol = lerpColor(a.glowCol, b.glowCol, localP);
-    const glowOp  = lerp(a.glowOp, b.glowOp, localP);
-    glow.style.background = `radial-gradient(ellipse at 50% 100%, ${rgba(glowCol, glowOp)} 0%, transparent 60%)`;
-
-    /* --- Parallax montanhas --- */
-    if (!reduceMotion) {
-      layerFar.style.transform  = `translateX(${-p * 30}px)`;
-      layerMid.style.transform  = `translateX(${-p * 70}px)`;
-      layerNear.style.transform = `translateX(${-p * 130}px)`;
-    }
-
-    /* --- Ato ativo --- */
-    let activeIdx = 0;
-    for (let k = 0; k < actRanges.length; k++) {
-      if (p >= actRanges[k][0] && p < actRanges[k][1]) {
-        activeIdx = k;
-        break;
-      }
-    }
-    if (p >= 1) activeIdx = actRanges.length - 1;
-
-    if (activeIdx !== lastActiveAct) {
-      lastActiveAct = activeIdx;
-      acts.forEach((el, idx) => el.classList.toggle('is-active', idx === activeIdx));
-      dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeIdx));
-    }
-  }
-
-  /* ---------- Listeners ---------- */
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
-
-  /* ---------- Reveal ---------- */
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        io.unobserve(e.target);
-      }
-    }
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-  document.querySelectorAll('.reveal, .opening__text').forEach(el => io.observe(el));
-
-  /* ---------- Menu mobile ---------- */
-  if (navToggle) {
-    navToggle.addEventListener('click', () => {
-      const links = document.querySelector('.nav__links');
-      if (!links) return;
-      const isOpen = links.style.display === 'flex';
-      if (isOpen) {
-        links.style.display = '';
-        links.style.position = '';
-        links.style.top = '';
-        links.style.left = '';
-        links.style.right = '';
-        links.style.flexDirection = '';
-        links.style.background = '';
-        links.style.padding = '';
-        links.style.borderBottom = '';
-      } else {
-        links.style.display = 'flex';
-        links.style.position = 'absolute';
-        links.style.top = '100%';
-        links.style.left = '0';
-        links.style.right = '0';
-        links.style.flexDirection = 'column';
-        links.style.background = 'rgba(3,6,14,.98)';
-        links.style.padding = '2rem';
-        links.style.borderBottom = '1px solid rgba(240,236,224,.08)';
-      }
-    });
-  }
-
-  document.querySelectorAll('.nav__links a').forEach(a => {
-    a.addEventListener('click', () => {
-      if (window.innerWidth <= 768) {
-        const links = document.querySelector('.nav__links');
-        if (links) { links.style.display = ''; }
-      }
-    });
-  });
-/* ---------- Modal do certificado (delegação — ordem não importa) ---------- */
-document.addEventListener('click', (e) => {
-  // Abrir
-  const opener = e.target.closest('[data-cert-open]');
-  if (opener) {
-    const modal = document.getElementById(opener.dataset.certOpen);
-    if (modal) {
-      modal.hidden = false;
-      document.body.classList.add('cert-open');
-      const closeBtn = modal.querySelector('.cert-modal__close');
-      if (closeBtn) closeBtn.focus();
-    }
-    return;
-  }
-
-  // Fechar (X button, overlay e qualquer [data-cert-close])
-  const closer = e.target.closest('[data-cert-close]');
-  if (closer) {
-    const modal = closer.closest('.cert-modal');
-    if (modal) {
-      modal.hidden = true;
-      document.body.classList.remove('cert-open');
-    }
-  }
-});
-
-// Fechar com Escape
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  document.querySelectorAll('.cert-modal:not([hidden])').forEach((m) => {
-    m.hidden = true;
-  });
-  document.body.classList.remove('cert-open');
-});
-})();
-</script>
-  <div class="cert-modal" id="certCadastur" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+<!-- MODAL CADASTUR -->
+<div class="cert-modal" id="certCadastur" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
   <div class="cert-modal__overlay" data-cert-close></div>
   <div class="cert-modal__panel">
     <div class="cert-modal__head">
@@ -2803,7 +1658,6 @@ document.addEventListener('keydown', (e) => {
         <p class="cert-modal__kicker">Documento oficial</p>
         <h3 class="cert-modal__title" id="certTitle">Certificado Cadastur</h3>
       </div>
-      
       <button type="button" class="cert-modal__close" data-cert-close aria-label="Fechar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
@@ -2816,7 +1670,95 @@ document.addEventListener('keydown', (e) => {
       <a href="https://cadastur.turismo.gov.br/" target="_blank" rel="noopener noreferrer">cadastur.turismo.gov.br</a>
     </p>
   </div>
-  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Referências ---------- */
+  const progressBar = document.getElementById('progressBar');
+  const nav         = document.getElementById('nav');
+  const navToggle   = document.getElementById('navToggle');
+  const navLinks    = document.getElementById('navLinks');
+  const waFloat     = document.getElementById('waFloat');
+
+  /* ---------- Scroll: progresso, nav e wa-float ---------- */
+  let ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = ((max > 0 ? y / max : 0) * 100) + '%';
+      nav.classList.toggle('is-scrolled', y > 40);
+      waFloat.classList.toggle('is-visible', y > window.innerHeight * 0.9);
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- Reveal ao rolar ---------- */
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Menu mobile ---------- */
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('is-open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('is-open'));
+    });
+  }
+
+  /* ---------- Modal Cadastur ---------- */
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-cert-open]');
+    if (opener) {
+      const modal = document.getElementById(opener.dataset.certOpen);
+      if (modal) {
+        modal.hidden = false;
+        document.body.classList.add('cert-open');
+        const closeBtn = modal.querySelector('.cert-modal__close');
+        if (closeBtn) closeBtn.focus();
+      }
+      return;
+    }
+
+    const closer = e.target.closest('[data-cert-close]');
+    if (closer) {
+      const modal = closer.closest('.cert-modal');
+      if (modal) {
+        modal.hidden = true;
+        document.body.classList.remove('cert-open');
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.cert-modal:not([hidden])').forEach((m) => {
+      m.hidden = true;
+    });
+    document.body.classList.remove('cert-open');
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descubre Florianópolis y Santa Catarina más allá de las playas. Experiencias culturales, naturaleza, gastronomía y viajes personalizados. Atención directa por WhatsApp.">
+  <meta name="theme-color" content="#123b35">
+  <title>SustainaTrip Incoming | Discover Santa Catarina</title>
+  <style>
+    :root{
+      --ink:#18332f; --muted:#61736d; --green:#1e6253; --green2:#dcebe4;
+      --sand:#f5f1e8; --paper:#fffefa; --line:#dce4de; --gold:#c58b4b;
+      --wa:#25D366; --wa-dark:#128C7E;
+      --shadow:0 18px 55px rgba(22,55,46,.10); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+
+    /* TOPBAR */
+    .topbar{background:#123b35;color:#f8f6ef;font-size:.82rem}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:15px;padding:9px 0}
+    .topbar a{color:inherit;opacity:.9;transition:opacity .2s}
+    .topbar a:hover{opacity:1;text-decoration:underline}
+
+    /* HEADER */
+    header{position:sticky;top:0;z-index:20;background:rgba(255,254,250,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(220,228,222,.8)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:850;letter-spacing:.09em;font-size:1.02rem}
+    .brand small{display:block;color:var(--green);font-size:.65rem;letter-spacing:.22em;font-weight:700}
+    .navlinks{display:flex;align-items:center;gap:23px;font-size:.88rem;color:#435b53}
+    .navlinks a:hover{color:var(--green)}
+
+    /* BTN */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:12px 19px;border-radius:999px;background:var(--green);color:white;font-weight:750;border:1px solid var(--green);cursor:pointer;transition:.2s;font-size:.92rem;text-decoration:none}
+    .btn:hover{background:#15483d;transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(30,98,83,.5)}
+    .btn.outline{background:transparent;color:var(--green)}
+    .btn.outline:hover{background:var(--green2)}
+    .btn--wa{background:var(--wa);border-color:var(--wa);color:#fff}
+    .btn--wa:hover{background:var(--wa-dark);border-color:var(--wa-dark);box-shadow:0 10px 24px -10px rgba(37,211,102,.6)}
+    .btn--lg{padding:15px 26px;font-size:1rem}
+
+    /* HERO */
+    .hero{background:linear-gradient(105deg,rgba(9,38,34,.87),rgba(9,38,34,.28)),url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=2000&q=85') center/cover;color:white}
+    .hero .wrap{padding:112px 0 105px}
+    .eyebrow{font-size:.73rem;text-transform:uppercase;letter-spacing:.2em;font-weight:800;color:#d5b27f}
+    h1{font-size:clamp(2.5rem,5.5vw,4.8rem);line-height:1.04;letter-spacing:-.05em;max-width:850px;margin:18px 0}
+    .hero p{font-size:1.12rem;max-width:620px;color:#edf3ef}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero .btn{background:#f5f1e8;color:#173d35;border-color:#f5f1e8}
+    .hero .btn.outline{background:transparent;color:white;border-color:rgba(255,255,255,.7)}
+    .hero .btn.outline:hover{background:rgba(255,255,255,.1)}
+    .hero .btn--wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+    .hero .btn--wa:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
+    .trustline{display:flex;gap:25px;flex-wrap:wrap;margin-top:45px;color:#e5eee9;font-size:.85rem}
+    .trustline span:before{content:"✓";color:#d5b27f;font-weight:900;margin-right:8px}
+
+    /* SECTION */
+    section{padding:82px 0}
+    .section-head{max-width:700px;margin-bottom:34px}
+    .kicker{color:var(--green);font-weight:850;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem}
+    h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;letter-spacing:-.04em;margin:10px 0 14px}
+    .lead{font-size:1.06rem;color:var(--muted);margin:0}
+
+    /* INTRO */
+    .intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+    .photo-stack{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .photo-stack img{height:245px;width:100%;object-fit:cover;border-radius:18px}
+    .photo-stack img:first-child{grid-row:span 2;height:503px}
+    .note{padding:22px;border-left:3px solid var(--gold);background:var(--sand);border-radius:0 15px 15px 0;margin-top:24px;color:#52665e}
+
+    /* GRIDS */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 7px 25px rgba(22,55,46,.045)}
+    .card img{width:100%;height:205px;object-fit:cover;background:#e8eee9}
+    .card-body{padding:21px}
+    .tag{display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;font-weight:850;color:var(--green);background:var(--green2);padding:5px 9px;border-radius:99px}
+    h3{font-size:1.22rem;line-height:1.2;margin:12px 0 8px}
+    .card p{font-size:.91rem;color:var(--muted);margin:0}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;color:#6a7c74;font-size:.78rem}
+    .meta span{border:1px solid var(--line);padding:4px 8px;border-radius:99px}
+    .sand{background:var(--sand)}
+    .destinations .card img{height:225px}
+
+    /* PACKAGES */
+    .package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .package{padding:26px;background:#fff;border:1px solid var(--line);border-radius:20px}
+    .package .number{font-size:.75rem;color:var(--gold);font-weight:900;letter-spacing:.16em}
+    .package p{color:var(--muted);font-size:.92rem}
+    .package ul{padding-left:19px;color:#52665e;font-size:.88rem}
+
+    /* SERVICES */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{padding:23px;background:#fff;border:1px solid var(--line);border-radius:17px}
+    .service b{display:block;margin-bottom:6px}
+    .service p{margin:0;color:var(--muted);font-size:.88rem}
+
+    /* PROCESS */
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;counter-reset:step}
+    .step{padding:22px;background:#fff;border:1px solid var(--line);border-radius:17px}
+    .step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--gold);font-weight:900;font-size:.8rem;margin-bottom:15px}
+    .step p{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+
+    /* QUICK CONTACT (novo) */
+    .quick-contact{background:var(--sand);padding:60px 0}
+    .quick-contact__inner{max-width:900px;margin:0 auto;text-align:center}
+    .quick-contact__title{font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.15;margin:0 0 14px}
+    .quick-contact__text{color:var(--muted);font-size:1.05rem;max-width:600px;margin:0 auto 32px}
+    .quick-contact__actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .quick-contact__meta{margin-top:28px;color:var(--muted);font-size:.85rem;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+    .quick-contact__meta span{display:inline-flex;align-items:center;gap:.4rem}
+
+    /* FORM SECTION */
+    .form-section{background:#123b35;color:white}
+    .form-section .kicker{color:#d5b27f}
+    .form-section .lead{color:#d7e3dd}
+    .form-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:start}
+    form{background:#fffefa;color:var(--ink);padding:30px;border-radius:24px;box-shadow:var(--shadow)}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{display:block;font-size:.8rem;font-weight:750;margin-bottom:6px}
+    input,select,textarea{width:100%;border:1px solid #d5dfd8;border-radius:10px;padding:12px 13px;font:inherit;font-size:.9rem;background:white;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(30,98,83,.12)}
+    textarea{min-height:105px;resize:vertical}
+    .field.full{grid-column:1/-1}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:8px}
+    .checks label{display:flex;align-items:flex-start;gap:8px;font-weight:500;color:#52665e;font-size:.85rem}
+    .checks input{width:auto;margin-top:4px}
+    .consent{font-size:.76rem;color:#687970;margin:15px 0}
+    .consent label{display:flex;gap:9px;align-items:flex-start;font-weight:500;line-height:1.5}
+    .consent input{width:auto;margin-top:4px;flex-shrink:0}
+
+    /* DUAL SUBMIT (novo) */
+    .submit-row{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin-top:8px}
+    .submit-row .btn{width:100%;padding:14px 18px;font-size:.92rem}
+    .submit-row .btn i{font-size:1.05em}
+
+    /* FEEDBACK */
+    .form-feedback{margin-top:14px;padding:14px 16px;border-radius:12px;font-size:.88rem;line-height:1.55;display:none}
+    .form-feedback.is-info{background:#e6f2ff;color:#0a4d80;display:block;border:1px solid #b8daff}
+    .form-feedback.is-success{background:#e1efe7;color:#174b3e;display:block;border:1px solid #a4d4bb}
+    .form-feedback.is-error{background:#fde8e8;color:#8a1f1f;display:block;border:1px solid #f5c2c2}
+    .form-note{font-size:.78rem;color:#6c7d75;margin-top:12px;line-height:1.5}
+
+    /* ABOUT STRIP */
+    .about-strip{display:flex;justify-content:space-between;gap:30px;align-items:center;padding:34px;background:var(--sand);border-radius:22px}
+
+    /* FOOTER */
+    footer{background:#0d2c28;color:#d8e4de;padding:45px 0}
+    footer .wrap{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+    footer p{font-size:.85rem;color:#aebfb6;margin:6px 0}
+    footer a:hover{color:#fff}
+    .small{font-size:.75rem;color:#9eb2a8}
+
+    /* FLOATING WHATSAPP (novo) */
+    .wa-float{
+      position:fixed;bottom:22px;right:22px;z-index:100;
+      display:inline-flex;align-items:center;gap:10px;
+      background:var(--wa);color:#fff;font-weight:600;font-size:.92rem;
+      padding:14px 20px 14px 16px;border-radius:100px;
+      box-shadow:0 12px 32px -6px rgba(37,211,102,.55),0 4px 12px rgba(0,0,0,.15);
+      text-decoration:none;
+      transition:transform .25s ease,box-shadow .25s ease;
+      animation:pulse-wa 2.5s ease-in-out infinite;
+    }
+    .wa-float:hover{transform:translateY(-3px) scale(1.03);background:var(--wa-dark);box-shadow:0 16px 40px -6px rgba(18,140,126,.7);animation:none}
+    .wa-float svg{width:24px;height:24px;flex-shrink:0}
+    @keyframes pulse-wa{
+      0%,100%{box-shadow:0 12px 32px -6px rgba(37,211,102,.55),0 4px 12px rgba(0,0,0,.15)}
+      50%{box-shadow:0 12px 32px -6px rgba(37,211,102,.55),0 4px 12px rgba(0,0,0,.15),0 0 0 8px rgba(37,211,102,.15)}
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .navlinks{display:none}
+      .intro-grid,.form-layout{grid-template-columns:1fr;gap:32px}
+      .grid,.package-grid{grid-template-columns:repeat(2,1fr)}
+      .process{grid-template-columns:repeat(2,1fr)}
+      .submit-row{grid-template-columns:1fr}
+    }
+    @media(max-width:580px){
+      .wrap{width:min(100% - 28px,1160px)}
+      .topbar .wrap{font-size:.72rem}
+      .hero .wrap{padding:82px 0}
+      .hero p{font-size:1rem}
+      section{padding:60px 0}
+      .grid,.package-grid,.services{grid-template-columns:1fr}
+      .photo-stack img:first-child{height:330px}
+      .photo-stack img{height:158px}
+      .fields{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      .process{grid-template-columns:1fr 1fr}
+      form{padding:20px}
+      .about-strip{align-items:flex-start;flex-direction:column}
+      .wa-float{bottom:16px;right:16px;padding:12px 16px 12px 14px;font-size:.85rem}
+      .wa-float svg{width:20px;height:20px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      html{scroll-behavior:auto}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Turismo receptivo em Santa Catarina · Brasil</span>
+    <span>
+      <a href="https://wa.me/5548988742011" target="_blank" rel="noopener">WhatsApp: +55 48 98874-2011</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:contacto@sustainatrip.com.br">contacto@sustainatrip.com.br</a>
+    </span>
+  </div>
+</div>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#inicio">SUSTAINATRIP <small>INCOMING · BRAZIL</small></a>
+    <div class="navlinks">
+      <a href="#destinos">Destinos</a>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#roteiros">Roteiros</a>
+      <a href="#servicos">Servicios</a>
+      <a href="#planeje">Planificar</a>
+    </div>
+    <a class="btn btn--wa" href="https://wa.me/5548988742011?text=Hola%2C%20quiero%20planificar%20un%20viaje%20a%20Santa%20Catarina%20con%20SustainaTrip." target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="eyebrow">Discover Santa Catarina</div>
+      <h1>El sur de Brasil tiene mucho más por descubrir.</h1>
+      <p>Conoce Florianópolis y Santa Catarina a través de sus paisajes, sabores, historias y comunidades. Diseñamos viajes con atención cercana y conocimiento local — todo coordinado directamente por nosotros.</p>
+      <div class="hero-actions">
+        <a class="btn btn--wa" href="https://wa.me/5548988742011?text=Hola%2C%20quiero%20planificar%20un%20viaje%20a%20Santa%20Catarina%20con%20SustainaTrip." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Hablar por WhatsApp
+        </a>
+        <a class="btn" href="#planeje">Llenar formulario</a>
+      </div>
+      <div class="trustline">
+        <span>Respuesta en menos de 24h</span>
+        <span>Atención personalizada</span>
+        <span>Proveedores locales</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section>
+    <div class="wrap intro-grid">
+      <div>
+        <div class="kicker">Más allá de lo convencional</div>
+        <h2>Un destino se conoce cuando te acercas a su gente.</h2>
+        <p class="lead">Santa Catarina reúne playas, islas, montañas, pueblos históricos, gastronomía y tradiciones de distintas culturas. En SustainaTrip Incoming te ayudamos a conectar esos lugares en un viaje pensado según tus intereses, tiempo y estilo de viajar.</p>
+        <div class="note">No necesitas llegar con todo decidido. Cuéntanos qué te gustaría vivir y te ayudaremos a organizar las posibilidades.</div>
+      </div>
+      <div class="photo-stack">
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="Mar y costa tropical">
+        <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=700&q=80" alt="Paisaje natural">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Experiencia gastronómica">
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINOS -->
+  <section class="sand destinations" id="destinos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">01 · Destinos</div>
+        <h2>Un estado, muchos viajes posibles.</h2>
+        <p class="lead">Empieza por Florianópolis o combina diferentes regiones de Santa Catarina. Las propuestas dependen de fechas, disponibilidad y logística.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=80" alt="Playa de Florianópolis"><div class="card-body"><span class="tag">Isla y cultura</span><h3>Florianópolis</h3><p>Playas, lagunas, comunidades pesqueras, patrimonio açoriano y gastronomía isleña.</p><div class="meta"><span>Playas</span><span>Cultura</span><span>Gastronomía</span></div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80" alt="Costa de Santa Catarina"><div class="card-body"><span class="tag">Costa y mar</span><h3>Bombinhas</h3><p>Playas, áreas naturales y actividades vinculadas al mar, sujetas a temporada y condiciones locales.</p><div class="meta"><span>Mar</span><span>Naturaleza</span></div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Paisaje urbano y costero"><div class="card-body"><span class="tag">Ciudad y ocio</span><h3>Balneário Camboriú</h3><p>Infraestructura turística, atractivos urbanos, playas y opciones de entretenimiento.</p><div class="meta"><span>Familias</span><span>Entretenimiento</span></div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80" alt="Arquitectura tradicional"><div class="card-body"><span class="tag">Patrimonio</span><h3>Pomerode</h3><p>Arquitectura, gastronomía y tradiciones relacionadas con la inmigración germánica.</p><div class="meta"><span>Historia</span><span>Cultura</span></div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=80" alt="Ciudad y cultura"><div class="card-body"><span class="tag">Cultura regional</span><h3>Blumenau</h3><p>Memoria, arquitectura, gastronomía y calendario cultural del Valle Europeo.</p><div class="meta"><span>Ciudad</span><span>Gastronomía</span></div></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80" alt="Montañas y naturaleza"><div class="card-body"><span class="tag">Montañas</span><h3>Serra Catarinense</h3><p>Paisajes de montaña, rutas panorámicas y experiencias rurales según la estación.</p><div class="meta"><span>Naturaleza</span><span>Rutas</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIAS -->
+  <section id="experiencias">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">02 · Experiencias locales</div>
+        <h2>Descubre el territorio desde dentro.</h2>
+        <p class="lead">Ideas de experiencias que pueden convertirse en actividades, visitas guiadas o itinerarios con proveedores locales.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=900&q=80" alt="Gastronomía local"><div class="card-body"><span class="tag">Gastronomía</span><h3>Sabores de la Isla</h3><p>Ingredientes regionales, cocina local, mercados y tradiciones gastronómicas.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80" alt="Naturaleza y senderismo"><div class="card-body"><span class="tag">Naturaleza</span><h3>Secretos de la Mata Atlántica</h3><p>Conoce paisajes, biodiversidad y senderos con operación responsable y autorizada.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&fit=crop&w=900&q=80" alt="Paisaje costero"><div class="card-body"><span class="tag">Cultura y mar</span><h3>Vida de pescador</h3><p>Historias de comunidades costeras, pesca artesanal y modos de vida junto al mar.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Comida y productos frescos"><div class="card-body"><span class="tag">Producción local</span><h3>De la bahía a la mesa</h3><p>Conoce la cadena productiva de la acuicultura y la gastronomía de la región.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=80" alt="Arquitectura histórica"><div class="card-body"><span class="tag">Patrimonio</span><h3>Historias y tradiciones açorianas</h3><p>Arquitectura, memoria, música, relatos y costumbres que forman la identidad insular.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80" alt="Viaje al aire libre"><div class="card-body"><span class="tag">A medida</span><h3>Tu experiencia, tu ritmo</h3><p>Combinaciones personalizadas de naturaleza, cultura, descanso y actividades.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROTEIROS -->
+  <section class="sand" id="roteiros">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">03 · Ideas de itinerarios</div>
+        <h2>Inspírate. Después lo adaptamos a ti.</h2>
+        <p class="lead">Duraciones orientativas para iniciar la planificación; no representan paquetes con precio o disponibilidad confirmados.</p>
+      </div>
+      <div class="package-grid">
+        <article class="package"><div class="number">01 / ESCAPADA</div><h3>Florianópolis esencial</h3><p>Una primera aproximación a la isla, combinando paisajes, cultura y gastronomía.</p><ul><li>Duración sugerida: 3 días</li><li>Playas y lagunas</li><li>Centro histórico y cultura local</li><li>Experiencia gastronómica</li></ul></article>
+        <article class="package"><div class="number">02 / REGIONAL</div><h3>Santa Catarina en ruta</h3><p>Una combinación de costa, ciudad y patrimonio regional.</p><ul><li>Duración sugerida: 5–7 días</li><li>Florianópolis</li><li>Destino costero adicional</li><li>Ciudad de identidad cultural</li></ul></article>
+        <article class="package"><div class="number">03 / PERSONALIZADO</div><h3>Viaje a tu manera</h3><p>Una propuesta construida según intereses, presupuesto, fechas y ritmo de viaje.</p><ul><li>Fechas flexibles</li><li>Viajes en pareja o familia</li><li>Experiencias seleccionadas</li><li>Servicios coordinados</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">04 · Servicios</div>
+        <h2>Organización local para viajar con tranquilidad.</h2>
+        <p class="lead">Coordinamos solicitudes y propuestas con proveedores y operadores asociados, de acuerdo con las necesidades de cada viaje.</p>
+      </div>
+      <div class="services">
+        <div class="service"><b>Hospedaje</b><p>Selección de hoteles, pousadas y alojamientos según perfil y ubicación.</p></div>
+        <div class="service"><b>Traslados y transporte</b><p>Consulta de opciones de movilidad con proveedores locales.</p></div>
+        <div class="service"><b>Receptivo</b><p>Orientación y coordinación de servicios durante la estancia.</p></div>
+        <div class="service"><b>Experiencias y actividades</b><p>Conexión con operadores y actividades disponibles en cada destino.</p></div>
+        <div class="service"><b>Itinerarios personalizados</b><p>Organización de rutas según tiempo, intereses y presupuesto.</p></div>
+        <div class="service"><b>Atención multilingüe</b><p>Comunicación en español, portugués y, según disponibilidad, inglés.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="sand">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Cómo funciona</div>
+        <h2>De tu primera idea a una propuesta de viaje.</h2>
+      </div>
+      <div class="process">
+        <div class="step"><b>Cuéntanos tu plan</b><p>Comparte fechas, viajeros e intereses.</p></div>
+        <div class="step"><b>Analizamos opciones</b><p>Revisamos destinos, proveedores y disponibilidad.</p></div>
+        <div class="step"><b>Recibe tu propuesta</b><p>Preparamos una propuesta según tu solicitud.</p></div>
+        <div class="step"><b>Confirma tu viaje</b><p>La reserva se confirma tras validar condiciones y servicios.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO RÁPIDO (nuevo) -->
+  <section class="quick-contact">
+    <div class="wrap quick-contact__inner">
+      <div class="kicker">Contacto directo</div>
+      <h2 class="quick-contact__title">¿Prefieres hablar ahora?</h2>
+      <p class="quick-contact__text">Sin formulario, sin espera. Escríbenos por WhatsApp o envíanos un correo — respondemos en menos de 24 horas.</p>
+      <div class="quick-contact__actions">
+        <a class="btn btn--wa btn--lg" href="https://wa.me/5548988742011?text=Hola%2C%20quiero%20planificar%20un%20viaje%20a%20Santa%20Catarina%20con%20SustainaTrip." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Hablar por WhatsApp
+        </a>
+        <a class="btn outline btn--lg" href="mailto:contacto@sustainatrip.com.br?subject=Consulta%20de%20viaje%20-%20SustainaTrip%20Incoming&body=Hola%2C%20me%20gustar%C3%ADa%20planificar%20un%20viaje%20a%20Santa%20Catarina.%0A%0AMis%20datos%3A%0A-%20Nombre%3A%0A-%20Pa%C3%ADs%3A%0A-%20Fechas%20aproximadas%3A%0A-%20N%C3%BAmero%20de%20viajeros%3A%0A%0A%C2%A1Gracias!">
+          Enviar email
+        </a>
+      </div>
+      <div class="quick-contact__meta">
+        <span>📱 +55 48 98874-2011</span>
+        <span>✉️ contacto@sustainatrip.com.br</span>
+        <span>🕒 Lun–Vie, 9h–18h (BRT)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section" id="planeje">
+    <div class="wrap form-layout">
+      <div>
+        <div class="kicker">Planifica tu viaje</div>
+        <h2>¿Listo para descubrir Santa Catarina?</h2>
+        <p class="lead">Llena el formulario y elige cómo quieres enviarlo: por WhatsApp (más rápido) o por email. Los datos llegarán completos a nuestro equipo — solo hace falta presionar "Enviar".</p>
+        <div class="trustline">
+          <span>Sin compromiso</span>
+          <span>Respuesta &lt; 24h</span>
+          <span>Propuesta a medida</span>
+        </div>
+      </div>
+
+      <form id="leadForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="name">Nombre *</label><input id="name" name="name" autocomplete="name" required placeholder="Tu nombre"></div>
+          <div class="field"><label for="email">Correo electrónico *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@ejemplo.com"></div>
+          <div class="field"><label for="country">País de origen *</label><input id="country" name="country" required placeholder="Ej.: Chile"></div>
+          <div class="field"><label for="phone">WhatsApp (opcional)</label><input id="phone" name="phone" type="tel" placeholder="+56 ..."></div>
+          <div class="field"><label for="language">Idioma preferido</label><select id="language" name="language"><option>Español</option><option>Português</option><option>English</option></select></div>
+          <div class="field"><label for="travelers">Número de viajeros</label><select id="travelers" name="travelers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6 o más</option></select></div>
+          <div class="field"><label for="period">Período del viaje</label><input id="period" name="period" placeholder="Mes, fechas o flexibilidad"></div>
+          <div class="field"><label for="duration">Duración aproximada</label><select id="duration" name="duration"><option>No lo sé todavía</option><option>1–3 días</option><option>4–7 días</option><option>8–10 días</option><option>11–15 días</option><option>Más de 15 días</option></select></div>
+          <div class="field full"><label>¿Qué te gustaría vivir?</label>
+            <div class="checks">
+              <label><input type="checkbox" name="interests" value="Playas y naturaleza"> Playas y naturaleza</label>
+              <label><input type="checkbox" name="interests" value="Cultura e historia"> Cultura e historia</label>
+              <label><input type="checkbox" name="interests" value="Gastronomía"> Gastronomía</label>
+              <label><input type="checkbox" name="interests" value="Aventura y actividades"> Aventura y actividades</label>
+              <label><input type="checkbox" name="interests" value="Comunidades locales"> Comunidades locales</label>
+              <label><input type="checkbox" name="interests" value="Familia y descanso"> Familia y descanso</label>
+              <label><input type="checkbox" name="interests" value="Paquete completo"> Paquete completo</label>
+              <label><input type="checkbox" name="interests" value="Itinerario personalizado"> Itinerario personalizado</label>
+            </div>
+          </div>
+          <div class="field full"><label for="message">Cuéntanos un poco más</label><textarea id="message" name="message" placeholder="Destinos que te interesan, presupuesto aproximado u otras necesidades..."></textarea></div>
+        </div>
+
+        <p class="consent">
+          <label>
+            <input type="checkbox" id="consent" required>
+            <span>Autorizo el uso de estos datos para responder a mi solicitud, de acuerdo con la política de privacidad de SustainaTrip.</span>
+          </label>
+        </p>
+
+        <div class="submit-row">
+          <button class="btn btn--wa" type="button" id="btnWhatsapp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar por WhatsApp
+          </button>
+          <button class="btn outline" type="button" id="btnEmail">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+            Enviar por email
+          </button>
+        </div>
+
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        <p class="form-note">
+          Al hacer clic en uno de los botones, se abrirá WhatsApp o tu aplicación de correo con los datos del formulario ya completos. Solo necesitas presionar "Enviar" en el destino.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section>
+    <div class="wrap">
+      <div class="about-strip">
+        <div>
+          <div class="kicker">SustainaTrip Turismo</div>
+          <h2 style="font-size:2rem;margin-bottom:7px">Viajar con propósito. Descubrir con sentido.</h2>
+          <p class="lead">Una agencia brasileña con base en Santa Catarina, dedicada a organizar viajes y conectar visitantes con experiencias y proveedores locales.</p>
+        </div>
+        <a class="btn btn--wa" href="https://wa.me/5548988742011?text=Hola%2C%20quiero%20hablar%20con%20SustainaTrip%20sobre%20mi%20viaje." target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Hablemos de tu viaje
+        </a>
+      </div>
+      <p class="small" style="margin-top:16px">Las imágenes son ilustrativas. Los destinos, actividades, servicios, precios y disponibilidad deben confirmarse antes de contratar. Las propuestas dependen de las condiciones de cada proveedor y de la fecha solicitada.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>SUSTAINATRIP INCOMING</strong>
+      <p>Discover Santa Catarina · Brasil</p>
+      <p>Turismo receptivo y experiencias locales.</p>
+    </div>
+    <div>
+      <strong>Contacto directo</strong>
+      <p><a href="https://wa.me/5548988742011" target="_blank" rel="noopener">WhatsApp: +55 48 98874-2011</a></p>
+      <p><a href="mailto:contacto@sustainatrip.com.br">contacto@sustainatrip.com.br</a></p>
+      <p>Florianópolis · Santa Catarina · Brasil</p>
+    </div>
+    <div>
+      <p>© <span id="year"></span> SustainaTrip Turismo</p>
+      <p class="small">Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+<a class="wa-float" href="https://wa.me/5548988742011?text=Hola%2C%20quiero%20planificar%20un%20viaje%20a%20Santa%20Catarina%20con%20SustainaTrip." target="_blank" rel="noopener" aria-label="Hablar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>¿Hablamos?</span>
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  const WA_PHONE = '5548988742011';           // formato wa.me (sin +, sin espacios)
+  const EMAIL_TO = 'contacto@sustainatrip.com.br';
+
+  const form        = document.getElementById('leadForm');
+  const btnWhatsapp = document.getElementById('btnWhatsapp');
+  const btnEmail    = document.getElementById('btnEmail');
+  const feedback    = document.getElementById('formFeedback');
+  const yearEl      = document.getElementById('year');
+
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Formato del mensaje ---------- */
+  function buildMessage(data) {
+    const interests = data.getAll('interests');
+    const interestsStr = interests.length ? interests.join(', ') : 'No especificado';
+
+    // WhatsApp usa *texto* para negrita — email usa texto plano.
+    const lines = [
+      '¡Hola, SustainaTrip! Quiero planificar un viaje a Santa Catarina:',
+      '',
+      '*Nombre:* '    + (data.get('name')    || '—'),
+      '*Email:* '     + (data.get('email')   || '—'),
+      '*País:* '      + (data.get('country') || '—'),
+      '*WhatsApp:* '  + (data.get('phone')   || 'No informado'),
+      '*Idioma:* '    + (data.get('language')|| '—'),
+      '*Viajeros:* '  + (data.get('travelers') || '—'),
+      '*Período:* '   + (data.get('period')  || 'Flexible'),
+      '*Duración:* '  + (data.get('duration')|| '—'),
+      '*Intereses:* ' + interestsStr,
+      '',
+      '*Mensaje:*',
+      (data.get('message') || 'Sin mensaje adicional'),
+    ];
+    return lines.join('\n');
+  }
+
+  /* ---------- Validación ---------- */
+  function isValid() {
+    // HTML5 nativo (required, type=email, etc.)
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return false;
+    }
+    // Feedback extra si no marcó consentimiento (por si el navegador no lo captura)
+    const consent = document.getElementById('consent');
+    if (!consent.checked) {
+      showFeedback('error', 'Por favor, marca la autorización de uso de datos para continuar.');
+      consent.focus();
+      return false;
+    }
+    return true;
+  }
+
+  /* ---------- Feedback visual ---------- */
+  function showFeedback(type, text) {
+    feedback.classList.remove('is-info', 'is-success', 'is-error');
+    feedback.classList.add('is-' + type);
+    feedback.textContent = text;
+    feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ---------- Envío por WhatsApp ---------- */
+  function sendByWhatsapp() {
+    if (!isValid()) return;
+
+    const data = new FormData(form);
+    const message = buildMessage(data);
+    const url = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(message);
+
+    showFeedback('info', 'Abriendo WhatsApp con tus datos listos. Solo presiona "Enviar" en la conversación.');
+
+    // Abre en nueva pestaña — más confiable que window.location en desktop y mobile
+    window.open(url, '_blank', 'noopener');
+  }
+
+  /* ---------- Envío por email ---------- */
+  function sendByEmail() {
+    if (!isValid()) return;
+
+    const data = new FormData(form);
+    const message = buildMessage(data).replace(/\*([^*]+)\*/g, '$1'); // quita *negritas* de WhatsApp
+    const subject = 'Solicitud de viaje — SustainaTrip Incoming';
+    const url = 'mailto:' + EMAIL_TO
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body='    + encodeURIComponent(message);
+
+    showFeedback('info', 'Abriendo tu aplicación de correo con los datos completos. Revisa y presiona "Enviar".');
+
+    window.location.href = url;
+  }
+
+  /* ---------- Listeners ---------- */
+  if (btnWhatsapp) btnWhatsapp.addEventListener('click', sendByWhatsapp);
+  if (btnEmail)    btnEmail.addEventListener('click', sendByEmail);
+
+  // Enter en el formulario → envío por WhatsApp (acción más esperada)
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendByWhatsapp();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
