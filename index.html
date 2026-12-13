@@ -654,6 +654,242 @@
   ===================================================== */
   .parceiros { background: var(--ink); }
 
+  
+/* ============================================
+   DESTINOS — CARROSSEL HORIZONTAL
+============================================ */
+
+.parceiros {
+  background: var(--ink);
+  color: var(--surface);
+  overflow: hidden;
+}
+
+.parceiros__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 55px;
+}
+
+.parceiros__header .desc {
+  max-width: 390px;
+  line-height: 1.8;
+  opacity: 0.75;
+}
+
+.slider-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.slider-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  opacity: 0.65;
+}
+
+.destinos-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, 32%);
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 2px 22px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.3) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.destinos-slider::-webkit-scrollbar {
+  height: 5px;
+}
+
+.destinos-slider::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.08);
+}
+
+.destinos-slider::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+.destino-card {
+  position: relative;
+  height: 430px;
+  overflow: hidden;
+  border-radius: 3px;
+  scroll-snap-align: start;
+  background: #26342e;
+}
+
+.destino-card a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.destino-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+}
+
+.destino-card:hover img {
+  transform: scale(1.06);
+}
+
+.destino-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 18, 14, 0.94) 0%,
+    rgba(10, 18, 14, 0.48) 42%,
+    rgba(10, 18, 14, 0.04) 100%
+  );
+}
+
+.destino-card__content {
+  position: absolute;
+  left: 25px;
+  right: 25px;
+  bottom: 27px;
+  z-index: 1;
+}
+
+.destino-card__category {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #dfc58f;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.destino-card__content h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.destino-card__content p {
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 22px;
+}
+
+.destino-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e4ce9f;
+  transition: gap 0.25s ease;
+}
+
+.destino-card:hover .destino-card__link {
+  gap: 15px;
+}
+
+.parceiros__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 25px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.parceiros__footer p {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+}
+
+.parceiros__footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #dfc58f;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.parceiros__footer a:hover {
+  gap: 17px;
+}
+
+@media (max-width: 900px) {
+  .parceiros__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .destinos-slider {
+    grid-auto-columns: minmax(260px, 48%);
+  }
+}
+
+@media (max-width: 560px) {
+  .destinos-slider {
+    grid-auto-columns: 82%;
+    gap: 13px;
+  }
+
+  .destino-card {
+    height: 390px;
+  }
+
+  .slider-hint {
+    font-size: 0;
+    gap: 12px;
+  }
+
+  .slider-hint i {
+    font-size: 0.8rem;
+  }
+
+  .parceiros__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destinos-slider {
+    scroll-behavior: auto;
+  }
+
+  .destino-card img,
+  .destino-card__link,
+  .parceiros__footer a {
+    transition: none;
+  }
+}
+
+
   /* =====================================================
      TRUST BAR (rodapé)
   ===================================================== */
@@ -1461,102 +1697,149 @@
   </div>
 </section>
 
-  <!-- ============================================
-       PARCEIROS / DESTINOS
-  ============================================ -->
-  <section class="section parceiros" id="parceiros">
-    <div class="section__inner section__inner--wide">
-      <div class="reveal">
+  
+<!-- ============================================
+     DESTINOS E EXPERIÊNCIAS — CARROSSEL
+============================================ -->
+<section class="section parceiros" id="parceiros">
+  <div class="section__inner section__inner--wide">
+
+    <div class="parceiros__header reveal">
+      <div>
         <p class="kicker">Além da Ilha</p>
-        <h2 class="title">Destinos & experiências <em>pelo mundo.</em></h2>
-        <p class="desc">
-          Do Caribe aos Alpes, da Disney à Serra do Mar. O mesmo cuidado
-          com quem você vai encontrar no outro lado.
-        </p>
+        <h2 class="title">
+          A Ilha é o começo.<br>
+          <em>O mundo é o horizonte.</em>
+        </h2>
       </div>
 
-      <div class="cards">
+      <p class="desc">
+        De experiências pelo Brasil a viagens internacionais,
+        ajudamos você a encontrar caminhos, destinos e novas
+        maneiras de conhecer o mundo.
+      </p>
+    </div>
 
-        <article class="card reveal" data-delay="1">
-          <div class="card__img">
-            <img src="./img/experiencias-nauticas.png" alt="Passeios de barco" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-ship"></i></div>
-            <h3 class="card__title">Passeios de barco</h3>
-            <p class="card__desc">Escunas, catamarãs e veleiros em Floripa e outros destinos.</p>
-            <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Passeios%20de%20barco."
-               target="_blank" rel="noopener" class="card__link">Ver experiências</a>
-          </div>
-        </article>
+    <div class="slider-heading">
+      <span>Explore nossas possibilidades</span>
+      <span class="slider-hint">
+        <i class="fa-solid fa-arrow-left"></i>
+        Deslize para explorar
+        <i class="fa-solid fa-arrow-right"></i>
+      </span>
+    </div>
 
-        <article class="card reveal" data-delay="2">
-          <div class="card__img">
-            <img src="./img/cruzeiros.png" alt="Cruzeiros" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-anchor"></i></div>
-            <h3 class="card__title">Cruzeiros</h3>
-            <p class="card__desc">Nacionais e internacionais com as principais companhias.</p>
-            <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Cruzeiros."
-               target="_blank" rel="noopener" class="card__link">Conhecer opções</a>
-          </div>
-        </article>
+    <div class="destinos-slider">
 
-        <article class="card reveal" data-delay="3">
-          <div class="card__img">
-            <img src="./img/trens-turisticos.png" alt="Trens turísticos" loading="lazy">
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20as%20experi%C3%AAncias%20n%C3%A1uticas."
+           target="_blank" rel="noopener">
+          <img src="./img/experiencias-nauticas.png"
+               alt="Experiências náuticas e passeios de barco"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">No mar</span>
+            <h3>Experiências náuticas</h3>
+            <p>Escunas, catamarãs e veleiros.</p>
+            <span class="destino-card__link">Explorar experiências <i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-train"></i></div>
-            <h3 class="card__title">Trens turísticos</h3>
-            <p class="card__desc">Maria Fumaça, Serra Verde Express e viagens pela Europa.</p>
-            <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Trens%20tur%C3%ADsticos."
-               target="_blank" rel="noopener" class="card__link">Explorar roteiros</a>
-          </div>
-        </article>
+        </a>
+      </article>
 
-        <article class="card reveal" data-delay="1">
-          <div class="card__img">
-            <img src="img/disney-orlando.png" alt="Disney" loading="lazy">
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20as%20op%C3%A7%C3%B5es%20de%20cruzeiros."
+           target="_blank" rel="noopener">
+          <img src="./img/cruzeiros.png"
+               alt="Navio de cruzeiro em viagem"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Pelo oceano</span>
+            <h3>Cruzeiros</h3>
+            <p>Viagens marítimas nacionais e internacionais.</p>
+            <span class="destino-card__link">Conhecer opções <i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-            <h3 class="card__title">Disney & Orlando</h3>
-            <p class="card__desc">Disney, Universal, SeaWorld e outras atrações da Flórida.</p>
-            <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Orlando."
-               target="_blank" rel="noopener" class="card__link">Planejar viagem</a>
-          </div>
-        </article>
+        </a>
+      </article>
 
-        <article class="card reveal" data-delay="2">
-          <div class="card__img">
-            <img src="img/caribe.png" alt="Caribe" loading="lazy">
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Tenho%20interesse%20em%20trens%20tur%C3%ADsticos."
+           target="_blank" rel="noopener">
+          <img src="./img/trens-turisticos.png"
+               alt="Viagem de trem turístico"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Novos caminhos</span>
+            <h3>Trens turísticos</h3>
+            <p>Da Serra do Mar a viagens pela Europa.</p>
+            <span class="destino-card__link">Explorar roteiros <i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-umbrella-beach"></i></div>
-            <h3 class="card__title">Caribe</h3>
-            <p class="card__desc">Aruba, Curaçao, Punta Cana, Cancún e outros destinos.</p>
-            <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Caribe."
-               target="_blank" rel="noopener" class="card__link">Ver destinos</a>
-          </div>
-        </article>
+        </a>
+      </article>
 
-        <article class="card reveal" data-delay="3">
-          <div class="card__img">
-            <img src="img/pacotes-viagens.png" alt="Pacotes" loading="lazy">
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Tenho%20interesse%20em%20uma%20viagem%20para%20Orlando."
+           target="_blank" rel="noopener">
+          <img src="./img/disney-orlando.png"
+               alt="Destino de entretenimento em Orlando"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Diversão</span>
+            <h3>Disney & Orlando</h3>
+            <p>Parques, atrações e experiências na Flórida.</p>
+            <span class="destino-card__link">Planejar viagem <i class="fa-solid fa-arrow-right"></i></span>
           </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-earth-americas"></i></div>
-            <h3 class="card__title">Pacotes de viagem</h3>
-            <p class="card__desc">Nacionais e internacionais, com roteiros personalizados.</p>
-            <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Pacotes."
-               target="_blank" rel="noopener" class="card__link">Solicitar orçamento</a>
+        </a>
+      </article>
+
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Tenho%20interesse%20em%20uma%20viagem%20para%20o%20Caribe."
+           target="_blank" rel="noopener">
+          <img src="./img/caribe.png"
+               alt="Praia de águas claras no Caribe"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Sol e mar</span>
+            <h3>Caribe</h3>
+            <p>Aruba, Curaçao, Punta Cana e Cancún.</p>
+            <span class="destino-card__link">Descobrir destinos <i class="fa-solid fa-arrow-right"></i></span>
           </div>
-        </article>
+        </a>
+      </article>
 
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20planejar%20um%20pacote%20de%20viagem."
+           target="_blank" rel="noopener">
+          <img src="./img/pacotes-viagens.png"
+               alt="Paisagem de um destino de viagem"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Sob medida</span>
+            <h3>Pacotes de viagem</h3>
+            <p>Roteiros nacionais e internacionais.</p>
+            <span class="destino-card__link">Solicitar orçamento <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </article>
 
-  </section>
+    </div>
+
+    <div class="parceiros__footer">
+      <p>Tem um destino em mente?</p>
+      <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20uma%20viagem."
+         target="_blank" rel="noopener">
+        Vamos planejar juntos <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
 
   <!-- ============================================
        CTA FINAL
