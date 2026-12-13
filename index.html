@@ -1482,6 +1482,17 @@
           </div>
         </article>
 
+          <div class="showcase-entry reveal">
+    <div class="showcase-entry__copy">
+      <p class="showcase-entry__eyebrow">Vitrine SustainaTrip</p>
+      <h3>Conheça quem faz a experiência acontecer.</h3>
+      <p>Explore parceiros, campanhas, novidades, experiências e inspirações para sua próxima viagem.</p>
+    </div>
+    <button type="button" class="showcase-entry__button" data-showcase-open>
+      Explorar vitrine <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </button>
+  </div>
+
       </div>
     </div>
   </section>
@@ -1703,7 +1714,17 @@
    class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
-
+<div class="showcase-modal" id="showcaseModal" role="dialog"
+       aria-modal="true" aria-label="Vitrine de parceiros e experiências" hidden>
+    <div class="showcase-modal__bar">
+      <button type="button" class="showcase-modal__close" data-showcase-close>
+        <i class="fa-solid fa-xmark"></i> Fechar e voltar ao site
+      </button>
+    </div>
+    <iframe class="showcase-modal__frame" id="showcaseFrame"
+            src="about:blank" title="Vitrine de parceiros e experiências"
+            loading="lazy"></iframe>
+  </div>
 <!-- MODAL CADASTUR -->
 <div class="cert-modal" id="certCadastur" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
   <div class="cert-modal__overlay" data-cert-close></div>
@@ -1780,7 +1801,43 @@
       a.addEventListener('click', () => navLinks.classList.remove('is-open'));
     });
   }
+ /* ---------- Vitrine de parceiros ---------- */
+  const showcaseModal = document.getElementById('showcaseModal');
+  const showcaseFrame = document.getElementById('showcaseFrame');
+  let showcaseOpener = null;
 
+  function openShowcase() {
+    if (!showcaseModal) return;
+    showcaseOpener = document.activeElement;
+    if (showcaseFrame && showcaseFrame.src !== new URL('parceiros.html', location.href).href) {
+      showcaseFrame.src = 'parceiros.html';
+    }
+    showcaseModal.hidden = false;
+    document.body.classList.add('showcase-open');
+    const closeButton = showcaseModal.querySelector('[data-showcase-close]');
+    if (closeButton) closeButton.focus();
+  }
+
+  function closeShowcase() {
+    if (!showcaseModal) return;
+    showcaseModal.hidden = true;
+    document.body.classList.remove('showcase-open');
+    if (showcaseOpener) showcaseOpener.focus();
+  }
+
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-showcase-open]')) openShowcase();
+    if (event.target.closest('[data-showcase-close]')) closeShowcase();
+  });
+
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin) return;
+    if (event.data && event.data.type === 'sustainatrip:close-showcase') closeShowcase();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && showcaseModal && !showcaseModal.hidden) closeShowcase();
+  });
   /* ---------- Modal Cadastur ---------- */
   document.addEventListener('click', (e) => {
     const opener = e.target.closest('[data-cert-open]');
