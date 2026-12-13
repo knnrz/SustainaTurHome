@@ -484,86 +484,168 @@
   .card__link:hover { gap: .7rem; }
   .card__link::after { content: '→'; }
 
-  /* =====================================================
-     TRANSFER
-  ===================================================== */
-  .transfer { background: var(--ink); }
+  /* ============================================
+   TRANSFER — APRESENTAÇÃO E DESTINOS
+============================================ */
+
+.transfer__header {
+  max-width: 760px;
+  margin-bottom: 64px;
+}
+
+.transfer__header .desc {
+  max-width: 590px;
+  line-height: 1.8;
+}
+
+.transfer__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.transfer__info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.82rem;
+  color: inherit;
+  opacity: 0.78;
+}
+
+.transfer__info i {
+  color: #a58a55;
+}
+
+.transfer__destination-head {
+  margin-bottom: 25px;
+}
+
+.transfer__destination-head h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 7px;
+}
+
+.transfer__destination-head p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.transfer__regions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.transfer .region {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 27px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.transfer .region:hover {
+  transform: translateY(-4px);
+  border-color: #a58a55;
+}
+
+.transfer .region__icon {
+  margin-bottom: 22px;
+  color: #a58a55;
+  font-size: 1.25rem;
+}
+
+.transfer .region__title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.transfer .region__desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  opacity: 0.75;
+  margin-bottom: 24px;
+}
+
+.transfer .region__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.transfer .region__cta:hover {
+  color: #a58a55;
+}
+
+.transfer .region--highlight {
+  background: #172c25;
+  color: #f5f0e7;
+  border-color: #172c25;
+}
+
+.transfer .region--highlight .region__desc {
+  opacity: 0.8;
+}
+
+.transfer .region--highlight .region__cta {
+  color: #e0c58d;
+}
+
+.transfer__note {
+  margin-top: 25px;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.transfer__note i {
+  margin-right: 6px;
+  color: #a58a55;
+}
+
+@media (max-width: 900px) {
   .transfer__regions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
-    margin-top: 3.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .region {
-    padding: 1.75rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    display: flex;
+}
+
+@media (max-width: 560px) {
+  .transfer__header {
+    margin-bottom: 42px;
+  }
+
+  .transfer__info {
     flex-direction: column;
-    transition: transform .35s var(--ease), border-color .3s;
+    gap: 13px;
   }
-  .region:hover {
-    transform: translateY(-4px);
-    border-color: rgba(212, 160, 83, .3);
+
+  .transfer__regions {
+    grid-template-columns: 1fr;
   }
-  .region__icon {
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    background: rgba(212, 160, 83, .1);
-    color: var(--gold);
-    border-radius: 12px;
-    margin-bottom: 1.35rem;
-    font-size: 1rem;
+
+  .transfer .region {
+    min-height: 225px;
+    padding: 23px;
   }
-  .region__title {
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    margin-bottom: .6rem;
-    line-height: 1.2;
-    font-weight: 400;
-  }
-  .region__desc {
-    color: var(--muted);
-    font-size: .87rem;
-    margin-bottom: 1.35rem;
-    flex: 1;
-    line-height: 1.6;
-  }
-  .region__cta {
-    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-    padding: .72rem 1.15rem;
-    background: rgba(37, 211, 102, .1);
-    color: #4ade80;
-    border: 1px solid rgba(37, 211, 102, .22);
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: .78rem;
-    font-weight: 600;
-    transition: background .25s, color .25s, border-color .25s;
-  }
-  .region__cta:hover {
-    background: #25D366;
-    color: #fff;
-    border-color: #25D366;
-  }
-  .region--highlight {
-    background: linear-gradient(135deg, #7a4a1f 0%, #c06050 100%);
-  }
-  .region--highlight .region__icon {
-    background: rgba(0, 0, 0, .25);
-    color: #fff;
-  }
-  .region--highlight .region__desc { color: rgba(255, 255, 255, .9); }
-  .region--highlight .region__cta {
-    background: rgba(0, 0, 0, .5);
-    color: #fff;
-    border-color: rgba(0, 0, 0, .5);
-  }
-  .region--highlight .region__cta:hover {
-    background: rgba(0, 0, 0, .75);
-    border-color: rgba(0, 0, 0, .75);
-  }
+}
+
 
   /* =====================================================
      CONFIANÇA
@@ -1104,167 +1186,6 @@
   }
 
   
-/* ============================================
-   TRANSFER — APRESENTAÇÃO E DESTINOS
-============================================ */
-
-.transfer__header {
-  max-width: 760px;
-  margin-bottom: 64px;
-}
-
-.transfer__header .desc {
-  max-width: 590px;
-  line-height: 1.8;
-}
-
-.transfer__info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-top: 28px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.transfer__info span {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.82rem;
-  color: inherit;
-  opacity: 0.78;
-}
-
-.transfer__info i {
-  color: #a58a55;
-}
-
-.transfer__destination-head {
-  margin-bottom: 25px;
-}
-
-.transfer__destination-head h3 {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 400;
-  margin-bottom: 7px;
-}
-
-.transfer__destination-head p {
-  font-size: 0.9rem;
-  opacity: 0.7;
-}
-
-.transfer__regions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.transfer .region {
-  display: flex;
-  flex-direction: column;
-  min-height: 260px;
-  padding: 27px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.35);
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.transfer .region:hover {
-  transform: translateY(-4px);
-  border-color: #a58a55;
-}
-
-.transfer .region__icon {
-  margin-bottom: 22px;
-  color: #a58a55;
-  font-size: 1.25rem;
-}
-
-.transfer .region__title {
-  font-family: 'Fraunces', serif;
-  font-size: 1.25rem;
-  font-weight: 400;
-  margin-bottom: 10px;
-}
-
-.transfer .region__desc {
-  font-size: 0.88rem;
-  line-height: 1.65;
-  opacity: 0.75;
-  margin-bottom: 24px;
-}
-
-.transfer .region__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  width: fit-content;
-  margin-top: auto;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: inherit;
-  transition: color 0.2s ease;
-}
-
-.transfer .region__cta:hover {
-  color: #a58a55;
-}
-
-.transfer .region--highlight {
-  background: #172c25;
-  color: #f5f0e7;
-  border-color: #172c25;
-}
-
-.transfer .region--highlight .region__desc {
-  opacity: 0.8;
-}
-
-.transfer .region--highlight .region__cta {
-  color: #e0c58d;
-}
-
-.transfer__note {
-  margin-top: 25px;
-  font-size: 0.78rem;
-  opacity: 0.7;
-}
-
-.transfer__note i {
-  margin-right: 6px;
-  color: #a58a55;
-}
-
-@media (max-width: 900px) {
-  .transfer__regions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .transfer__header {
-    margin-bottom: 42px;
-  }
-
-  .transfer__info {
-    flex-direction: column;
-    gap: 13px;
-  }
-
-  .transfer__regions {
-    grid-template-columns: 1fr;
-  }
-
-  .transfer .region {
-    min-height: 225px;
-    padding: 23px;
-  }
-}
 
 </style>
 </head>
