@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Sustaina Trip — Florianópolis com quem vive aqui</title>
-  <meta name="description" content="Passeios, transfer e experiências em Florianópolis — organizados por quem vive aqui. Sem pacotes, sem intermediários." />
+  <meta name="description" content="Passeios, transfers e experiências em Florianópolis, com atendimento próximo e roteiros organizados por quem conhece a Ilha." />
   <meta property="og:title" content="Sustaina Trip — Florianópolis com quem vive aqui" />
   <meta property="og:description" content="Passeios, transfer e experiências em Florianópolis. Do primeiro contato ao último pôr do sol." />
   <meta property="og:image" content="assets/img/20251227_174637-EFFECTS.webp" />
@@ -985,6 +985,61 @@
   .wa-float.is-visible { transform: translateY(0); opacity: 1; }
   .wa-float:hover { transform: translateY(-3px) scale(1.05); }
 
+  /* VITRINE DE PARCEIROS */
+  .showcase-entry {
+    margin-top: 2.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background: linear-gradient(115deg, rgba(122,157,95,.16), rgba(212,160,83,.10));
+    border: 1px solid rgba(212,160,83,.24);
+    border-radius: 18px;
+  }
+  .showcase-entry__copy { max-width: 620px; }
+  .showcase-entry__eyebrow {
+    color: var(--gold); font-size: .65rem; letter-spacing: .3em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: .65rem;
+  }
+  .showcase-entry h3 {
+    font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 300; margin-bottom: .55rem;
+  }
+  .showcase-entry p { color: var(--muted); font-size: .88rem; }
+  .showcase-entry__button {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: .6rem;
+    padding: .95rem 1.35rem; border: 0; border-radius: 99px;
+    background: var(--gold); color: var(--ink); font-weight: 700;
+    font-size: .82rem; cursor: pointer; transition: .25s;
+  }
+  .showcase-entry__button:hover { background: var(--gold-soft); transform: translateY(-2px); }
+
+  .showcase-modal[hidden] { display: none; }
+  .showcase-modal {
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; flex-direction: column;
+    background: var(--ink);
+  }
+  .showcase-modal__bar {
+    min-height: 48px; padding: .45rem 1rem;
+    display: flex; justify-content: flex-end; align-items: center;
+    background: rgba(3,6,14,.96); border-bottom: 1px solid var(--line);
+  }
+  .showcase-modal__close {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .55rem .9rem; border: 1px solid var(--line);
+    border-radius: 99px; background: transparent; color: var(--cream);
+    cursor: pointer; font-size: .78rem;
+  }
+  .showcase-modal__close:hover { border-color: var(--gold); color: var(--gold); }
+  .showcase-modal__frame { width: 100%; flex: 1; border: 0; background: var(--ink); }
+  body.showcase-open { overflow: hidden; }
+  @media(max-width:640px) {
+    .showcase-entry { align-items: flex-start; flex-direction: column; }
+    .showcase-entry__button { width: 100%; justify-content: center; }
+  }
+
   /* =====================================================
      REVEAL
   ===================================================== */
@@ -1092,7 +1147,7 @@
         com quem<br>
         <em>vive nela.</em>
       </h1>
-      <p class="hero__sub">Passeios, transfer e experiências em Florianópolis — sem pacotes, sem intermediários.</p>
+      <p class="hero__sub">Passeios, transfers e experiências em Florianópolis, com atendimento próximo e experiências organizadas em parceria com profissionais locais.</p>
       <div class="hero__actions">
         <a href="#roteiros" class="btn">
           Ver passeios
@@ -1115,9 +1170,9 @@
         <p class="kicker">Como é viajar com a gente</p>
         <h2 class="title">Simples. <em>Humano.</em> Do início ao fim.</h2>
         <p class="desc">
-          Sem robôs, sem fila, sem intermediário. Você fala direto com quem
-          organiza sua viagem — do primeiro "oi" ao último dia.
-        </p>
+  Atendimento próximo e personalizado. Você conversa diretamente com a
+  SustainaTrip, que organiza sua experiência junto aos parceiros locais.
+</p>
       </div>
 
       <div class="how__grid">
