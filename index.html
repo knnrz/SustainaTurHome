@@ -1102,6 +1102,170 @@
     .hero__bg { animation: none; transform: scale(1); }
     .hero__kicker, .hero__title, .hero__sub, .hero__actions { opacity: 1 !important; transform: none !important; }
   }
+
+  
+/* ============================================
+   TRANSFER — APRESENTAÇÃO E DESTINOS
+============================================ */
+
+.transfer__header {
+  max-width: 760px;
+  margin-bottom: 64px;
+}
+
+.transfer__header .desc {
+  max-width: 590px;
+  line-height: 1.8;
+}
+
+.transfer__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.transfer__info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.82rem;
+  color: inherit;
+  opacity: 0.78;
+}
+
+.transfer__info i {
+  color: #a58a55;
+}
+
+.transfer__destination-head {
+  margin-bottom: 25px;
+}
+
+.transfer__destination-head h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 7px;
+}
+
+.transfer__destination-head p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.transfer__regions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.transfer .region {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 27px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.transfer .region:hover {
+  transform: translateY(-4px);
+  border-color: #a58a55;
+}
+
+.transfer .region__icon {
+  margin-bottom: 22px;
+  color: #a58a55;
+  font-size: 1.25rem;
+}
+
+.transfer .region__title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.transfer .region__desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  opacity: 0.75;
+  margin-bottom: 24px;
+}
+
+.transfer .region__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.transfer .region__cta:hover {
+  color: #a58a55;
+}
+
+.transfer .region--highlight {
+  background: #172c25;
+  color: #f5f0e7;
+  border-color: #172c25;
+}
+
+.transfer .region--highlight .region__desc {
+  opacity: 0.8;
+}
+
+.transfer .region--highlight .region__cta {
+  color: #e0c58d;
+}
+
+.transfer__note {
+  margin-top: 25px;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.transfer__note i {
+  margin-right: 6px;
+  color: #a58a55;
+}
+
+@media (max-width: 900px) {
+  .transfer__regions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .transfer__header {
+    margin-bottom: 42px;
+  }
+
+  .transfer__info {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .transfer__regions {
+    grid-template-columns: 1fr;
+  }
+
+  .transfer .region {
+    min-height: 225px;
+    padding: 23px;
+  }
+}
+
 </style>
 </head>
 
@@ -1288,87 +1452,136 @@
     </div>
   </section>
 
-  <!-- ============================================
-       TRANSFER
-  ============================================ -->
-  <section class="section transfer" id="transfer">
-    <div class="section__inner section__inner--wide">
-      <div class="reveal">
-        <p class="kicker">Chegue tranquilo</p>
-        <h2 class="title">Do aeroporto <em>direto</em> pra sua hospedagem.</h2>
-        <p class="desc">
-          Motorista parceiro te espera no desembarque com a placa do seu nome.
-          Preço fechado antes de embarcar. Sem fila, sem surpresa.
-        </p>
-      </div>
+  
+<!-- ============================================
+     TRANSFER — TRANSPORTE EM FLORIANÓPOLIS
+============================================ -->
+<section class="section transfer" id="transfer">
+  <div class="section__inner section__inner--wide">
 
-      <div class="transfer__regions">
+    <div class="transfer__header reveal">
+      <p class="kicker">Transporte em Florianópolis</p>
 
-        <article class="region reveal" data-delay="1">
-          <div class="region__icon"><i class="fa-solid fa-city"></i></div>
-          <h3 class="region__title">Centro / Continente</h3>
-          <p class="region__desc">Centro, Estreito e região continental — pertinho do aeroporto.</p>
-          <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20cotar%20transfer%20Centro%2FContinente."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotar
-          </a>
-        </article>
+      <h2 class="title">
+        Seu destino começa<br>
+        <em>na chegada.</em>
+      </h2>
 
-        <article class="region reveal" data-delay="2">
-          <div class="region__icon"><i class="fa-solid fa-umbrella-beach"></i></div>
-          <h3 class="region__title">Sul da Ilha</h3>
-          <p class="region__desc">Campeche e praias do sul — sossego e natureza.</p>
-          <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20cotar%20transfer%20Sul%20da%20Ilha."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotar
-          </a>
-        </article>
+      <p class="desc">
+        Precisa sair do aeroporto e chegar à sua hospedagem?
+        Consulte nossas opções de transfer para diferentes regiões
+        de Florianópolis e organize seu deslocamento com antecedência.
+      </p>
 
-        <article class="region reveal" data-delay="3">
-          <div class="region__icon"><i class="fa-solid fa-sun"></i></div>
-          <h3 class="region__title">Norte da Ilha</h3>
-          <p class="region__desc">Canasvieiras, Jurerê, Ingleses, Santinho e arredores.</p>
-          <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20cotar%20transfer%20Norte%20da%20Ilha."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotar
-          </a>
-        </article>
-
-        <article class="region reveal" data-delay="1">
-          <div class="region__icon"><i class="fa-solid fa-anchor"></i></div>
-          <h3 class="region__title">Oeste da Ilha</h3>
-          <p class="region__desc">Santo Antônio de Lisboa — charme, gastronomia e pôr do sol.</p>
-          <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20cotar%20transfer%20Oeste%20da%20Ilha."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotar
-          </a>
-        </article>
-
-        <article class="region reveal" data-delay="2">
-          <div class="region__icon"><i class="fa-solid fa-water"></i></div>
-          <h3 class="region__title">Leste da Ilha</h3>
-          <p class="region__desc">Lagoa da Conceição, Barra da Lagoa e Moçambique.</p>
-          <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20cotar%20transfer%20Leste%20da%20Ilha."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotar
-          </a>
-        </article>
-
-        <article class="region region--highlight reveal" data-delay="3">
-          <div class="region__icon"><i class="fa-solid fa-location-dot"></i></div>
-          <h3 class="region__title">Ainda não sei onde ficar</h3>
-          <p class="region__desc">
-            Sem problema. A gente sugere a região ideal e já inclui o transfer na cotação.
-          </p>
-          <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Ainda%20n%C3%A3o%20escolhi%20onde%20ficar."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Falar com especialista
-          </a>
-        </article>
-
+      <div class="transfer__info">
+        <span><i class="fa-solid fa-plane-arrival"></i> Aeroporto de Florianópolis</span>
+        <span><i class="fa-solid fa-car"></i> Transporte sob consulta</span>
+        <span><i class="fa-solid fa-comments"></i> Cotação pelo WhatsApp</span>
       </div>
     </div>
-  </section>
+
+    <div class="transfer__destination-head">
+      <h3>Para onde você vai?</h3>
+      <p>Selecione sua região para solicitar uma cotação.</p>
+    </div>
+
+    <div class="transfer__regions">
+
+      <article class="region reveal" data-delay="1">
+        <div class="region__icon">
+          <i class="fa-solid fa-city"></i>
+        </div>
+        <h3 class="region__title">Centro e Continente</h3>
+        <p class="region__desc">
+          Centro, Estreito e bairros da região continental.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20Centro%20ou%20Continente."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
+
+      <article class="region reveal" data-delay="2">
+        <div class="region__icon">
+          <i class="fa-solid fa-umbrella-beach"></i>
+        </div>
+        <h3 class="region__title">Sul da Ilha</h3>
+        <p class="region__desc">
+          Campeche, Morro das Pedras, Armação e região.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Sul%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
+
+      <article class="region reveal" data-delay="3">
+        <div class="region__icon">
+          <i class="fa-solid fa-sun"></i>
+        </div>
+        <h3 class="region__title">Norte da Ilha</h3>
+        <p class="region__desc">
+          Canasvieiras, Jurerê, Ingleses, Santinho e arredores.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Norte%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
+
+      <article class="region reveal" data-delay="1">
+        <div class="region__icon">
+          <i class="fa-solid fa-anchor"></i>
+        </div>
+        <h3 class="region__title">Oeste da Ilha</h3>
+        <p class="region__desc">
+          Santo Antônio de Lisboa, Sambaqui e região.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Oeste%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
+
+      <article class="region reveal" data-delay="2">
+        <div class="region__icon">
+          <i class="fa-solid fa-water"></i>
+        </div>
+        <h3 class="region__title">Leste da Ilha</h3>
+        <p class="region__desc">
+          Lagoa da Conceição, Barra da Lagoa e região.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Leste%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
+
+      <article class="region region--highlight reveal" data-delay="3">
+        <div class="region__icon">
+          <i class="fa-solid fa-map-location-dot"></i>
+        </div>
+        <h3 class="region__title">Ainda não defini meu destino</h3>
+        <p class="region__desc">
+          Podemos ajudar você a conhecer as regiões da Ilha
+          e consultar opções de transporte para sua hospedagem.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20escolher%20uma%20regi%C3%A3o%20e%20consultar%20um%20transfer."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Conversar com a equipe
+        </a>
+      </article>
+
+    </div>
+
+    <p class="transfer__note">
+      <i class="fa-solid fa-circle-info"></i>
+      Valores, disponibilidade e condições são informados durante a cotação.
+    </p>
+
+  </div>
+</section>
+
 
   <!-- ============================================
        CONFIANÇA
