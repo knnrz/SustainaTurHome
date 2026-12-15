@@ -1,0 +1,22 @@
+[
+    {
+        "id": "cruzeiros",
+        "nome": "Cruzeiros"
+    },
+    {
+        "id": "destinos",
+        "nome": "Destinos & viagens"
+    },
+    {
+        "id": "hospedagens",
+        "nome": "Hospedagens"
+    },
+    {
+        "id": "experiencias",
+        "nome": "Experiências"
+    },
+    {
+        "id": "transportes",
+        "nome": "Transportes"
+    }
+]

@@ -2222,8 +2222,8 @@
   function openShowcase() {
     if (!showcaseModal) return;
     showcaseOpener = document.activeElement;
-    if (showcaseFrame && showcaseFrame.src !== new URL('parceiros.html', location.href).href) {
-      showcaseFrame.src = 'parceiros.html';
+    if (showcaseFrame && showcaseFrame.src !== new URL('vitrine/index.html', location.href).href) {
+      showcaseFrame.src = 'vitrine/index.html';
     }
     showcaseModal.hidden = false;
     document.body.classList.add('showcase-open');

@@ -1,0 +1,14 @@
+
+[
+  {
+    "id": "cruzeiro-caribe",
+    "nome": "Cruzeiro pelo Caribe",
+    "categoria": "cruzeiros",
+    "destino": "caribe",
+    "descricao": "Uma viagem pelo Caribe a bordo de um navio de cruzeiro.",
+    "imagem": "assets/img/cruzeiros/caribe.jpg",
+    "fornecedor": "rca-turismo",
+    "destaque": true,
+    "ativo": true
+  }
+]

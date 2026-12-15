@@ -1,0 +1,12 @@
+
+[
+  {
+    "id": "oferta-caribe-001",
+    "produto_id": "cruzeiro-caribe",
+    "titulo": "Cruzeiro pelo Caribe",
+    "preco": null,
+    "moeda": "BRL",
+    "link_cotacao": "https://rcaturismo.krooze.com.br/quote/SEU-LINK",
+    "ativo": true
+  }
+]
