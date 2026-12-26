@@ -1,65 +1,236 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#03060e">
-<title>Costa da Lagoa | SustainaTrip Turismo</title>
-<meta name="description" content="Passeio pela Lagoa da Conceição com saída da Barra da Lagoa, almoço incluso na Costa da Lagoa e atividades aquáticas. Duração de 6 a 7 horas.">
-<meta property="og:title" content="Costa da Lagoa | SustainaTrip Turismo">
-<meta property="og:description" content="Passeio pela Lagoa da Conceição com saída da Barra da Lagoa, almoço incluso na Costa da Lagoa e atividades aquáticas. Duração de 6 a 7 horas.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#03060e;--ink2:#0a0f0c;--forest:#0f1813;--surface:#141c17;--surface2:#1a2420;--line:rgba(240,236,224,.13);--cream:#f0ece0;--muted:#a5aaa2;--sage:#9ab47a;--gold:#d4a053;--goldsoft:#e8c896;--wa:#25D366;--serif:Georgia,'Times New Roman',serif;--sans:Inter,Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.eyebrow{color:var(--goldsoft);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(3,6,14,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{font-family:var(--serif);font-size:1.45rem;letter-spacing:.04em}.brand small{display:block;font: .58rem var(--sans);letter-spacing:.24em;color:var(--sage);text-transform:uppercase}.navlinks{display:flex;gap:25px;color:#c5c8c0;font-size:.85rem}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:3px;background:var(--gold);color:#15130e;font-weight:800;font-size:.83rem;letter-spacing:.03em;transition:.2s}.btn:hover{background:var(--goldsoft);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--cream);border:1px solid var(--line)}.hero{min-height:590px;display:grid;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(3,6,14,.96),rgba(3,6,14,.72) 54%,rgba(3,6,14,.35)),linear-gradient(0deg,rgba(3,6,14,.5),transparent),var(--hero);background-size:cover;background-position:center}.hero-content{padding:95px 0;max-width:700px}.hero h1{font:clamp(2.8rem,6vw,5.3rem)/1.04 var(--serif);font-weight:500;margin:18px 0}.hero p{max-width:590px;color:#d0d2cb;font-size:1.04rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--forest);margin-top:-1px}.fact{padding:22px 25px;border-right:1px solid var(--line)}.fact:last-child{border:0}.fact b{display:block;color:var(--goldsoft);font:1.2rem var(--serif)}.fact span{color:var(--muted);font-size:.78rem}.section{padding:88px 0}.section.alt{background:var(--ink2)}.section h2{font:clamp(2rem,4vw,3.2rem)/1.12 var(--serif);font-weight:500;margin:10px 0 20px}.lead{max-width:760px;color:#c5c8c0;font-size:1.02rem}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.photo{min-height:360px;border:1px solid var(--line);background:linear-gradient(135deg,#1d3329,#0b1210);display:grid;place-items:center;color:#aab7a4;text-align:center;padding:25px}.photo span{font-size:.8rem}.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:35px}.step,.panel{background:var(--surface);border:1px solid var(--line);padding:23px}.step strong{color:var(--gold);font:1.5rem var(--serif)}.step h3,.panel h3{font:1.25rem var(--serif);margin:7px 0}.step p,.panel p{color:var(--muted);font-size:.9rem;margin:0}.list{padding:0;list-style:none;display:grid;gap:12px}.list li{padding-left:27px;position:relative;color:#d1d4cc}.list li:before{content:'✓';position:absolute;left:0;color:var(--sage);font-weight:800}.notice{border-left:2px solid var(--gold);padding:17px 20px;background:rgba(212,160,83,.08);color:#d5d2c7;margin-top:24px}.price{font:2.2rem var(--serif);color:var(--goldsoft)}.cta{background:linear-gradient(120deg,#17251b,#0c1210);border:1px solid var(--line);padding:48px;text-align:center}.cta h2{margin-top:0}.footer{padding:38px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.small{font-size:.78rem;color:var(--muted)}.wa{position:fixed;right:20px;bottom:20px;background:var(--wa);color:#06210f;padding:13px 18px;border-radius:30px;font-weight:800;z-index:20;box-shadow:0 8px 30px #0008}
-@media(max-width:760px){.navlinks{display:none}.hero{min-height:540px}.hero-content{padding:75px 0}.facts{grid-template-columns:1fr}.fact{border-right:0;border-bottom:1px solid var(--line)}.grid2{grid-template-columns:1fr;gap:25px}.steps{grid-template-columns:1fr}.section{padding:65px 0}.cta{padding:30px 20px}.wrap{width:min(100% - 30px,1120px)}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d1a">
+
+  <title>Costa da Lagoa | SustainaTrip Turismo</title>
+  <meta name="description" content="Conheça a Costa da Lagoa, em Florianópolis, em uma experiência entre natureza, cultura local e gastronomia. Consulte informações e valores com a SustainaTrip.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sustainatrip.com.br/costa-da-lagoa.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Costa da Lagoa | SustainaTrip Turismo">
+  <meta property="og:description" content="Uma experiência entre natureza, cultura local e gastronomia em Florianópolis.">
+  <meta property="og:image" content="https://sustainatrip.com.br/assets/img/costa-da-lagoa.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/costa-da-lagoa.css">
 </head>
+
 <body>
-<header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
-<a class="brand" href="index.html">SUSTAINATRIP<small>Turismo & experiências</small></a>
-<nav class="navlinks"><a href="index.html">Início</a><a href="index.html#passeios">Passeios</a><a href="sobre.html">Sobre</a></nav>
-<a class="btn" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Costa%20da%20Lagoa." target="_blank" rel="noopener">Consultar disponibilidade</a>
-</div></header>
-<main>
-<section class="hero" style="--hero:linear-gradient(135deg,#20372b,#101a17)">
-<div class="wrap"><div class="hero-content">
-<div class="eyebrow">Costa da Lagoa · Saída da Barra da Lagoa</div><h1>Lagoa da Conceição: natureza, sabores e diversão</h1>
-<p>Navegue pela lagoa, conheça a Costa da Lagoa, aproveite o almoço incluso e descubra paisagens e atividades em um roteiro de aproximadamente 6 a 7 horas.</p><div class="actions"><a class="btn" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Costa%20da%20Lagoa." target="_blank" rel="noopener">Falar pelo WhatsApp</a><a class="btn outline" href="#experiencia">Conhecer experiência</a></div>
-</div></div></section>
-<div class="wrap"><div class="facts"><div class="fact"><b>6 a 7 horas</b><span>Duração aproximada</span></div><div class="fact"><b>R$ 270</b><span>Valor informado por pessoa</span></div><div class="fact"><b>Barra da Lagoa</b><span>Local de embarque informado</span></div></div></div>
+  <div class="reading-progress" id="readingProgress"></div>
 
-<section class="section" id="experiencia"><div class="wrap grid2">
-<div><div class="eyebrow">Lagoa da Conceição · Florianópolis</div><h2>Natureza, gastronomia e atividades na água</h2>
-<p class="lead">Uma navegação pela região da Lagoa da Conceição, com parada para almoço na Costa da Lagoa, caminhada até uma cascata e tempo para aproveitar atividades aquáticas na Praia do Castelinho.</p>
-<p class="small">A programação e a sequência das paradas podem variar conforme as condições da operação.</p></div>
-<div class="photo"><span>Imagem da Costa da Lagoa<br><small>Adicionar: assets/img/costa-da-lagoa.webp</small></span></div>
-</div></section>
-<section class="section alt"><div class="wrap"><div class="eyebrow">Roteiro previsto</div><h2>Um dia de experiências pela lagoa</h2>
-<div class="steps">
-<article class="step"><strong>01</strong><h3>Saída da Barra da Lagoa</h3><p>Embarque no píer da Barra da Lagoa.</p></article>
-<article class="step"><strong>02</strong><h3>Piscinas Naturais</h3><p>Parada para contemplar a paisagem e registrar fotos, conforme as condições locais.</p></article>
-<article class="step"><strong>03</strong><h3>Canal da Barra</h3><p>Navegação pelo canal em direção à Lagoa da Conceição.</p></article>
-<article class="step"><strong>04</strong><h3>Almoço na Costa da Lagoa</h3><p>Almoço informado como incluso. Bebidas e sobremesas do restaurante são pagas à parte.</p></article>
-<article class="step"><strong>05</strong><h3>Caminhada até a cascata</h3><p>Trilha de aproximadamente 500 metros, conforme as condições do percurso.</p></article>
-<article class="step"><strong>06</strong><h3>Praia do Castelinho</h3><p>Parada para banho e atividades aquáticas.</p></article>
-<article class="step"><strong>07</strong><h3>Atividades e tobogã</h3><p>Uso de equipamentos aquáticos divulgados pela operação, sujeito à disponibilidade e às condições de segurança.</p></article>
-<article class="step"><strong>08</strong><h3>Retorno à Barra</h3><p>Navegação de volta ao ponto de partida.</p></article>
-</div></div></section>
-<section class="section"><div class="wrap grid2">
-<div><div class="eyebrow">Valor informado pela operação</div><h2>Investimento</h2><div class="price">R$ 270 <span style="font: .95rem var(--sans);color:var(--muted)">/ pessoa</span></div><p class="small">Valor de referência recebido da operadora. Confirme tarifa, regras para crianças e disponibilidade antes da reserva.</p></div>
-<div class="panel"><h3>O que está informado como incluso</h3><ul class="list"><li>Almoço na Costa da Lagoa.</li><li>Paradas previstas no roteiro.</li><li>Atividades aquáticas divulgadas pela operação.</li><li>Uma hora de caipirinha para adultos e suco de limão para crianças, conforme a oferta informada.</li></ul>
-<h3 style="margin-top:24px">Pago à parte</h3><ul class="list"><li>Bebidas e sobremesas consumidas no restaurante.</li><li>Despesas pessoais não descritas como inclusas.</li></ul></div>
-</div></section>
-<section class="section alt"><div class="wrap grid2"><div class="photo"><span>Adicionar fotos das atividades aquáticas</span></div>
-<div><div class="eyebrow">O que levar</div><h2>Para aproveitar melhor</h2><ul class="list"><li>Documento de identificação com foto.</li><li>Protetor solar, toalha e roupa de banho.</li><li>Roupas confortáveis para a caminhada.</li><li>Dinheiro ou meio de pagamento para consumos à parte.</li></ul>
-<div class="notice">Duração informada: 6 a 7 horas. Saída na Barra da Lagoa. Confirme horário, ponto de encontro e condições da atividade antes de embarcar.</div></div></div></section>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SustainaTrip - Página inicial">
+      <span class="brand-name">SUSTAINA<span>TRIP</span></span>
+      <small>TURISMO · FLORIANÓPOLIS</small>
+    </a>
 
-<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow">SustainaTrip Turismo</div><h2>Vamos planejar sua experiência?</h2><p class="lead" style="margin:0 auto 24px">Consulte datas, condições e disponibilidade diretamente com nossa equipe.</p><a class="btn" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Costa%20da%20Lagoa." target="_blank" rel="noopener">Solicitar informações no WhatsApp</a></div></div></section>
-</main>
-<footer class="footer"><div class="wrap footerrow"><div><strong style="color:var(--cream)">SUSTAINATRIP TURISMO</strong><br>Florianópolis · Santa Catarina</div><div>contato@sustainatrip.com.br<br>Atendimento mediante consulta</div><div>© 2026 SustainaTrip Turismo</div></div></footer>
-<a class="wa" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Costa%20da%20Lagoa." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
-</body></html>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#experiencia">Experiência</a>
+      <a href="#roteiro">Roteiro</a>
+      <a href="#informacoes">Informações</a>
+      <a class="nav-cta" href="#reservar">Consultar experiência</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Paisagem natural da Costa da Lagoa em Florianópolis"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content reveal">
+        <span class="eyebrow">FLORIANÓPOLIS · SANTA CATARINA</span>
+        <h1>Costa da <em>Lagoa</em></h1>
+        <p>Um caminho entre águas tranquilas, natureza preservada e sabores da cultura local.</p>
+        <a class="button button-light" href="#experiencia">Descubra a experiência <span>↗</span></a>
+      </div>
+
+      <aside class="booking-card reveal">
+        <span class="card-label">VALOR DE REFERÊNCIA</span>
+        <div class="price">R$ 270 <small>/ pessoa</small></div>
+        <p>Consulte disponibilidade, condições e detalhes da experiência.</p>
+        <a class="button button-primary" href="#reservar">Consultar pelo WhatsApp</a>
+        <small class="card-footnote">Valor sujeito à confirmação no atendimento.</small>
+      </aside>
+
+      <div class="hero-caption">01 — EXPERIÊNCIAS EM FLORIANÓPOLIS</div>
+    </section>
+
+    <section class="quick-info" aria-label="Informações rápidas">
+      <div><span>DESTINO</span><strong>Costa da Lagoa</strong></div>
+      <div><span>AMBIENTE</span><strong>Natureza e cultura local</strong></div>
+      <div><span>GASTRONOMIA</span><strong>Almoço incluso</strong></div>
+      <div><span>LOCALIZAÇÃO</span><strong>Florianópolis · SC</strong></div>
+    </section>
+
+    <section class="section about-section" id="experiencia">
+      <div class="section-index">01 / A EXPERIÊNCIA</div>
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow">UM OUTRO RITMO DE FLORIPA</span>
+          <h2>Entre a lagoa,<br>o verde e a <em>tradição.</em></h2>
+        </div>
+        <div class="about-copy">
+          <p class="lead">A Costa da Lagoa revela um lado especial de Florianópolis, onde a paisagem natural e a cultura local fazem parte do cotidiano.</p>
+          <p>O acesso à região acontece pela água ou por trilhas, criando uma atmosfera diferente dos roteiros urbanos e das praias mais movimentadas da ilha.</p>
+          <p>A experiência reúne paisagens, gastronomia e momentos de contato com a natureza, em um cenário que convida a desacelerar.</p>
+        </div>
+      </div>
+
+      <div class="feature-image reveal">
+        <img src="assets/img/costa-da-lagoa.webp" alt="Paisagem da Costa da Lagoa" loading="lazy">
+        <span>Florianópolis · Ilha de Santa Catarina</span>
+      </div>
+    </section>
+
+    <section class="section experience-section">
+      <div class="section-index">02 / O QUE VIVER</div>
+      <div class="section-heading">
+        <span class="eyebrow">PAISAGENS E MOMENTOS</span>
+        <h2>Uma experiência feita de <em>detalhes.</em></h2>
+      </div>
+
+      <div class="experience-grid">
+        <article class="experience-card reveal">
+          <img src="assets/img/piscinas-naturais.webp" alt="Paisagem das piscinas naturais" loading="lazy">
+          <div><span>01</span><h3>Paisagens naturais</h3><p>Contemple os cenários da lagoa e seus arredores.</p></div>
+        </article>
+
+        <article class="experience-card reveal">
+          <img src="assets/img/restaurante.webp" alt="Gastronomia regional" loading="lazy">
+          <div><span>02</span><h3>Sabores locais</h3><p>Momento gastronômico com almoço incluso na experiência.</p></div>
+        </article>
+
+        <article class="experience-card reveal">
+          <img src="assets/img/cascata.webp" alt="Cascata em meio à vegetação" loading="lazy">
+          <div><span>03</span><h3>Contato com a natureza</h3><p>Conheça os ambientes naturais da região, respeitando as condições de acesso.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section itinerary-section" id="roteiro">
+      <div class="section-index">03 / COMO ACONTECE</div>
+      <div class="itinerary-grid">
+        <div class="section-heading">
+          <span class="eyebrow">UM DIA NA COSTA DA LAGOA</span>
+          <h2>O percurso da <em>experiência.</em></h2>
+          <p class="muted">Os detalhes da operação e a sequência das atividades devem ser confirmados no momento da consulta.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-number">01</span>
+            <div><h3>Chegada à região</h3><p>Início da experiência e deslocamento conforme a operação contratada.</p></div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-number">02</span>
+            <div><h3>Paisagens e atividades</h3><p>Tempo para apreciar os cenários e aproveitar as atividades disponíveis.</p></div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-number">03</span>
+            <div><h3>Momento gastronômico</h3><p>Almoço previsto na experiência. Bebidas e sobremesas são cobradas à parte.</p></div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-number">04</span>
+            <div><h3>Encerramento</h3><p>Finalização conforme os horários e condições da operação.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="included-section" id="informacoes">
+      <div class="section included-grid">
+        <div>
+          <div class="section-index">04 / DETALHES</div>
+          <span class="eyebrow">O QUE ESTÁ PREVISTO</span>
+          <h2>Informações para<br>planejar sua <em>visita.</em></h2>
+        </div>
+
+        <div class="included-list">
+          <div class="list-column">
+            <h3>Incluído</h3>
+            <ul>
+              <li>Almoço conforme a experiência contratada</li>
+              <li>Oferta de bebidas informada na contratação, sujeita à confirmação</li>
+            </ul>
+          </div>
+          <div class="list-column">
+            <h3>Não incluído</h3>
+            <ul>
+              <li>Bebidas adicionais</li>
+              <li>Sobremesas</li>
+              <li>Despesas pessoais</li>
+              <li>Itens não descritos na confirmação da reserva</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes-section">
+      <div class="section-index">05 / ANTES DE IR</div>
+      <div class="notes-grid">
+        <div>
+          <span class="eyebrow">INFORMAÇÕES IMPORTANTES</span>
+          <h2>Prepare-se para<br>aproveitar melhor.</h2>
+        </div>
+        <div class="notes-content">
+          <div class="note"><span>01</span><p>Use roupas confortáveis e calçados adequados para atividades ao ar livre.</p></div>
+          <div class="note"><span>02</span><p>Leve protetor solar, repelente, água e itens pessoais.</p></div>
+          <div class="note"><span>03</span><p>O acesso a áreas naturais pode envolver caminhada. A trilha até a cascata foi informada como aproximadamente 500 metros; confirme as condições antes da visita.</p></div>
+          <div class="note"><span>04</span><p>Atividades aquáticas, acesso às piscinas naturais e uso de estruturas recreativas dependem das condições locais, operação e segurança.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="section gallery-heading">
+        <div><span class="eyebrow">REGISTROS DA EXPERIÊNCIA</span><h2>Um cenário para <em>descobrir.</em></h2></div>
+        <span class="gallery-count">COSTA DA LAGOA · FLORIANÓPOLIS</span>
+      </div>
+      <div class="gallery-grid">
+        <img src="assets/img/canal-da-barra.webp" alt="Canal e paisagem da região" loading="lazy">
+        <img src="assets/img/atividades-aquaticas.webp" alt="Atividade aquática" loading="lazy">
+        <img src="assets/img/cascata.webp" alt="Cascata em meio à natureza" loading="lazy">
+      </div>
+    </section>
+
+    <section class="cta-section" id="reservar">
+      <div class="cta-content">
+        <span class="eyebrow">SUA PRÓXIMA EXPERIÊNCIA</span>
+        <h2>Vamos planejar<br>seu próximo <em>destino?</em></h2>
+        <p>Fale com a SustainaTrip para consultar valores atualizados, disponibilidade e todos os detalhes da experiência.</p>
+        <a class="button button-light" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20a%20experiência%20Costa%20da%20Lagoa." target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-name">SUSTAINA<span>TRIP</span></span>
+      <small>TURISMO · FLORIANÓPOLIS</small>
+    </a>
+    <p>Experiências e viagens com significado.</p>
+    <div class="footer-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="mailto:contato@sustainatrip.com.br">Contato</a>
+    </div>
+    <small class="copyright">© 2026 SustainaTrip Turismo. Todos os direitos reservados.</small>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20a%20Costa%20da%20Lagoa." target="_blank" rel="noopener noreferrer" aria-label="Falar com a SustainaTrip pelo WhatsApp">WA</a>
+
+  <script src="assets/js/costa-da-lagoa.js" defer></script>
+</body>
+</html>

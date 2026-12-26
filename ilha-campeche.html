@@ -1,59 +1,318 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#03060e">
-<title>Ilha do Campeche | SustainaTrip Turismo</title>
-<meta name="description" content="Passeio à Ilha do Campeche em Florianópolis. Duração aproximada de 6 horas; transporte até o local de embarque não incluso. Consulte condições e disponibilidade.">
-<meta property="og:title" content="Ilha do Campeche | SustainaTrip Turismo">
-<meta property="og:description" content="Passeio à Ilha do Campeche em Florianópolis. Duração aproximada de 6 horas; transporte até o local de embarque não incluso. Consulte condições e disponibilidade.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#03060e;--ink2:#0a0f0c;--forest:#0f1813;--surface:#141c17;--surface2:#1a2420;--line:rgba(240,236,224,.13);--cream:#f0ece0;--muted:#a5aaa2;--sage:#9ab47a;--gold:#d4a053;--goldsoft:#e8c896;--wa:#25D366;--serif:Georgia,'Times New Roman',serif;--sans:Inter,Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.eyebrow{color:var(--goldsoft);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(3,6,14,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{font-family:var(--serif);font-size:1.45rem;letter-spacing:.04em}.brand small{display:block;font: .58rem var(--sans);letter-spacing:.24em;color:var(--sage);text-transform:uppercase}.navlinks{display:flex;gap:25px;color:#c5c8c0;font-size:.85rem}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:3px;background:var(--gold);color:#15130e;font-weight:800;font-size:.83rem;letter-spacing:.03em;transition:.2s}.btn:hover{background:var(--goldsoft);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--cream);border:1px solid var(--line)}.hero{min-height:590px;display:grid;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(3,6,14,.96),rgba(3,6,14,.72) 54%,rgba(3,6,14,.35)),linear-gradient(0deg,rgba(3,6,14,.5),transparent),var(--hero);background-size:cover;background-position:center}.hero-content{padding:95px 0;max-width:700px}.hero h1{font:clamp(2.8rem,6vw,5.3rem)/1.04 var(--serif);font-weight:500;margin:18px 0}.hero p{max-width:590px;color:#d0d2cb;font-size:1.04rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--forest);margin-top:-1px}.fact{padding:22px 25px;border-right:1px solid var(--line)}.fact:last-child{border:0}.fact b{display:block;color:var(--goldsoft);font:1.2rem var(--serif)}.fact span{color:var(--muted);font-size:.78rem}.section{padding:88px 0}.section.alt{background:var(--ink2)}.section h2{font:clamp(2rem,4vw,3.2rem)/1.12 var(--serif);font-weight:500;margin:10px 0 20px}.lead{max-width:760px;color:#c5c8c0;font-size:1.02rem}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.photo{min-height:360px;border:1px solid var(--line);background:linear-gradient(135deg,#1d3329,#0b1210);display:grid;place-items:center;color:#aab7a4;text-align:center;padding:25px}.photo span{font-size:.8rem}.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:35px}.step,.panel{background:var(--surface);border:1px solid var(--line);padding:23px}.step strong{color:var(--gold);font:1.5rem var(--serif)}.step h3,.panel h3{font:1.25rem var(--serif);margin:7px 0}.step p,.panel p{color:var(--muted);font-size:.9rem;margin:0}.list{padding:0;list-style:none;display:grid;gap:12px}.list li{padding-left:27px;position:relative;color:#d1d4cc}.list li:before{content:'✓';position:absolute;left:0;color:var(--sage);font-weight:800}.notice{border-left:2px solid var(--gold);padding:17px 20px;background:rgba(212,160,83,.08);color:#d5d2c7;margin-top:24px}.price{font:2.2rem var(--serif);color:var(--goldsoft)}.cta{background:linear-gradient(120deg,#17251b,#0c1210);border:1px solid var(--line);padding:48px;text-align:center}.cta h2{margin-top:0}.footer{padding:38px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.small{font-size:.78rem;color:var(--muted)}.wa{position:fixed;right:20px;bottom:20px;background:var(--wa);color:#06210f;padding:13px 18px;border-radius:30px;font-weight:800;z-index:20;box-shadow:0 8px 30px #0008}
-@media(max-width:760px){.navlinks{display:none}.hero{min-height:540px}.hero-content{padding:75px 0}.facts{grid-template-columns:1fr}.fact{border-right:0;border-bottom:1px solid var(--line)}.grid2{grid-template-columns:1fr;gap:25px}.steps{grid-template-columns:1fr}.section{padding:65px 0}.cta{padding:30px 20px}.wrap{width:min(100% - 30px,1120px)}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b32">
+
+  <title>Ilha do Campeche | SustainaTrip Turismo</title>
+  <meta name="description" content="Descubra a Ilha do Campeche em Florianópolis. Experiência com duração aproximada de 6 horas e permanência informada de até 3h30 na ilha. Consulte condições e disponibilidade.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sustainatrip.com.br/ilha-do-campeche.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ilha do Campeche | SustainaTrip Turismo">
+  <meta property="og:description" content="Um encontro com o azul da Ilha do Campeche. Consulte condições e disponibilidade.">
+  <meta property="og:image" content="https://sustainatrip.com.br/assets/img/ilha-campeche.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/ilha-do-campeche.css">
 </head>
+
 <body>
-<header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
-<a class="brand" href="index.html">SUSTAINATRIP<small>Turismo & experiências</small></a>
-<nav class="navlinks"><a href="index.html">Início</a><a href="index.html#passeios">Passeios</a><a href="sobre.html">Sobre</a></nav>
-<a class="btn" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Ilha%20do%20Campeche." target="_blank" rel="noopener">Consultar disponibilidade</a>
-</div></header>
-<main>
-<section class="hero" style="--hero:linear-gradient(135deg,#20372b,#101a17)">
-<div class="wrap"><div class="hero-content">
-<div class="eyebrow">Ilha do Campeche · Florianópolis</div><h1>Um encontro com o azul da Ilha do Campeche</h1>
-<p>Descubra um dos cenários naturais mais emblemáticos de Florianópolis. Consulte a programação, o embarque e as condições para organizar sua visita.</p><div class="actions"><a class="btn" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Ilha%20do%20Campeche." target="_blank" rel="noopener">Falar pelo WhatsApp</a><a class="btn outline" href="#experiencia">Conhecer experiência</a></div>
-</div></div></section>
-<div class="wrap"><div class="facts"><div class="fact"><b>6 horas</b><span>Duração aproximada</span></div><div class="fact"><b>Até 3h30</b><span>Permanência informada na ilha</span></div><div class="fact"><b>Sob consulta</b><span>Valor e disponibilidade</span></div></div></div>
+  <div class="reading-progress" id="readingProgress"></div>
 
-<section class="section" id="experiencia"><div class="wrap grid2">
-<div><div class="eyebrow">Uma experiência no litoral de Florianópolis</div><h2>Um dia para descobrir a Ilha do Campeche</h2>
-<p class="lead">Conheça um dos cenários naturais mais conhecidos da ilha, com tempo para aproveitar a paisagem, caminhar pela faixa de areia e contemplar o mar.</p>
-<p class="small">A permanência informada na ilha pode chegar a aproximadamente 3h30, conforme a operação e as condições do passeio.</p></div>
-<div class="photo"><span>Imagem da Ilha do Campeche<br><small>Adicionar: assets/img/ilha-campeche.webp</small></span></div>
-</div></section>
-<section class="section alt"><div class="wrap"><div class="eyebrow">Informações da experiência</div><h2>Antes de embarcar</h2>
-<div class="steps">
-<article class="step"><strong>01</strong><h3>Duração aproximada</h3><p>6 horas de experiência, considerando a programação informada pela operação.</p></article>
-<article class="step"><strong>02</strong><h3>Transporte até o embarque</h3><p>Não incluso. O visitante deve organizar o próprio deslocamento até o local de embarque.</p></article>
-<article class="step"><strong>03</strong><h3>Alimentação e bebidas</h3><p>Não inclusas. Há opções de alimentação na ilha, sujeitas ao funcionamento dos estabelecimentos.</p></article>
-<article class="step"><strong>04</strong><h3>Embarque</h3><p>Local e horário devem ser confirmados no momento da consulta e reserva.</p></article>
-</div>
-<div class="notice">A realização do passeio está sujeita às condições do mar, do tempo e às regras de acesso e visitação da Ilha do Campeche. Confirme as condições vigentes antes de reservar.</div>
-</div></section>
-<section class="section"><div class="wrap grid2"><div class="photo"><span>Adicionar fotos autorizadas da experiência</span></div>
-<div><div class="eyebrow">O que levar</div><h2>Prepare-se para o passeio</h2><ul class="list">
-<li>Documento de identificação.</li><li>Protetor solar e chapéu ou boné.</li><li>Roupa de banho e toalha.</li><li>Água e dinheiro ou meio de pagamento para consumos pessoais.</li><li>Sacola para recolher seu próprio lixo.</li></ul>
-<p class="small">Valores, horários, ponto exato de embarque e disponibilidade: consulte nossa equipe.</p></div></div></section>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SustainaTrip - Página inicial">
+      <span class="brand-name">SUSTAINA<span>TRIP</span></span>
+      <small>TURISMO · FLORIANÓPOLIS</small>
+    </a>
 
-<section class="section"><div class="wrap"><div class="cta"><div class="eyebrow">SustainaTrip Turismo</div><h2>Vamos planejar sua experiência?</h2><p class="lead" style="margin:0 auto 24px">Consulte datas, condições e disponibilidade diretamente com nossa equipe.</p><a class="btn" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Ilha%20do%20Campeche." target="_blank" rel="noopener">Solicitar informações no WhatsApp</a></div></div></section>
-</main>
-<footer class="footer"><div class="wrap footerrow"><div><strong style="color:var(--cream)">SUSTAINATRIP TURISMO</strong><br>Florianópolis · Santa Catarina</div><div>contato@sustainatrip.com.br<br>Atendimento mediante consulta</div><div>© 2026 SustainaTrip Turismo</div></div></footer>
-<a class="wa" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20Ilha%20do%20Campeche." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
-</body></html>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Início</a>
+      <a href="index.html#passeios">Experiências</a>
+      <a href="#experiencia">A ilha</a>
+      <a href="#informacoes">Informações</a>
+      <a class="nav-cta" href="#reservar">Consultar experiência</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Mar azul e paisagem natural da Ilha do Campeche"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content reveal">
+        <span class="eyebrow">FLORIANÓPOLIS · SANTA CATARINA</span>
+        <h1>Ilha do <em>Campeche</em></h1>
+        <p>Um encontro com o azul, a areia clara e a paisagem natural de um dos cenários mais emblemáticos do litoral catarinense.</p>
+        <a class="button button-light" href="#experiencia">Descubra a experiência <span>↗</span></a>
+      </div>
+
+      <div class="hero-caption">01 — EXPERIÊNCIAS EM FLORIANÓPOLIS</div>
+    </section>
+
+    <section class="quick-info" aria-label="Informações rápidas">
+      <div>
+        <span>DURAÇÃO APROXIMADA</span>
+        <strong>6 horas</strong>
+      </div>
+      <div>
+        <span>PERMANÊNCIA NA ILHA</span>
+        <strong>Até 3h30</strong>
+      </div>
+      <div>
+        <span>VALOR</span>
+        <strong>Sob consulta</strong>
+      </div>
+      <div>
+        <span>TRANSPORTE AO EMBARQUE</span>
+        <strong>Não incluso</strong>
+      </div>
+    </section>
+
+    <section class="section about-section" id="experiencia">
+      <div class="section-index">01 / A EXPERIÊNCIA</div>
+
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow">UM PARAÍSO NO LITORAL CATARINENSE</span>
+          <h2>Um dia para descobrir o <em>azul.</em></h2>
+        </div>
+
+        <div class="about-copy">
+          <p class="lead">A Ilha do Campeche é conhecida por suas águas claras, areia de tonalidade clara e paisagens naturais que fazem dela um dos destinos mais especiais de Florianópolis.</p>
+          <p>É uma experiência para contemplar o mar, aproveitar a praia e conhecer um ambiente natural que merece cuidado e respeito.</p>
+          <p>A permanência informada na ilha pode chegar a aproximadamente 3h30, conforme a operação, as condições do passeio e as regras de visitação.</p>
+        </div>
+      </div>
+
+      <div class="feature-image reveal">
+        <img src="assets/img/ilha-campeche.webp" alt="Vista do mar e da faixa de areia da Ilha do Campeche" loading="lazy">
+        <span>Ilha do Campeche · Florianópolis</span>
+      </div>
+    </section>
+
+    <section class="section experience-section">
+      <div class="section-index">02 / O QUE VIVER</div>
+
+      <div class="section-heading">
+        <span class="eyebrow">PAISAGEM, MAR E NATUREZA</span>
+        <h2>Uma experiência de <em>contemplação.</em></h2>
+        <p class="section-intro">Aproveite o tempo na ilha para observar a paisagem, caminhar pela praia e desfrutar do ambiente natural.</p>
+      </div>
+
+      <div class="experience-grid">
+        <article class="experience-card reveal">
+          <img src="assets/img/campeche-mar.webp" alt="Águas claras da Ilha do Campeche" loading="lazy">
+          <div>
+            <span>01</span>
+            <h3>Mar e águas claras</h3>
+            <p>Contemple os tons de azul que caracterizam a paisagem da ilha.</p>
+          </div>
+        </article>
+
+        <article class="experience-card reveal">
+          <img src="assets/img/campeche-praia.webp" alt="Faixa de areia da Ilha do Campeche" loading="lazy">
+          <div>
+            <span>02</span>
+            <h3>Tempo de praia</h3>
+            <p>Aproveite a permanência na ilha para relaxar e apreciar o litoral.</p>
+          </div>
+        </article>
+
+        <article class="experience-card reveal">
+          <img src="assets/img/campeche-natureza.webp" alt="Vegetação e paisagem natural da Ilha do Campeche" loading="lazy">
+          <div>
+            <span>03</span>
+            <h3>Natureza preservada</h3>
+            <p>Conheça um ambiente natural que exige atenção às regras de conservação e visitação.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section itinerary-section">
+      <div class="section-index">03 / ORGANIZE SUA VISITA</div>
+
+      <div class="itinerary-grid">
+        <div class="section-heading">
+          <span class="eyebrow">INFORMAÇÕES DO PASSEIO</span>
+          <h2>Da chegada ao <em>retorno.</em></h2>
+          <p class="muted">Os horários e detalhes operacionais são definidos conforme a programação da operação responsável.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-number">01</span>
+            <div>
+              <h3>Deslocamento até o embarque</h3>
+              <p>O transporte até o local de embarque não está incluído. O visitante deve organizar seu próprio deslocamento.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-number">02</span>
+            <div>
+              <h3>Embarque para a ilha</h3>
+              <p>O ponto de embarque e o horário devem ser confirmados no momento da consulta e reserva.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-number">03</span>
+            <div>
+              <h3>Tempo na Ilha do Campeche</h3>
+              <p>A permanência informada pode chegar a aproximadamente 3h30, respeitando as regras de visitação.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-number">04</span>
+            <div>
+              <h3>Retorno</h3>
+              <p>O retorno acontece conforme a programação e as condições operacionais do passeio.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="included-section" id="informacoes">
+      <div class="section included-grid">
+        <div class="section-index">04 / DETALHES IMPORTANTES</div>
+
+        <div>
+          <span class="eyebrow">PLANEJE COM ANTECEDÊNCIA</span>
+          <h2>O que considerar<br>antes de <em>reservar.</em></h2>
+        </div>
+
+        <div class="included-list">
+          <div class="list-column">
+            <h3>Não incluído</h3>
+            <ul>
+              <li>Transporte até o local de embarque</li>
+              <li>Alimentação e bebidas</li>
+              <li>Despesas pessoais</li>
+              <li>Serviços não descritos na confirmação da reserva</li>
+            </ul>
+          </div>
+
+          <div class="list-column">
+            <h3>Consulte antes</h3>
+            <ul>
+              <li>Valor atualizado por pessoa</li>
+              <li>Disponibilidade para a data desejada</li>
+              <li>Ponto e horário de embarque</li>
+              <li>Regras vigentes de visitação</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes-section">
+      <div class="section-index">05 / ANTES DE IR</div>
+
+      <div class="notes-grid">
+        <div>
+          <span class="eyebrow">PREPARE-SE PARA O PASSEIO</span>
+          <h2>O que levar<br>na sua <em>visita.</em></h2>
+        </div>
+
+        <div class="notes-content">
+          <div class="note">
+            <span>01</span>
+            <p>Documento de identificação.</p>
+          </div>
+
+          <div class="note">
+            <span>02</span>
+            <p>Protetor solar, chapéu ou boné e óculos de sol.</p>
+          </div>
+
+          <div class="note">
+            <span>03</span>
+            <p>Roupa de banho, toalha e uma muda de roupa.</p>
+          </div>
+
+          <div class="note">
+            <span>04</span>
+            <p>Água e meio de pagamento para despesas pessoais, considerando as opções disponíveis no local.</p>
+          </div>
+
+          <div class="note">
+            <span>05</span>
+            <p>Uma sacola para guardar seus resíduos e levá-los de volta. Respeite as orientações ambientais da ilha.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice-section">
+      <div class="section notice-content">
+        <span class="eyebrow">VISITAÇÃO RESPONSÁVEL</span>
+        <h2>Um patrimônio natural que merece <em>cuidado.</em></h2>
+        <p>A Ilha do Campeche possui regras específicas de acesso e visitação. A realização do passeio depende das condições do mar, do tempo, da operação responsável e das normas vigentes. Respeite as orientações locais e não deixe resíduos na ilha.</p>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="section gallery-heading">
+        <div>
+          <span class="eyebrow">REGISTROS DA ILHA</span>
+          <h2>O azul que faz <em>história.</em></h2>
+        </div>
+        <span class="gallery-count">ILHA DO CAMPECHE · FLORIANÓPOLIS</span>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="assets/img/ilha-campeche.webp" alt="Vista panorâmica da Ilha do Campeche" loading="lazy">
+        <img src="assets/img/campeche-mar.webp" alt="Mar de águas claras na Ilha do Campeche" loading="lazy">
+        <img src="assets/img/campeche-praia.webp" alt="Praia da Ilha do Campeche" loading="lazy">
+      </div>
+    </section>
+
+    <section class="cta-section" id="reservar">
+      <div class="cta-content">
+        <span class="eyebrow">SUSTAINATRIP TURISMO</span>
+        <h2>Seu próximo encontro com o <em>mar.</em></h2>
+        <p>Consulte valores, datas, condições de embarque e disponibilidade. Nossa equipe pode ajudar a organizar sua visita à Ilha do Campeche.</p>
+
+        <a class="button button-light" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20a%20Ilha%20do%20Campeche." target="_blank" rel="noopener noreferrer">
+          Consultar pelo WhatsApp <span>↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-name">SUSTAINA<span>TRIP</span></span>
+      <small>TURISMO · FLORIANÓPOLIS</small>
+    </a>
+
+    <p>Experiências e viagens com significado.</p>
+
+    <div class="footer-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="mailto:contato@sustainatrip.com.br">Contato</a>
+    </div>
+
+    <small class="copyright">© 2026 SustainaTrip Turismo. Todos os direitos reservados.</small>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5548988742011?text=Olá!%20Gostaria%20de%20informações%20sobre%20a%20Ilha%20do%20Campeche." target="_blank" rel="noopener noreferrer" aria-label="Falar com a SustainaTrip pelo WhatsApp">WA</a>
+
+  <script src="assets/js/ilha-do-campeche.js" defer></script>
+</body>
+</html>
