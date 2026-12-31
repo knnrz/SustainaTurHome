@@ -1,0 +1,59 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Página inicial -->
+    <url>
+        <loc>https://sustainatrip.com.br/</loc>
+    </url>
+
+    <!-- Institucional -->
+    <url>
+        <loc>https://sustainatrip.com.br/sobre.html</loc>
+    </url>
+
+    <url>
+        <loc>https://sustainatrip.com.br/parceiros.html</loc>
+    </url>
+
+    <!-- Experiências -->
+    <url>
+        <loc>https://sustainatrip.com.br/barco-pirata.html</loc>
+    </url>
+
+    <url>
+        <loc>https://sustainatrip.com.br/ilhas-tropicais.html</loc>
+    </url>
+
+    <url>
+        <loc>https://sustainatrip.com.br/ilha-campeche.html</loc>
+    </url>
+
+    <url>
+        <loc>https://sustainatrip.com.br/costa-da-lagoa.html</loc>
+    </url>
+
+    <url>
+        <loc>https://sustainatrip.com.br/lancha-com-assado.html</loc>
+    </url>
+
+    <!-- Vitrine -->
+    <url>
+        <loc>https://sustainatrip.com.br/vitrine.html</loc>
+    </url>
+
+    <url>
+        <loc>https://sustainatrip.com.br/vitrine/</loc>
+    </url>
+
+    <!-- Espanhol -->
+    <url>
+        <loc>https://sustainatrip.com.br/es/</loc>
+    </url>
+
+    <!-- Informações legais -->
+    <url>
+        <loc>https://sustainatrip.com.br/termos.html</loc>
+    </url>
+
+</urlset>
