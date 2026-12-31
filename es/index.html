@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Sustaina Trip — Florianópolis con quienes viven aquí</title>
-  <meta name="description" content="Paseos, traslados y experiencias en Florianópolis — organizados por quienes viven aquí. Sin paquetes genéricos, con atención directa." />
-  <meta property="og:title" content="Sustaina Trip — Florianópolis con quienes viven aquí" />
-  <meta property="og:description" content="Paseos, traslados y experiencias en Florianópolis. Del primer contacto al último atardecer." />
+  <title>Sustaina Trip — Florianópolis com quem vive aqui</title>
+  <meta name="description" content="Descubre Florianópolis con experiencias, excursiones y traslados. Atención personalizada, recomendaciones locales y opciones para disfrutar lo mejor de la isla." />
+  <meta property="og:title" content="Sustaina Trip — Florianópolis com quem vive aqui" />
+  <meta property="og:description" content="Turismo en Florianópolis: excursiones, paseos en barco, traslados y experiencias para descubrir las playas, la naturaleza y la cultura de la isla." />
   <meta property="og:image" content="assets/img/20251227_174637-EFFECTS.webp" />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
   <meta name="theme-color" content="#03060e" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.ico/favicon-32x32.png" />
@@ -72,7 +71,7 @@
   a { color: inherit; }
   section[id], header[id] { scroll-margin-top: 4rem; }
 
-  /* Grano cinematográfico */
+  /* Grão cinematográfico */
   body::after {
     content: '';
     position: fixed; inset: 0;
@@ -84,7 +83,7 @@
   }
 
   /* =====================================================
-     BARRA DE PROGRESO
+     BARRA DE PROGRESSO
   ===================================================== */
   .progress {
     position: fixed; top: 0; left: 0; right: 0;
@@ -171,7 +170,7 @@
     padding: .5rem;
   }
 
-  /* Menú móvil abierto */
+  /* Menu mobile aberto */
   .nav__links.is-open {
     display: flex;
     position: absolute;
@@ -184,7 +183,7 @@
   }
 
   /* =====================================================
-     BOTONES
+     BOTÕES
   ===================================================== */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
@@ -300,7 +299,7 @@
     font-size: clamp(1.15rem, 1.8vw, 1.4rem);
     color: rgba(240, 236, 224, .72);
     margin-top: 2rem;
-    max-width: 34ch;
+    max-width: 32ch;
     font-weight: 300;
     line-height: 1.5;
     opacity: 0;
@@ -318,7 +317,7 @@
   }
 
   /* =====================================================
-     SECCIONES BASE
+     SECTIONS BASE
   ===================================================== */
   .section {
     padding: clamp(5rem, 12vh, 9rem) clamp(1.5rem, 6vw, 4rem);
@@ -363,7 +362,7 @@
   }
 
   /* =====================================================
-     CÓMO ES VIAJAR
+     COMO É VIAJAR
   ===================================================== */
   .how {
     background: var(--forest);
@@ -411,7 +410,7 @@
   }
 
   /* =====================================================
-     TARJETAS (PASEOS / SOCIOS)
+     CARDS (ROTEIROS / PARCEIROS)
   ===================================================== */
   .cards {
     display: grid;
@@ -485,138 +484,507 @@
   .card__link:hover { gap: .7rem; }
   .card__link::after { content: '→'; }
 
-  /* =====================================================
-     TRASLADOS
-  ===================================================== */
-  .transfer { background: var(--ink); }
+  /* ============================================
+   TRANSFER — APRESENTAÇÃO E DESTINOS
+============================================ */
+
+.transfer__header {
+  max-width: 760px;
+  margin-bottom: 64px;
+}
+
+.transfer__header .desc {
+  max-width: 590px;
+  line-height: 1.8;
+}
+
+.transfer__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.transfer__info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.82rem;
+  color: inherit;
+  opacity: 0.78;
+}
+
+.transfer__info i {
+  color: #a58a55;
+}
+
+.transfer__destination-head {
+  margin-bottom: 25px;
+}
+
+.transfer__destination-head h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 7px;
+}
+
+.transfer__destination-head p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.transfer__regions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.transfer .region {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 27px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.transfer .region:hover {
+  transform: translateY(-4px);
+  border-color: #a58a55;
+}
+
+.transfer .region__icon {
+  margin-bottom: 22px;
+  color: #a58a55;
+  font-size: 1.25rem;
+}
+
+.transfer .region__title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.transfer .region__desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  opacity: 0.75;
+  margin-bottom: 24px;
+}
+
+.transfer .region__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.transfer .region__cta:hover {
+  color: #a58a55;
+}
+
+.transfer .region--highlight {
+  background: #172c25;
+  color: #f5f0e7;
+  border-color: #172c25;
+}
+
+.transfer .region--highlight .region__desc {
+  opacity: 0.8;
+}
+
+.transfer .region--highlight .region__cta {
+  color: #e0c58d;
+}
+
+.transfer__note {
+  margin-top: 25px;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.transfer__note i {
+  margin-right: 6px;
+  color: #a58a55;
+}
+
+@media (max-width: 900px) {
   .transfer__regions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
-    margin-top: 3.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .region {
-    padding: 1.75rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    display: flex;
+}
+
+@media (max-width: 560px) {
+  .transfer__header {
+    margin-bottom: 42px;
+  }
+
+  .transfer__info {
     flex-direction: column;
-    transition: transform .35s var(--ease), border-color .3s;
-  }
-  .region:hover {
-    transform: translateY(-4px);
-    border-color: rgba(212, 160, 83, .3);
-  }
-  .region__icon {
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    background: rgba(212, 160, 83, .1);
-    color: var(--gold);
-    border-radius: 12px;
-    margin-bottom: 1.35rem;
-    font-size: 1rem;
-  }
-  .region__title {
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    margin-bottom: .6rem;
-    line-height: 1.2;
-    font-weight: 400;
-  }
-  .region__desc {
-    color: var(--muted);
-    font-size: .87rem;
-    margin-bottom: 1.35rem;
-    flex: 1;
-    line-height: 1.6;
-  }
-  .region__cta {
-    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-    padding: .72rem 1.15rem;
-    background: rgba(37, 211, 102, .1);
-    color: #4ade80;
-    border: 1px solid rgba(37, 211, 102, .22);
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: .78rem;
-    font-weight: 600;
-    transition: background .25s, color .25s, border-color .25s;
-  }
-  .region__cta:hover {
-    background: #25D366;
-    color: #fff;
-    border-color: #25D366;
-  }
-  .region--highlight {
-    background: linear-gradient(135deg, #7a4a1f 0%, #c06050 100%);
-  }
-  .region--highlight .region__icon {
-    background: rgba(0, 0, 0, .25);
-    color: #fff;
-  }
-  .region--highlight .region__desc { color: rgba(255, 255, 255, .9); }
-  .region--highlight .region__cta {
-    background: rgba(0, 0, 0, .5);
-    color: #fff;
-    border-color: rgba(0, 0, 0, .5);
-  }
-  .region--highlight .region__cta:hover {
-    background: rgba(0, 0, 0, .75);
-    border-color: rgba(0, 0, 0, .75);
+    gap: 13px;
   }
 
-  /* =====================================================
-     CONFIANZA
-  ===================================================== */
-  .confianca {
-    background: var(--forest);
-    padding: 4.5rem clamp(1.5rem, 6vw, 4rem);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .badges {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1rem;
-    margin-top: 3rem;
-  }
-  .badge {
-    padding: 1.5rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    text-align: center;
-    transition: border-color .3s;
-  }
-  .badge:hover { border-color: rgba(122, 157, 95, .4); }
-  .badge__icon {
-    width: 42px; height: 42px;
-    margin: 0 auto .85rem;
-    display: grid; place-items: center;
-    background: rgba(122, 157, 95, .1);
-    color: var(--sage);
-    border-radius: 50%;
-    font-size: .95rem;
-  }
-  .badge__title {
-    font-size: .88rem;
-    font-weight: 600;
-    margin-bottom: .3rem;
-  }
-  .badge__desc {
-    font-size: .72rem;
-    color: var(--muted);
-    line-height: 1.5;
+  .transfer__regions {
+    grid-template-columns: 1fr;
   }
 
+  .transfer .region {
+    min-height: 225px;
+    padding: 23px;
+  }
+}
+
+
+
+
   /* =====================================================
-     SOCIOS
+     PARCEIROS
   ===================================================== */
   .parceiros { background: var(--ink); }
 
+  
+
+/* ============================================
+   DESTINOS — CARROSSEL EDITORIAL
+============================================ */
+
+.parceiros {
+  background: var(--ink);
+  color: var(--surface);
+  overflow: hidden;
+}
+
+.parceiros__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.parceiros__header .desc {
+  max-width: 410px;
+  line-height: 1.8;
+  opacity: 0.72;
+}
+
+/* CABEÇALHO DO SLIDER */
+
+.slider-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.13);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+}
+
+.slider-hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.58;
+}
+
+/* CARROSSEL */
+
+.destinos-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 34%);
+  gap: 20px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 5px 2px 24px;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(223,197,143,0.5) transparent;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.destinos-slider::-webkit-scrollbar {
+  height: 4px;
+}
+
+.destinos-slider::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.08);
+}
+
+.destinos-slider::-webkit-scrollbar-thumb {
+  background: rgba(223,197,143,0.55);
+  border-radius: 10px;
+}
+
+/* CARD */
+
+.destino-card {
+  position: relative;
+  height: 450px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  isolation: isolate;
+
+  scroll-snap-align: start;
+
+  background: #26342e;
+}
+
+.destino-card a {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.destino-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1);
+}
+
+.destino-card:hover img {
+  transform: scale(1.055);
+}
+
+/* GRADIENTE */
+
+.destino-card__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(10,18,14,0.96) 0%,
+      rgba(10,18,14,0.78) 23%,
+      rgba(10,18,14,0.28) 55%,
+      rgba(10,18,14,0.02) 100%
+    );
+
+  transition: opacity 0.4s ease;
+}
+
+.destino-card:hover .destino-card__overlay {
+  opacity: 0.88;
+}
+
+/* CONTEÚDO */
+
+.destino-card__content {
+  position: absolute;
+  left: 27px;
+  right: 27px;
+  bottom: 29px;
+  z-index: 1;
+}
+
+.destino-card__category {
+  display: inline-block;
+  margin-bottom: 13px;
+
+  color: #dfc58f;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.destino-card__content h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 11px;
+  color: #fff;
+}
+
+.destino-card__content p {
+  max-width: 340px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 22px;
+}
+
+.destino-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #e4ce9f;
+  font-size: 0.77rem;
+  font-weight: 600;
+
+  transition: gap 0.25s ease;
+}
+
+.destino-card:hover .destino-card__link {
+  gap: 16px;
+}
+
+/* ACESSIBILIDADE */
+
+.destino-card a:focus-visible {
+  outline: 2px solid #dfc58f;
+  outline-offset: -5px;
+}
+
+/* RODAPÉ */
+
+.parceiros__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  margin-top: 25px;
+  padding-top: 25px;
+
+  border-top: 1px solid rgba(255,255,255,0.13);
+}
+
+.parceiros__footer p {
+  font-family: 'Fraunces', serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.86);
+}
+
+.parceiros__footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+
+  color: #dfc58f;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: gap 0.25s ease;
+}
+
+.parceiros__footer a:hover {
+  gap: 16px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .parceiros__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .destinos-slider {
+    grid-auto-columns: 48%;
+    gap: 16px;
+  }
+
+  .destino-card {
+    height: 420px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+  .parceiros__header {
+    margin-bottom: 35px;
+  }
+
+  .destinos-slider {
+    grid-auto-columns: 86%;
+    gap: 13px;
+    padding-bottom: 20px;
+  }
+
+  .destino-card {
+    height: 410px;
+  }
+
+  .destino-card__content {
+    left: 22px;
+    right: 22px;
+    bottom: 24px;
+  }
+
+  .destino-card__content h3 {
+    font-size: 1.65rem;
+  }
+
+  .destino-card__content p {
+    font-size: 0.8rem;
+  }
+
+  .slider-hint {
+    font-size: 0;
+    gap: 10px;
+  }
+
+  .slider-hint i {
+    font-size: 0.8rem;
+  }
+
+  .parceiros__footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  .destinos-slider {
+    scroll-behavior: auto;
+  }
+
+  .destino-card img,
+  .destino-card__overlay,
+  .destino-card__link,
+  .parceiros__footer a {
+    transition: none;
+  }
+}
+
+
   /* =====================================================
-     TRUST BAR (pie de página)
+     TRUST BAR (rodapé)
   ===================================================== */
   .trust-bar {
     max-width: 1300px;
@@ -965,7 +1333,7 @@
   }
 
   /* =====================================================
-     WHATSAPP FLOTANTE
+     WHATSAPP FLUTUANTE
   ===================================================== */
   .wa-float {
     position: fixed;
@@ -985,6 +1353,61 @@
   }
   .wa-float.is-visible { transform: translateY(0); opacity: 1; }
   .wa-float:hover { transform: translateY(-3px) scale(1.05); }
+
+  /* VITRINE DE PARCEIROS */
+  .showcase-entry {
+    margin-top: 2.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background: linear-gradient(115deg, rgba(122,157,95,.16), rgba(212,160,83,.10));
+    border: 1px solid rgba(212,160,83,.24);
+    border-radius: 18px;
+  }
+  .showcase-entry__copy { max-width: 620px; }
+  .showcase-entry__eyebrow {
+    color: var(--gold); font-size: .65rem; letter-spacing: .3em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: .65rem;
+  }
+  .showcase-entry h3 {
+    font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 300; margin-bottom: .55rem;
+  }
+  .showcase-entry p { color: var(--muted); font-size: .88rem; }
+  .showcase-entry__button {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: .6rem;
+    padding: .95rem 1.35rem; border: 0; border-radius: 99px;
+    background: var(--gold); color: var(--ink); font-weight: 700;
+    font-size: .82rem; cursor: pointer; transition: .25s;
+  }
+  .showcase-entry__button:hover { background: var(--gold-soft); transform: translateY(-2px); }
+
+  .showcase-modal[hidden] { display: none; }
+  .showcase-modal {
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; flex-direction: column;
+    background: var(--ink);
+  }
+  .showcase-modal__bar {
+    min-height: 48px; padding: .45rem 1rem;
+    display: flex; justify-content: flex-end; align-items: center;
+    background: rgba(3,6,14,.96); border-bottom: 1px solid var(--line);
+  }
+  .showcase-modal__close {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .55rem .9rem; border: 1px solid var(--line);
+    border-radius: 99px; background: transparent; color: var(--cream);
+    cursor: pointer; font-size: .78rem;
+  }
+  .showcase-modal__close:hover { border-color: var(--gold); color: var(--gold); }
+  .showcase-modal__frame { width: 100%; flex: 1; border: 0; background: var(--ink); }
+  body.showcase-open { overflow: hidden; }
+  @media(max-width:640px) {
+    .showcase-entry { align-items: flex-start; flex-direction: column; }
+    .showcase-entry__button { width: 100%; justify-content: center; }
+  }
 
   /* =====================================================
      REVEAL
@@ -1048,6 +1471,9 @@
     .hero__bg { animation: none; transform: scale(1); }
     .hero__kicker, .hero__title, .hero__sub, .hero__actions { opacity: 1 !important; transform: none !important; }
   }
+
+  
+
 </style>
 </head>
 
@@ -1063,18 +1489,18 @@
   </a>
 
   <nav class="nav__links" id="navLinks">
-    <a href="#roteiros">Paseos</a>
-    <a href="#transfer">Traslados</a>
+    <a href="#roteiros">Passeios</a>
+    <a href="#transfer">Transfer</a>
     <a href="#parceiros">Destinos</a>
     <a href="https://blog.sustainatrip.com.br/" target="_blank" rel="noopener noreferrer">Blog</a>
     <a href="./sobre.html">Sobre</a>
     <a href="#cta" class="nav__cta">
       <i class="fab fa-whatsapp"></i>
-      Hablemos
+      Fale com a gente
     </a>
   </nav>
 
-  <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">
+  <button class="nav__toggle" id="navToggle" aria-label="Abrir menu">
     <i class="fa-solid fa-bars"></i>
   </button>
 </header>
@@ -1087,81 +1513,90 @@
   <section id="inicio" class="hero">
     <div class="hero__bg" style="background-image: url('assets/img/20251227_174637-EFFECTS.webp');"></div>
     <div class="hero__inner">
-      <p class="hero__kicker">Florianópolis · Isla de Santa Catarina</p>
+      <p class="hero__kicker">Florianópolis · Ilha de Santa Catarina</p>
       <h1 class="hero__title">
-        La Isla,<br>
-        con quienes<br>
-        <em>viven en ella.</em>
+        A Ilha,<br>
+        com quem<br>
+        <em>vive nela.</em>
       </h1>
-      <p class="hero__sub">Paseos, traslados y experiencias en Florianópolis — con atención directa y sin paquetes genéricos.</p>
+      <p class="hero__sub">Turismo en Florianópolis con excursiones, paseos en barco, traslados y experiencias auténticas, organizadas en colaboración con profesionales locales.</p>
       <div class="hero__actions">
         <a href="#roteiros" class="btn">
-          Ver paseos
+          Ver excursiones
           <i class="fa-solid fa-arrow-down" style="font-size: .85em;"></i>
         </a>
-        <a href="https://wa.me/5548988742011?text=Hola!%20Quiero%20conocer%20la%20Isla%20con%20Sustaina."
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Ilha%20com%20a%20Sustaina."
            target="_blank" rel="noopener" class="btn btn--ghost">
-          Hablar por WhatsApp
+          Contactar por WhatsApp
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ============================================
-       CÓMO ES VIAJAR CON NOSOTROS
+<!-- ============================================
+       COMO É VIAJAR COM A GENTE
   ============================================ -->
   <section class="how">
     <div class="section__inner section__inner--wide">
       <div class="reveal">
-        <p class="kicker">Cómo es viajar con nosotros</p>
-        <h2 class="title">Simple. <em>Humano.</em> De principio a fin.</h2>
+        <p class="kicker">Como é viajar com a gente</p>
+        <h2 class="title">Simple. De principio a fin.</h2>
         <p class="desc">
-          Sin robots, sin filas, sin complicaciones. Hablas directamente con
-          quien organiza tu viaje — desde el primer "hola" hasta el último día.
-        </p>
+  Atención cercana y personalizada. Te comunicas directamente con SustainaTrip, que organiza tu experiencia en colaboración con profesionales locales.
+</p>
       </div>
 
       <div class="how__grid">
 
         <div class="how__item reveal" data-delay="1">
           <div class="how__num">01</div>
-          <h3 class="how__title">Conocemos a los socios que te reciben.</h3>
+          <h3 class="how__title">Conexiones que van más allá de una reserva.</h3>
           <p class="how__desc">
-            No es un catálogo. Es relación. Conocemos a las personas detrás de
-            cada experiencia — porque hemos compartido con ellos.
-          </p>
+            Valoramos a quienes conocen cada destino de primera mano. Colaboramos con profesionales y negocios locales para acercarte a las personas, historias y experiencias que hacen de cada lugar un destino especial.</p>
         </div>
 
         <div class="how__item reveal" data-delay="2">
           <div class="how__num">02</div>
-          <h3 class="how__title">Seleccionamos con cuidado.</h3>
+          <h3 class="how__title">Elecciones con propósito.</h3>
           <p class="how__desc">
-            Solo recomendamos experiencias que conocemos de primera mano.
-            Si no nos convence, no entra en tu itinerario.
+            No recomendamos por recomendar. Buscamos conocer cada experiencia, comprender cómo funciona y seleccionar propuestas que ofrezcan calidad, identidad y una conexión auténtica con el destino.
           </p>
         </div>
 
         <div class="how__item reveal" data-delay="3">
           <div class="how__num">03</div>
-          <h3 class="how__title">Respondemos.</h3>
+          <h3 class="how__title">Atención personalizada, de principio a fin.</h3>
           <p class="how__desc">
-            Un número de WhatsApp. Una persona real. Desde el primer "hola"
-            hasta el día en que embarcas. Y después también.
+            Detrás de cada conversación hay una persona. Estamos aquí para escucharte, asesorarte y organizar tu viaje, acompañándote desde el primer contacto hasta el momento de vivir la experiencia.
           </p>
         </div>
 
       </div>
     </div>
+              
+
+      </div>
+      <div class="showcase-entry reveal">
+    <div class="showcase-entry__copy">
+      <p class="showcase-entry__eyebrow">Vitrine SustainaTrip</p>
+      <h3>Conoce a quienes hacen posible cada experiencia.</h3>
+      <p>Descubre colaboradores, promociones, novedades, experiencias e inspiración para tu próximo viaje.</p>
+    </div>
+    <button type="button" class="showcase-entry__button" data-showcase-open>
+      Explorar vitrine <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </button>
+  </div>
+    </div>
   </section>
 
   <!-- ============================================
-       PASEOS / ROTEIROS
+       ROTEIROS / PASSEIOS
   ============================================ -->
   <section class="section" id="roteiros">
     <div class="section__inner section__inner--wide">
       <div class="reveal">
-        <p class="kicker">Paseos recomendados</p>
-        <h2 class="title">Operados por socios <em>seleccionados con cuidado.</em></h2>
+        <p class="kicker">Excursiones recomendadas.</p>
+        <h2 class="title">Operados por colaboradores</em></h2>
       </div>
 
       <div class="cards">
@@ -1172,10 +1607,9 @@
           </div>
           <div class="card__body">
             <div class="card__icon"><i class="fa-solid fa-ship"></i></div>
-            <h3 class="card__title">Scuna Pirata · Islas Tropicales</h3>
+            <h3 class="card__title">Scuna Pirata · Ilhas Tropicais</h3>
             <p class="card__desc">
-              Salida bajo el Puente Hercílio Luz, fortalezas históricas, Bahía
-              de los Golfinhos y parada en Governador Celso Ramos.
+              Salida desde el Puente Hercílio Luz, fortalezas históricas, Bahía de los Delfines y parada en Governador Celso Ramos.
             </p>
             <span class="card__link">Ver detalles</span>
           </div>
@@ -1189,27 +1623,80 @@
             <div class="card__icon"><i class="fa-solid fa-anchor"></i></div>
             <h3 class="card__title">Scuna Pirata · Canasvieiras</h3>
             <p class="card__desc">
-              Norte de la Isla, fortalezas, Bahía de los Golfinhos y baño en la
-              Isla del Francés. Parada opcional para almorzar en Armação.
+              Salida desde el muelle de Canasvieiras. Recorrido por el norte de la isla, fortalezas históricas, Bahía de los Delfines y parada para nadar en la Isla del Francés. Almuerzo opcional en Armação.
             </p>
             <a href="barco-pirata.html"
-               target="_blank" rel="noopener" class="card__link">Reservar tour</a>
+               target="_blank" rel="noopener" class="card__link">Ver Detalles</a>
           </div>
         </article>
 
+<!-- Ilha do Campeche -->
+<a href="ilha-campeche.html" class="card reveal" data-delay="2">
+  <div class="card__img">
+    <img src="assets/img/ilha-campeche.jpg" alt="Tour Ilha do Campeche" loading="lazy">
+  </div>
+  <div class="card__body">
+    <div class="card__icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+    <h3 class="card__title">Ilha do Campeche</h3>
+    <p class="card__desc">
+      Descubra um dos cenários mais encantadores de Florianópolis.
+      Aproveite até 3h30 de permanência na ilha, com tempo para
+      banho de mar, descanso e contemplação.
+    </p>
+    <span class="card__link">Ver detalhes</span>
+  </div>
+</a>
+
+<!-- Costa da Lagoa -->
+<a href="costa-da-lagoa.html" class="card reveal" data-delay="3">
+  <div class="card__img">
+    <img src="assets/img/costa-da-lagoa.jpg" alt="Tour pela Costa da Lagoa" loading="lazy">
+  </div>
+  <div class="card__body">
+    <div class="card__icon"><i class="fa-solid fa-water"></i></div>
+    <h3 class="card__title">Costa da Lagoa</h3>
+    <p class="card__desc">
+      Navegue pela Lagoa da Conceição, aproveite paradas para banho,
+      atividades e momentos de lazer. Bebidas e comida a bordo
+      fazem parte da experiência.
+    </p>
+    <span class="card__link">Ver detalhes</span>
+  </div>
+</a>
+
+<!-- Lancha privativa com assado -->
+<a href="lancha-com-assado.html" class="card reveal" data-delay="4">
+  <div class="card__img">
+    <img src="assets/img/lancha-assado.webp" alt="Lancha privativa com assado a bordo" loading="lazy">
+  </div>
+  <div class="card__body">
+    <div class="card__icon"><i class="fa-solid fa-fire-burner"></i></div>
+    <h3 class="card__title">Lancha Privativa</h3>
+    <p class="card__desc">
+      
+Aproveite uma experiência exclusiva a bordo de uma lancha privativa.
+Um passeio pensado para você, sua família ou seu grupo de amigos,
+com liberdade para aproveitar o mar e contemplar as paisagens
+do litoral de Florianópolis.
+
+    </p>
+    <span class="card__link">Ver detalhes</span>
+  </div>
+</a>
+
         <article class="card reveal" data-delay="3">
           <div class="card__img">
-            <img src="https://images.pexels.com/photos/1045199/pexels-photo-1045199.jpeg" alt="Itinerarios personalizados" loading="lazy">
+            <img src="https://images.pexels.com/photos/1045199/pexels-photo-1045199.jpeg" alt="Roteiros personalizados" loading="lazy">
           </div>
           <div class="card__body">
             <div class="card__icon"><i class="fa-solid fa-map"></i></div>
-            <h3 class="card__title">Itinerarios personalizados</h3>
+            <h3 class="card__title">Roteiros personalizados</h3>
             <p class="card__desc">
-              Nos cuentas qué buscas — diseñamos el viaje desde cero.
-              Ideal para familias, parejas y grupos.
+              Você conta o que procura — a gente desenha a viagem do zero.
+              Ideal para famílias, casais e grupos.
             </p>
-            <a href="https://wa.me/5548988742011?text=Hola!%20Quisiera%20un%20itinerario%20personalizado."
-               target="_blank" rel="noopener" class="card__link">Solicitar propuesta</a>
+            <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Queria%20um%20roteiro%20personalizado."
+               target="_blank" rel="noopener" class="card__link">Solicitar proposta</a>
           </div>
         </article>
 
@@ -1217,237 +1704,296 @@
     </div>
   </section>
 
-  <!-- ============================================
-       TRASLADOS
-  ============================================ -->
-  <section class="section transfer" id="transfer">
-    <div class="section__inner section__inner--wide">
-      <div class="reveal">
-        <p class="kicker">Llega tranquilo</p>
-        <h2 class="title">Del aeropuerto <em>directo</em> a tu alojamiento.</h2>
-        <p class="desc">
-          Un conductor te espera en la llegada con un cartel con tu nombre.
-          Precio cerrado antes de reservar. Sin sorpresas.
+  
+<!-- ============================================
+     TRANSFER — TRANSPORTE EM FLORIANÓPOLIS
+============================================ -->
+<section class="section transfer" id="transfer">
+  <div class="section__inner section__inner--wide">
+
+    <div class="transfer__header reveal">
+      <p class="kicker">Transporte em Florianópolis</p>
+
+      <h2 class="title">
+        Seu destino começa<br>
+        <em>na chegada.</em>
+      </h2>
+
+      <p class="desc">
+        Precisa sair do aeroporto e chegar à sua hospedagem?
+        Consulte nossas opções de transfer para diferentes regiões
+        de Florianópolis e organize seu deslocamento com antecedência.
+      </p>
+
+      <div class="transfer__info">
+        <span><i class="fa-solid fa-plane-arrival"></i> Aeroporto de Florianópolis</span>
+        <span><i class="fa-solid fa-car"></i> Transporte sob consulta</span>
+        <span><i class="fa-solid fa-comments"></i> Cotação pelo WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="transfer__destination-head">
+      <h3>Para onde você vai?</h3>
+      <p>Selecione sua região para solicitar uma cotação.</p>
+    </div>
+
+    <div class="transfer__regions">
+
+      <article class="region reveal" data-delay="1">
+        <div class="region__icon">
+          <i class="fa-solid fa-city"></i>
+        </div>
+        <h3 class="region__title">Centro e Continente</h3>
+        <p class="region__desc">
+          Centro, Estreito e bairros da região continental.
         </p>
-      </div>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20Centro%20ou%20Continente."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
 
-      <div class="transfer__regions">
-
-        <article class="region reveal" data-delay="1">
-          <div class="region__icon"><i class="fa-solid fa-city"></i></div>
-          <h3 class="region__title">Centro / Continente</h3>
-          <p class="region__desc">Centro, Estreito y región continental — cerca del aeropuerto.</p>
-          <a href="https://wa.me/5548988742011?text=Hola!%20Quiero%20cotizar%20traslado%20Centro%2FContinente."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotizar
-          </a>
-        </article>
-
-        <article class="region reveal" data-delay="2">
-          <div class="region__icon"><i class="fa-solid fa-umbrella-beach"></i></div>
-          <h3 class="region__title">Sur de la Isla</h3>
-          <p class="region__desc">Campeche y playas del sur — tranquilidad y naturaleza.</p>
-          <a href="https://wa.me/5548988742011?text=Hola!%20Quiero%20cotizar%20traslado%20Sur%20de%20la%20Isla."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotizar
-          </a>
-        </article>
-
-        <article class="region reveal" data-delay="3">
-          <div class="region__icon"><i class="fa-solid fa-sun"></i></div>
-          <h3 class="region__title">Norte de la Isla</h3>
-          <p class="region__desc">Canasvieiras, Jurerê, Ingleses, Santinho y alrededores.</p>
-          <a href="https://wa.me/5548988742011?text=Hola!%20Quiero%20cotizar%20traslado%20Norte%20de%20la%20Isla."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotizar
-          </a>
-        </article>
-
-        <article class="region reveal" data-delay="1">
-          <div class="region__icon"><i class="fa-solid fa-anchor"></i></div>
-          <h3 class="region__title">Oeste de la Isla</h3>
-          <p class="region__desc">Santo Antônio de Lisboa — encanto, gastronomía y atardecer.</p>
-          <a href="https://wa.me/5548988742011?text=Hola!%20Quiero%20cotizar%20traslado%20Oeste%20de%20la%20Isla."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotizar
-          </a>
-        </article>
-
-        <article class="region reveal" data-delay="2">
-          <div class="region__icon"><i class="fa-solid fa-water"></i></div>
-          <h3 class="region__title">Este de la Isla</h3>
-          <p class="region__desc">Lagoa da Conceição, Barra da Lagoa y Moçambique.</p>
-          <a href="https://wa.me/5548988742011?text=Hola!%20Quiero%20cotizar%20traslado%20Este%20de%20la%20Isla."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Cotizar
-          </a>
-        </article>
-
-        <article class="region region--highlight reveal" data-delay="3">
-          <div class="region__icon"><i class="fa-solid fa-location-dot"></i></div>
-          <h3 class="region__title">Aún no sé dónde alojarme</h3>
-          <p class="region__desc">
-            Sin problema. Te sugerimos la zona ideal e incluimos el traslado en la cotización.
-          </p>
-          <a href="https://wa.me/5548988742011?text=Hola!%20A%C3%BAn%20no%20eleg%C3%AD%20d%C3%B3nde%20alojarme."
-             target="_blank" rel="noopener" class="region__cta">
-            <i class="fab fa-whatsapp"></i> Hablar con especialista
-          </a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       CONFIANZA
-  ============================================ -->
-  <section class="confianca" id="confianca">
-    <div class="section__inner section__inner--wide">
-      <div class="reveal" style="text-align: center;">
-        <p class="kicker" style="justify-content: center;">Compra con seguridad</p>
-        <h2 class="title" style="margin-left: auto; margin-right: auto;">Reserva con <em>tranquilidad.</em></h2>
-      </div>
-
-      <div class="badges">
-        <div class="badge reveal" data-delay="1">
-          <div class="badge__icon"><i class="fa-solid fa-certificate"></i></div>
-          <div class="badge__title">Cadastur</div>
-          <div class="badge__desc">Operadora registrada en el Ministerio de Turismo de Brasil.</div>
+      <article class="region reveal" data-delay="2">
+        <div class="region__icon">
+          <i class="fa-solid fa-umbrella-beach"></i>
         </div>
-        <div class="badge reveal" data-delay="2">
-          <div class="badge__icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <div class="badge__title">Sitio Seguro</div>
-          <div class="badge__desc">Conexión protegida con SSL de Cloudflare.</div>
-        </div>
-        <div class="badge reveal" data-delay="3">
-          <div class="badge__icon"><i class="fa-solid fa-money-check-dollar"></i></div>
-          <div class="badge__title">Pago Directo</div>
-          <div class="badge__desc">Con la operadora responsable de tu viaje.</div>
-        </div>
-        <div class="badge reveal" data-delay="4">
-          <div class="badge__icon"><i class="fa-brands fa-whatsapp"></i></div>
-          <div class="badge__title">Atención Oficial</div>
-          <div class="badge__desc">(48) 98874-2011 — canal exclusivo.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       SOCIOS / DESTINOS
-  ============================================ -->
-  <section class="section parceiros" id="parceiros">
-    <div class="section__inner section__inner--wide">
-      <div class="reveal">
-        <p class="kicker">Más allá de la Isla</p>
-        <h2 class="title">Destinos y experiencias <em>por el mundo.</em></h2>
-        <p class="desc">
-          Desde el Caribe hasta los Alpes, desde Disney hasta la Sierra del Mar.
-          Con el mismo cuidado y socios de confianza en cada destino.
+        <h3 class="region__title">Sul da Ilha</h3>
+        <p class="region__desc">
+          Campeche, Morro das Pedras, Armação e região.
         </p>
-      </div>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Sul%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
 
-      <div class="cards">
+      <article class="region reveal" data-delay="3">
+        <div class="region__icon">
+          <i class="fa-solid fa-sun"></i>
+        </div>
+        <h3 class="region__title">Norte da Ilha</h3>
+        <p class="region__desc">
+          Canasvieiras, Jurerê, Ingleses, Santinho e arredores.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Norte%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
 
-        <article class="card reveal" data-delay="1">
-          <div class="card__img">
-            <img src="./img/experiencias-nauticas.png" alt="Paseos en barco" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-ship"></i></div>
-            <h3 class="card__title">Paseos en barco</h3>
-            <p class="card__desc">Goletas, catamaranes y veleros en Floripa y otros destinos.</p>
-            <a href="https://wa.me/5548988742011?text=Hola!%20Paseos%20en%20barco."
-               target="_blank" rel="noopener" class="card__link">Ver experiencias</a>
-          </div>
-        </article>
+      <article class="region reveal" data-delay="1">
+        <div class="region__icon">
+          <i class="fa-solid fa-anchor"></i>
+        </div>
+        <h3 class="region__title">Oeste da Ilha</h3>
+        <p class="region__desc">
+          Santo Antônio de Lisboa, Sambaqui e região.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Oeste%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
 
-        <article class="card reveal" data-delay="2">
-          <div class="card__img">
-            <img src="./img/cruzeiros.png" alt="Cruceros" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-anchor"></i></div>
-            <h3 class="card__title">Cruceros</h3>
-            <p class="card__desc">Nacionales e internacionales con las principales navieras.</p>
-            <a href="https://wa.me/5548988742011?text=Hola!%20Cruceros."
-               target="_blank" rel="noopener" class="card__link">Conocer opciones</a>
-          </div>
-        </article>
+      <article class="region reveal" data-delay="2">
+        <div class="region__icon">
+          <i class="fa-solid fa-water"></i>
+        </div>
+        <h3 class="region__title">Leste da Ilha</h3>
+        <p class="region__desc">
+          Lagoa da Conceição, Barra da Lagoa e região.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20uma%20cota%C3%A7%C3%A3o%20de%20transfer%20para%20o%20Leste%20da%20Ilha."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Solicitar cotação
+        </a>
+      </article>
 
-        <article class="card reveal" data-delay="3">
-          <div class="card__img">
-            <img src="./img/trens-turisticos.png" alt="Trenes turísticos" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-train"></i></div>
-            <h3 class="card__title">Trenes turísticos</h3>
-            <p class="card__desc">Maria Fumaça, Serra Verde Express y viajes por Europa.</p>
-            <a href="https://wa.me/5548988742011?text=Hola!%20Trenes%20tur%C3%ADsticos."
-               target="_blank" rel="noopener" class="card__link">Explorar itinerarios</a>
-          </div>
-        </article>
+      <article class="region region--highlight reveal" data-delay="3">
+        <div class="region__icon">
+          <i class="fa-solid fa-map-location-dot"></i>
+        </div>
+        <h3 class="region__title">Ainda não defini meu destino</h3>
+        <p class="region__desc">
+          Podemos ajudar você a conhecer as regiões da Ilha
+          e consultar opções de transporte para sua hospedagem.
+        </p>
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20escolher%20uma%20regi%C3%A3o%20e%20consultar%20um%20transfer."
+           target="_blank" rel="noopener" class="region__cta">
+          <i class="fab fa-whatsapp"></i> Conversar com a equipe
+        </a>
+      </article>
 
-        <article class="card reveal" data-delay="1">
-          <div class="card__img">
-            <img src="img/disney-orlando.png" alt="Disney" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-            <h3 class="card__title">Disney & Orlando</h3>
-            <p class="card__desc">Disney, Universal, SeaWorld y otras atracciones de Florida.</p>
-            <a href="https://wa.me/5548988742011?text=Hola!%20Orlando."
-               target="_blank" rel="noopener" class="card__link">Planear viaje</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-delay="2">
-          <div class="card__img">
-            <img src="img/caribe.png" alt="Caribe" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-umbrella-beach"></i></div>
-            <h3 class="card__title">Caribe</h3>
-            <p class="card__desc">Aruba, Curazao, Punta Cana, Cancún y otros destinos.</p>
-            <a href="https://wa.me/5548988742011?text=Hola!%20Caribe."
-               target="_blank" rel="noopener" class="card__link">Ver destinos</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-delay="3">
-          <div class="card__img">
-            <img src="img/pacotes-viagens.png" alt="Paquetes" loading="lazy">
-          </div>
-          <div class="card__body">
-            <div class="card__icon"><i class="fa-solid fa-earth-americas"></i></div>
-            <h3 class="card__title">Paquetes de viaje</h3>
-            <p class="card__desc">Nacionales e internacionales, con itinerarios personalizados.</p>
-            <a href="https://wa.me/5548988742011?text=Hola!%20Paquetes."
-               target="_blank" rel="noopener" class="card__link">Solicitar presupuesto</a>
-          </div>
-        </article>
-
-      </div>
     </div>
-  </section>
+
+    <p class="transfer__note">
+      <i class="fa-solid fa-circle-info"></i>
+      Valores, disponibilidade e condições são informados durante a cotação.
+    </p>
+
+  </div>
+</section>
+
+  
+<!-- ============================================
+     DESTINOS E EXPERIÊNCIAS — CARROSSEL
+============================================ -->
+<section class="section parceiros" id="parceiros">
+  <div class="section__inner section__inner--wide">
+
+    <div class="parceiros__header reveal">
+      <div>
+        <p class="kicker">Além da Ilha</p>
+        <h2 class="title">
+          A Ilha é o começo.<br>
+          <em>O mundo é o horizonte.</em>
+        </h2>
+      </div>
+
+      <p class="desc">
+        De experiências pelo Brasil a viagens internacionais,
+        ajudamos você a encontrar caminhos, destinos e novas
+        maneiras de conhecer o mundo.
+      </p>
+    </div>
+
+    <div class="slider-heading">
+      <span>Explore nossas possibilidades</span>
+      <span class="slider-hint">
+        <i class="fa-solid fa-arrow-left"></i>
+        Deslize para explorar
+        <i class="fa-solid fa-arrow-right"></i>
+      </span>
+    </div>
+
+    <div class="destinos-slider">
+
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20as%20experi%C3%AAncias%20n%C3%A1uticas."
+           target="_blank" rel="noopener">
+          <img src="./img/experiencias-nauticas.png"
+               alt="Experiências náuticas e passeios de barco"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">No mar</span>
+            <h3>Experiências náuticas</h3>
+            <p>Escunas, catamarãs e veleiros.</p>
+            <span class="destino-card__link">Explorar experiências <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20as%20op%C3%A7%C3%B5es%20de%20cruzeiros."
+           target="_blank" rel="noopener">
+          <img src="./img/cruzeiros.png"
+               alt="Navio de cruzeiro em viagem"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Pelo oceano</span>
+            <h3>Cruzeiros</h3>
+            <p>Viagens marítimas nacionais e internacionais.</p>
+            <span class="destino-card__link">Conhecer opções <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Tenho%20interesse%20em%20trens%20tur%C3%ADsticos."
+           target="_blank" rel="noopener">
+          <img src="./img/trens-turisticos.png"
+               alt="Viagem de trem turístico"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Novos caminhos</span>
+            <h3>Trens turísticos</h3>
+            <p>Da Serra do Mar a viagens pela Europa.</p>
+            <span class="destino-card__link">Explorar roteiros <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Tenho%20interesse%20em%20uma%20viagem%20para%20Orlando."
+           target="_blank" rel="noopener">
+          <img src="./img/disney-orlando.png"
+               alt="Destino de entretenimento em Orlando"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Diversão</span>
+            <h3>Disney & Orlando</h3>
+            <p>Parques, atrações e experiências na Flórida.</p>
+            <span class="destino-card__link">Planejar viagem <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Tenho%20interesse%20em%20uma%20viagem%20para%20o%20Caribe."
+           target="_blank" rel="noopener">
+          <img src="./img/caribe.png"
+               alt="Praia de águas claras no Caribe"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Sol e mar</span>
+            <h3>Caribe</h3>
+            <p>Aruba, Curaçao, Punta Cana e Cancún.</p>
+            <span class="destino-card__link">Descobrir destinos <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="destino-card">
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Gostaria%20de%20planejar%20um%20pacote%20de%20viagem."
+           target="_blank" rel="noopener">
+          <img src="./img/pacotes-viagens.png"
+               alt="Paisagem de um destino de viagem"
+               loading="lazy">
+          <div class="destino-card__overlay"></div>
+          <div class="destino-card__content">
+            <span class="destino-card__category">Sob medida</span>
+            <h3>Pacotes de viagem</h3>
+            <p>Roteiros nacionais e internacionais.</p>
+            <span class="destino-card__link">Solicitar orçamento <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </article>
+
+    </div>
+
+    <div class="parceiros__footer">
+      <p>Tem um destino em mente?</p>
+      <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20uma%20viagem."
+         target="_blank" rel="noopener">
+        Vamos planejar juntos <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
 
   <!-- ============================================
        CTA FINAL
   ============================================ -->
   <section class="final-cta" id="cta">
     <div class="final-cta__inner reveal">
-      <p class="kicker" style="justify-content: center;">Vamos</p>
-      <h2>La Isla te <em>espera.</em></h2>
-      <p>Llega. Nosotros nos encargamos de los traslados y las experiencias que elijas — para que solo disfrutes.</p>
+      <p class="kicker" style="justify-content: center;">Bora</p>
+      <h2>A Ilha tá <em>esperando.</em></h2>
+      <p>Chega. O resto a gente cuida — do transfer ao último pôr do sol.</p>
       <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="https://wa.me/5548988742011?text=Hola!%20Quiero%20conocer%20la%20Isla%20con%20Sustaina."
+        <a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Ilha%20com%20a%20Sustaina."
            target="_blank" rel="noopener" class="btn btn--large btn--wa">
           <i class="fab fa-whatsapp"></i>
-          Hablar por WhatsApp
+          Falar no WhatsApp
         </a>
         <a href="./sobre.html" class="btn btn--large btn--ghost">
-          Conócenos
+          Conhecer a gente
         </a>
       </div>
     </div>
@@ -1467,17 +2013,17 @@
         <span>Sustaina Trip</span>
       </div>
       <p class="footer__tagline">
-        Paseos, traslados y experiencias en Florianópolis.
-        Atención directa, sin paquetes genéricos.
+        Passeios, transfer e experiências em Florianópolis.
+        Do primeiro contato ao último pôr do sol.
       </p>
     </div>
 
     <div>
-      <h4 class="footer__title">Navega</h4>
+      <h4 class="footer__title">Navegue</h4>
       <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#roteiros">Paseos</a></li>
-        <li><a href="#transfer">Traslados</a></li>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#roteiros">Passeios</a></li>
+        <li><a href="#transfer">Transfer</a></li>
         <li><a href="#parceiros">Destinos</a></li>
       </ul>
     </div>
@@ -1485,16 +2031,16 @@
     <div>
       <h4 class="footer__title">Institucional</h4>
       <ul>
-        <li><a href="./sobre.html">Sobre nosotros</a></li>
+        <li><a href="./sobre.html">Sobre nós</a></li>
         <li><a href="https://blog.sustainatrip.com.br/" target="_blank" rel="noopener">Blog</a></li>
-        <li><a href="#cta">Contacto</a></li>
-        <li><a href="#confianca">Seguridad</a></li>
+        <li><a href="#cta">Contato</a></li>
+        <li><a href="#confianca">Segurança</a></li>
         <li><a href="termos.html">Políticas</a></li>
       </ul>
     </div>
 
     <div class="footer__contact">
-      <h4 class="footer__title">Contacto</h4>
+      <h4 class="footer__title">Contato</h4>
       <p><a href="mailto:info@sustainatrip.com.br">info@sustainatrip.com.br</a></p>
       <p><a href="https://wa.me/5548988742011" target="_blank" rel="noopener">(48) 98874-2011</a></p>
       <div class="footer__social">
@@ -1510,15 +2056,15 @@
   </div>
 
   <!-- TRUST BAR -->
-  <section class="trust-bar" aria-label="Sellos de seguridad, valoraciones, formas de pago y socios">
+  <section class="trust-bar" aria-label="Selos de segurança, avaliações, formas de pagamento e parceiros">
     <div class="trust-bar__inner">
 
-      <!-- SEGURIDAD -->
+      <!-- SEGURANÇA -->
       <div class="trust-bar__group">
-        <span class="trust-bar__label">Seguridad</span>
+        <span class="trust-bar__label">Segurança</span>
         <div class="trust-bar__items">
 
-          <span class="tb-badge" title="Conexión segura con cifrado SSL">
+          <span class="tb-badge" title="Conexão segura com criptografia SSL">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2"/>
               <path d="M7 11V7a5 5 0 0110 0v4"/>
@@ -1534,7 +2080,7 @@
             <span class="tb-badge__text">Cadastur</span>
           </button>
 
-          <span class="tb-badge" title="Sitio protegido por Cloudflare">
+          <span class="tb-badge" title="Site protegido por Cloudflare">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 10a5 5 0 00-9-3 5 5 0 00-5 5 4 4 0 004 4h10a4 4 0 004-4 4 4 0 00-4-4z"/>
             </svg>
@@ -1544,34 +2090,10 @@
         </div>
       </div>
 
-      <!-- VALORACIONES -->
+
+      <!-- PAGAMENTO -->
       <div class="trust-bar__group">
-        <span class="trust-bar__label">Valoraciones</span>
-        <div class="trust-bar__items">
-
-          <span class="tb-badge" title="Valoración 4.9 en Google">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l3 6.5 7 .5-5.5 5 2 7-6.5-4-6.5 4 2-7L2 9l7-.5z"/>
-            </svg>
-            <span class="tb-badge__text">4.9 · Google</span>
-          </span>
-
-          <span class="tb-badge" title="Tripadvisor — Certificado de Excelencia">
-            <svg width="14" height="11" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="7" cy="10" r="4"/>
-              <circle cx="17" cy="10" r="4"/>
-              <circle cx="7" cy="10" r="1.2" fill="currentColor"/>
-              <circle cx="17" cy="10" r="1.2" fill="currentColor"/>
-            </svg>
-            <span class="tb-badge__text">Tripadvisor</span>
-          </span>
-
-        </div>
-      </div>
-
-      <!-- PAGO -->
-      <div class="trust-bar__group">
-        <span class="trust-bar__label">Pago</span>
+        <span class="trust-bar__label">Pagamento</span>
         <div class="trust-bar__items">
 
           <span class="tb-badge tb-badge--pay" title="Visa">
@@ -1603,7 +2125,7 @@
             </svg>
           </span>
 
-          <span class="tb-badge tb-badge--pay" title="Boleto bancario">
+          <span class="tb-badge tb-badge--pay" title="Boleto bancário">
             <svg width="18" height="12" viewBox="0 0 24 16" aria-hidden="true">
               <rect x="1" y="1" width="2" height="14" fill="#1a1f71"/>
               <rect x="5" y="1" width="1" height="14" fill="#1a1f71"/>
@@ -1617,9 +2139,9 @@
         </div>
       </div>
 
-      <!-- SOCIOS -->
+      <!-- PARCEIROS -->
       <div class="trust-bar__group">
-        <span class="trust-bar__label">Socios</span>
+        <span class="trust-bar__label">Parceiros</span>
         <div class="trust-bar__items">
 
           <span class="tb-badge tb-badge--logo" title="Scuna Pirata">
@@ -1641,15 +2163,25 @@
   </section>
 
   <div class="footer__bottom">
-    © 2026 Sustaina Trip Turismo — Hecho en la Isla de Santa Catarina, con quienes viven en ella.
+    © 2026 Sustaina Trip Turismo — Feito na Ilha de Santa Catarina, com quem vive nela.
   </div>
 </footer>
 
-<a href="https://wa.me/5548988742011?text=Hola!%20Vengo%20del%20sitio."
-   class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Hablar por WhatsApp">
+<a href="https://wa.me/5548988742011?text=Ol%C3%A1!%20Vim%20pelo%20site."
+   class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
-
+<div class="showcase-modal" id="showcaseModal" role="dialog"
+       aria-modal="true" aria-label="Vitrine de parceiros e experiências" hidden>
+    <div class="showcase-modal__bar">
+      <button type="button" class="showcase-modal__close" data-showcase-close>
+        <i class="fa-solid fa-xmark"></i> Fechar e voltar ao site
+      </button>
+    </div>
+    <iframe class="showcase-modal__frame" id="showcaseFrame"
+            src="about:blank" title="Vitrine de parceiros e experiências"
+            loading="lazy"></iframe>
+  </div>
 <!-- MODAL CADASTUR -->
 <div class="cert-modal" id="certCadastur" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
   <div class="cert-modal__overlay" data-cert-close></div>
@@ -1659,15 +2191,15 @@
         <p class="cert-modal__kicker">Documento oficial</p>
         <h3 class="cert-modal__title" id="certTitle">Certificado Cadastur</h3>
       </div>
-      <button type="button" class="cert-modal__close" data-cert-close aria-label="Cerrar">
+      <button type="button" class="cert-modal__close" data-cert-close aria-label="Fechar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="cert-modal__body">
-      <img src="assets/img/certificado-cadastur.jpg" alt="Certificado Cadastur de Sustaina Trip Turismo" loading="lazy">
+      <img src="assets/img/certificado-cadastur.jpg" alt="Certificado Cadastur da Sustaina Trip Turismo" loading="lazy">
     </div>
     <p class="cert-modal__foot">
-      Verifica la autenticidad en
+      Verifique a autenticidade em
       <a href="https://cadastur.turismo.gov.br/" target="_blank" rel="noopener noreferrer">cadastur.turismo.gov.br</a>
     </p>
   </div>
@@ -1677,14 +2209,14 @@
 (function () {
   'use strict';
 
-  /* ---------- Referencias ---------- */
+  /* ---------- Referências ---------- */
   const progressBar = document.getElementById('progressBar');
   const nav         = document.getElementById('nav');
   const navToggle   = document.getElementById('navToggle');
   const navLinks    = document.getElementById('navLinks');
   const waFloat     = document.getElementById('waFloat');
 
-  /* ---------- Scroll: progreso, nav y wa-float ---------- */
+  /* ---------- Scroll: progresso, nav e wa-float ---------- */
   let ticking = false;
 
   function onScroll() {
@@ -1704,7 +2236,7 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---------- Reveal al hacer scroll ---------- */
+  /* ---------- Reveal ao rolar ---------- */
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) {
@@ -1716,7 +2248,7 @@
 
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  /* ---------- Menú móvil ---------- */
+  /* ---------- Menu mobile ---------- */
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
       navLinks.classList.toggle('is-open');
@@ -1726,7 +2258,43 @@
       a.addEventListener('click', () => navLinks.classList.remove('is-open'));
     });
   }
+ /* ---------- Vitrine de parceiros ---------- */
+  const showcaseModal = document.getElementById('showcaseModal');
+  const showcaseFrame = document.getElementById('showcaseFrame');
+  let showcaseOpener = null;
 
+  function openShowcase() {
+    if (!showcaseModal) return;
+    showcaseOpener = document.activeElement;
+    if (showcaseFrame && showcaseFrame.src !== new URL('vitrine/index.html', location.href).href) {
+      showcaseFrame.src = 'vitrine/index.html';
+    }
+    showcaseModal.hidden = false;
+    document.body.classList.add('showcase-open');
+    const closeButton = showcaseModal.querySelector('[data-showcase-close]');
+    if (closeButton) closeButton.focus();
+  }
+
+  function closeShowcase() {
+    if (!showcaseModal) return;
+    showcaseModal.hidden = true;
+    document.body.classList.remove('showcase-open');
+    if (showcaseOpener) showcaseOpener.focus();
+  }
+
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-showcase-open]')) openShowcase();
+    if (event.target.closest('[data-showcase-close]')) closeShowcase();
+  });
+
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin) return;
+    if (event.data && event.data.type === 'sustainatrip:close-showcase') closeShowcase();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && showcaseModal && !showcaseModal.hidden) closeShowcase();
+  });
   /* ---------- Modal Cadastur ---------- */
   document.addEventListener('click', (e) => {
     const opener = e.target.closest('[data-cert-open]');
